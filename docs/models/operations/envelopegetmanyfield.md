@@ -24,6 +24,8 @@ let value: EnvelopeGetManyField = {
     overflow: "auto",
     type: "signature",
   },
+  groupId: "<id>",
+  externalId: "<id>",
 };
 ```
 
@@ -45,3 +47,5 @@ let value: EnvelopeGetManyField = {
 | `customText`                                                                                       | *string*                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
 | `inserted`                                                                                         | *boolean*                                                                                          | :heavy_check_mark:                                                                                 | N/A                                                                                                |
 | `fieldMeta`                                                                                        | *operations.EnvelopeGetManyFieldMetaUnion*                                                         | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `groupId`                                                                                          | *string*                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `externalId`                                                                                       | *string*                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |

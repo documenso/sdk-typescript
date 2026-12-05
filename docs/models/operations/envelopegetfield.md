@@ -24,6 +24,8 @@ let value: EnvelopeGetField = {
     overflow: "auto",
     type: "date",
   },
+  groupId: null,
+  externalId: "<id>",
 };
 ```
 
@@ -45,3 +47,5 @@ let value: EnvelopeGetField = {
 | `customText`                                                                               | *string*                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
 | `inserted`                                                                                 | *boolean*                                                                                  | :heavy_check_mark:                                                                         | N/A                                                                                        |
 | `fieldMeta`                                                                                | *operations.EnvelopeGetFieldMetaUnion*                                                     | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `groupId`                                                                                  | *string*                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `externalId`                                                                               | *string*                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |

@@ -14,22 +14,14 @@ let value: DataFieldUpdated = {
     fieldType: "<value>",
     changes: [
       {
-        type: "POSITION",
-        from: {
-          page: 6349.45,
-          positionX: 9065.35,
-          positionY: 5207.41,
-        },
-        to: {
-          page: 3540.14,
-          positionX: 9008.77,
-          positionY: 3467.71,
-        },
+        type: "EXTERNAL_ID",
+        from: "<value>",
+        to: "<value>",
       },
     ],
   },
   id: "<id>",
-  createdAt: "1730089775773",
+  createdAt: "1727568876766",
   envelopeId: "<id>",
 };
 ```
@@ -39,7 +31,7 @@ let value: DataFieldUpdated = {
 | Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    |
 | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `type`                                                                                         | *"FIELD_UPDATED"*                                                                              | :heavy_check_mark:                                                                             | N/A                                                                                            |
-| `data`                                                                                         | [operations.EnvelopeAuditLogFindData32](../../models/operations/envelopeauditlogfinddata32.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `data`                                                                                         | [operations.EnvelopeAuditLogFindData35](../../models/operations/envelopeauditlogfinddata35.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `id`                                                                                           | *string*                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `createdAt`                                                                                    | *string*                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `envelopeId`                                                                                   | *string*                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |

@@ -27,6 +27,8 @@ let value: FieldUpdateTemplateFieldsResponse = {
         fontSize: 12,
         type: "name",
       },
+      groupId: null,
+      externalId: "<id>",
     },
   ],
 };
