@@ -20,6 +20,8 @@ let value: DocumentField = {
   customText: "<value>",
   inserted: false,
   fieldMeta: null,
+  groupId: null,
+  externalId: "<id>",
 };
 ```
 
@@ -41,5 +43,7 @@ let value: DocumentField = {
 | `customText`                                                                         | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
 | `inserted`                                                                           | *boolean*                                                                            | :heavy_check_mark:                                                                   | N/A                                                                                  |
 | `fieldMeta`                                                                          | *operations.DocumentFieldMetaUnion*                                                  | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `groupId`                                                                            | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `externalId`                                                                         | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
 | `documentId`                                                                         | *number*                                                                             | :heavy_minus_sign:                                                                   | N/A                                                                                  |
 | `templateId`                                                                         | *number*                                                                             | :heavy_minus_sign:                                                                   | N/A                                                                                  |

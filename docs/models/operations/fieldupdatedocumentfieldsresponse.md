@@ -24,6 +24,8 @@ let value: FieldUpdateDocumentFieldsResponse = {
       customText: "<value>",
       inserted: false,
       fieldMeta: null,
+      groupId: "<id>",
+      externalId: null,
     },
   ],
 };
