@@ -22,7 +22,7 @@ let value: DocumentGetManyRecipient = {
   signedAt: "<value>",
   authOptions: {
     accessAuth: [
-      "TWO_FACTOR_AUTH",
+      "EXTERNAL_TWO_FACTOR_AUTH",
     ],
     actionAuth: [],
   },

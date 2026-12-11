@@ -85,7 +85,7 @@ let value: TemplateGetTemplateByIdResponse = {
       signedAt: "<value>",
       authOptions: {
         accessAuth: [
-          "ACCOUNT",
+          "TWO_FACTOR_AUTH",
         ],
         actionAuth: [
           "EXPLICIT_NONE",

@@ -5,11 +5,11 @@
 ```typescript
 import { TemplateGetManyAccessAuth } from "@documenso/sdk-typescript/models/operations";
 
-let value: TemplateGetManyAccessAuth = "TWO_FACTOR_AUTH";
+let value: TemplateGetManyAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH";
 ```
 
 ## Values
 
 ```typescript
-"ACCOUNT" | "TWO_FACTOR_AUTH"
+"ACCOUNT" | "TWO_FACTOR_AUTH" | "EXTERNAL_TWO_FACTOR_AUTH"
 ```

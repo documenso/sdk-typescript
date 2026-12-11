@@ -23,6 +23,8 @@ let value: EnvelopeRecipientGetField = {
     fontSize: 12,
     type: "text",
   },
+  groupId: null,
+  externalId: "<id>",
 };
 ```
 
@@ -44,5 +46,7 @@ let value: EnvelopeRecipientGetField = {
 | `customText`                                                                                       | *string*                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
 | `inserted`                                                                                         | *boolean*                                                                                          | :heavy_check_mark:                                                                                 | N/A                                                                                                |
 | `fieldMeta`                                                                                        | *operations.EnvelopeRecipientGetFieldMetaUnion*                                                    | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `groupId`                                                                                          | *string*                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `externalId`                                                                                       | *string*                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
 | `documentId`                                                                                       | *number*                                                                                           | :heavy_minus_sign:                                                                                 | N/A                                                                                                |
 | `templateId`                                                                                       | *number*                                                                                           | :heavy_minus_sign:                                                                                 | N/A                                                                                                |

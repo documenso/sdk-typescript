@@ -26,6 +26,8 @@ let value: EnvelopeFieldGetResponse = {
     type: "checkbox",
     direction: "vertical",
   },
+  groupId: "<id>",
+  externalId: "<id>",
 };
 ```
 
@@ -47,3 +49,5 @@ let value: EnvelopeFieldGetResponse = {
 | `customText`                                                                               | *string*                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
 | `inserted`                                                                                 | *boolean*                                                                                  | :heavy_check_mark:                                                                         | N/A                                                                                        |
 | `fieldMeta`                                                                                | *operations.EnvelopeFieldGetFieldMetaUnion*                                                | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `groupId`                                                                                  | *string*                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `externalId`                                                                               | *string*                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
