@@ -13,7 +13,7 @@ let value: DataDocumentViewed = {
     recipientId: 1341.02,
     recipientRole: "<value>",
     accessAuth: [
-      "TWO_FACTOR_AUTH",
+      "EXTERNAL_TWO_FACTOR_AUTH",
     ],
   },
   id: "<id>",

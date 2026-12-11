@@ -22,7 +22,7 @@ let value: DocumentFindRecipient = {
   signedAt: null,
   authOptions: {
     accessAuth: [
-      "TWO_FACTOR_AUTH",
+      "EXTERNAL_TWO_FACTOR_AUTH",
     ],
     actionAuth: [],
   },

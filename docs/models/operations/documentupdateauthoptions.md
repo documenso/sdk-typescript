@@ -7,7 +7,7 @@ import { DocumentUpdateAuthOptions } from "@documenso/sdk-typescript/models/oper
 
 let value: DocumentUpdateAuthOptions = {
   globalAccessAuth: [
-    "TWO_FACTOR_AUTH",
+    "EXTERNAL_TWO_FACTOR_AUTH",
   ],
   globalActionAuth: [
     "PASSWORD",

@@ -37,3 +37,23 @@ const value: operations.ChangePosition = {
 };
 ```
 
+### `operations.ChangeGroupID`
+
+```typescript
+const value: operations.ChangeGroupID = {
+  type: "GROUP_ID",
+  from: "<value>",
+  to: "<value>",
+};
+```
+
+### `operations.ChangeExternalID`
+
+```typescript
+const value: operations.ChangeExternalID = {
+  type: "EXTERNAL_ID",
+  from: null,
+  to: "<value>",
+};
+```
+

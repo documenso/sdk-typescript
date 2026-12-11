@@ -22,7 +22,7 @@ let value: EnvelopeFindData = {
   title: "<value>",
   authOptions: {
     globalAccessAuth: [
-      "TWO_FACTOR_AUTH",
+      "EXTERNAL_TWO_FACTOR_AUTH",
     ],
     globalActionAuth: [
       "PASSKEY",

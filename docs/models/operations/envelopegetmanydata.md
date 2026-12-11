@@ -22,7 +22,7 @@ let value: EnvelopeGetManyData = {
   title: "<value>",
   authOptions: {
     globalAccessAuth: [
-      "TWO_FACTOR_AUTH",
+      "EXTERNAL_TWO_FACTOR_AUTH",
     ],
     globalActionAuth: [
       "PASSWORD",
@@ -102,31 +102,45 @@ let value: EnvelopeGetManyData = {
         fontSize: 12,
         type: "number",
       },
+      groupId: "<id>",
+      externalId: "<id>",
     },
   ],
-  envelopeItems: [
+  contents: [
     {
-      envelopeId: "<id>",
-      documentDataId: "<id>",
       id: "<id>",
-      title: "<value>",
-      order: 1536.19,
+      envelopeId: "<id>",
+      envelopeItemId: "<id>",
+      contentMeta: {
+        page: 51583,
+        zIndex: 0,
+        type: "line",
+        x1: 6325.87,
+        y1: 4844.74,
+        x2: 8310.31,
+        y2: 945.77,
+        strokeWidth: 1,
+        strokeColor: "#000000",
+        strokeStyle: "solid",
+      },
+      dataContentId: "<id>",
     },
   ],
+  envelopeItems: [],
   directLink: {
-    directTemplateRecipientId: 2521.37,
-    enabled: true,
+    directTemplateRecipientId: 9538.86,
+    enabled: false,
     id: "<id>",
     token: "<value>",
   },
   team: {
-    id: 6325.87,
-    url: "https://swift-bowler.org/",
+    id: 6044.58,
+    url: "https://ignorant-humor.info/",
   },
   user: {
-    id: 800.97,
+    id: 2355.4,
     name: "<value>",
-    email: "Velma.Mitchell@yahoo.com",
+    email: "Maximillia.Mueller45@hotmail.com",
   },
 };
 ```
@@ -160,6 +174,7 @@ let value: EnvelopeGetManyData = {
 | `documentMeta`                                                                                     | [operations.EnvelopeGetManyDocumentMeta](../../models/operations/envelopegetmanydocumentmeta.md)   | :heavy_check_mark:                                                                                 | N/A                                                                                                |
 | `recipients`                                                                                       | [operations.EnvelopeGetManyRecipient](../../models/operations/envelopegetmanyrecipient.md)[]       | :heavy_check_mark:                                                                                 | N/A                                                                                                |
 | `fields`                                                                                           | [operations.EnvelopeGetManyField](../../models/operations/envelopegetmanyfield.md)[]               | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `contents`                                                                                         | [operations.EnvelopeGetManyContent](../../models/operations/envelopegetmanycontent.md)[]           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
 | `envelopeItems`                                                                                    | [operations.EnvelopeGetManyEnvelopeItem](../../models/operations/envelopegetmanyenvelopeitem.md)[] | :heavy_check_mark:                                                                                 | N/A                                                                                                |
 | `directLink`                                                                                       | [operations.EnvelopeGetManyDirectLink](../../models/operations/envelopegetmanydirectlink.md)       | :heavy_check_mark:                                                                                 | N/A                                                                                                |
 | `team`                                                                                             | [operations.EnvelopeGetManyTeam](../../models/operations/envelopegetmanyteam.md)                   | :heavy_check_mark:                                                                                 | N/A                                                                                                |

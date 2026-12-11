@@ -52,6 +52,8 @@ let value: RecipientUpdateTemplateRecipientsResponse = {
             overflow: "auto",
             type: "email",
           },
+          groupId: "<id>",
+          externalId: "<id>",
         },
       ],
     },

@@ -27,6 +27,8 @@ let value: EnvelopeFieldUpdateManyResponse = {
         fontSize: 12,
         type: "number",
       },
+      groupId: "<id>",
+      externalId: "<id>",
     },
   ],
 };
