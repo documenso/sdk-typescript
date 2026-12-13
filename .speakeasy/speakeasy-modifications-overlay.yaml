@@ -623,3 +623,23 @@ actions:
     update:
       type: string
       format: binary
+
+  # Envelope contents (contentMeta) have their own inline textAlign/verticalAlign enums.
+  # Without an explicit title they collide with the field (fieldMeta) textAlign/verticalAlign
+  # enums, and Speakeasy renames the existing exported field enums
+  - target: $["paths"]["/envelope/{envelopeId}"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]["properties"]["contents"]["items"]["properties"]["contentMeta"]["oneOf"][0]["properties"]["textAlign"]
+    description: Name envelope content textAlign enum to avoid renaming field textAlign enums
+    update:
+      title: EnvelopeGetContentMetaTextAlign
+  - target: $["paths"]["/envelope/{envelopeId}"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]["properties"]["contents"]["items"]["properties"]["contentMeta"]["oneOf"][0]["properties"]["verticalAlign"]
+    description: Name envelope content verticalAlign enum to avoid renaming field verticalAlign enums
+    update:
+      title: EnvelopeGetContentMetaVerticalAlign
+  - target: $["paths"]["/envelope/get-many"]["post"]["responses"]["200"]["content"]["application/json"]["schema"]["properties"]["data"]["items"]["properties"]["contents"]["items"]["properties"]["contentMeta"]["oneOf"][0]["properties"]["textAlign"]
+    description: Name envelope content textAlign enum to avoid renaming field textAlign enums
+    update:
+      title: EnvelopeGetManyContentMetaTextAlign
+  - target: $["paths"]["/envelope/get-many"]["post"]["responses"]["200"]["content"]["application/json"]["schema"]["properties"]["data"]["items"]["properties"]["contents"]["items"]["properties"]["contentMeta"]["oneOf"][0]["properties"]["verticalAlign"]
+    description: Name envelope content verticalAlign enum to avoid renaming field verticalAlign enums
+    update:
+      title: EnvelopeGetManyContentMetaVerticalAlign
