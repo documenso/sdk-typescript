@@ -643,3 +643,15 @@ actions:
     description: Name envelope content verticalAlign enum to avoid renaming field verticalAlign enums
     update:
       title: EnvelopeGetManyContentMetaVerticalAlign
+  - target: $["paths"]["/envelope/{envelopeId}/audit-log"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]["properties"]["data"]["items"]["allOf"][1]["anyOf"][?(@.properties.type.enum[0] == "CONTENT_CREATED")]["properties"]["data"]
+    description: Name CONTENT_CREATED audit log payload so numbered payload names don't shift
+    update:
+      title: EnvelopeAuditLogFindDataContentCreated
+  - target: $["paths"]["/envelope/{envelopeId}/audit-log"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]["properties"]["data"]["items"]["allOf"][1]["anyOf"][?(@.properties.type.enum[0] == "CONTENT_DELETED")]["properties"]["data"]
+    description: Name CONTENT_DELETED audit log payload so numbered payload names don't shift
+    update:
+      title: EnvelopeAuditLogFindDataContentDeleted
+  - target: $["paths"]["/envelope/{envelopeId}/audit-log"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]["properties"]["data"]["items"]["allOf"][1]["anyOf"][?(@.properties.type.enum[0] == "CONTENT_UPDATED")]["properties"]["data"]
+    description: Name CONTENT_UPDATED audit log payload so numbered payload names don't shift
+    update:
+      title: EnvelopeAuditLogFindDataContentUpdated
