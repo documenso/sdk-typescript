@@ -2,8 +2,8 @@ speakeasyVersion: 1.796.2
 sources:
     Documenso v2 beta API:
         sourceNamespace: documenso-v-2-beta-api
-        sourceRevisionDigest: sha256:e068acbb297304997e5011f67c89a2572d610dd002c3b3868fb24a6f31680339
-        sourceBlobDigest: sha256:63e06c9bce90cbcf5cc98465f2606d8b678161febd2a136af7fc33a1b632d886
+        sourceRevisionDigest: sha256:42550ebff7a0ef94cc6e539d0311ce0a3fc4795f542621aa5d629952fe5d844c
+        sourceBlobDigest: sha256:a2d68964f7bb8984c751f39942af70ade3daa277a5c486530953760f7ab0ffac
         tags:
             - latest
             - 1.0.0
@@ -11,10 +11,10 @@ targets:
     documenso:
         source: Documenso v2 beta API
         sourceNamespace: documenso-v-2-beta-api
-        sourceRevisionDigest: sha256:e068acbb297304997e5011f67c89a2572d610dd002c3b3868fb24a6f31680339
-        sourceBlobDigest: sha256:63e06c9bce90cbcf5cc98465f2606d8b678161febd2a136af7fc33a1b632d886
+        sourceRevisionDigest: sha256:42550ebff7a0ef94cc6e539d0311ce0a3fc4795f542621aa5d629952fe5d844c
+        sourceBlobDigest: sha256:a2d68964f7bb8984c751f39942af70ade3daa277a5c486530953760f7ab0ffac
         codeSamplesNamespace: documenso-v-2-beta-api-typescript-code-samples
-        codeSamplesRevisionDigest: sha256:8f4ec574bb0a9adfaaf31502aefd070ea9efc7cd67a33b43d9431d2d7006c439
+        codeSamplesRevisionDigest: sha256:370c459ac1001c080c0d72c5e954794c909689f358ed73ec31e701060fabd816
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

@@ -7,7 +7,7 @@ import { TemplateFindTemplatesRecipientAuthOptions } from "@documenso/sdk-typesc
 
 let value: TemplateFindTemplatesRecipientAuthOptions = {
   accessAuth: [
-    "TWO_FACTOR_AUTH",
+    "EXTERNAL_TWO_FACTOR_AUTH",
   ],
   actionAuth: [],
 };

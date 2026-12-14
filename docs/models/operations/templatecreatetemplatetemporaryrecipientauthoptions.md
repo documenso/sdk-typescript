@@ -7,7 +7,7 @@ import { TemplateCreateTemplateTemporaryRecipientAuthOptions } from "@documenso/
 
 let value: TemplateCreateTemplateTemporaryRecipientAuthOptions = {
   accessAuth: [
-    "ACCOUNT",
+    "TWO_FACTOR_AUTH",
   ],
   actionAuth: [],
 };

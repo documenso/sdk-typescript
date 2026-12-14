@@ -99,7 +99,7 @@ export type DocumentFindRequest = {
    */
   hasExpiredRecipients?: DocumentFindHasExpiredRecipients | undefined;
   /**
-   * Filter documents by folder ID
+   * Filter documents by folder ID. When omitted, only root-level documents (not in any folder) are returned.
    */
   folderId?: string | undefined;
   orderByColumn?: DocumentFindOrderByColumn | undefined;
@@ -132,6 +132,7 @@ export type DocumentFindDataSource = ClosedEnum<typeof DocumentFindDataSource>;
 export const DocumentFindGlobalAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type DocumentFindGlobalAccessAuth = ClosedEnum<
   typeof DocumentFindGlobalAccessAuth
@@ -193,6 +194,7 @@ export type DocumentFindSendStatus = ClosedEnum<typeof DocumentFindSendStatus>;
 export const DocumentFindAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type DocumentFindAccessAuth = ClosedEnum<typeof DocumentFindAccessAuth>;
 

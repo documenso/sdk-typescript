@@ -22,6 +22,7 @@ export type RecipientCreateTemplateRecipientRoleRequest = ClosedEnum<
 export const RecipientCreateTemplateRecipientAccessAuthRequest = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type RecipientCreateTemplateRecipientAccessAuthRequest = ClosedEnum<
   typeof RecipientCreateTemplateRecipientAccessAuthRequest
@@ -95,6 +96,7 @@ export type RecipientCreateTemplateRecipientSendStatus = ClosedEnum<
 export const RecipientCreateTemplateRecipientAuthOptionsAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type RecipientCreateTemplateRecipientAuthOptionsAccessAuth = ClosedEnum<
   typeof RecipientCreateTemplateRecipientAuthOptionsAccessAuth
@@ -177,7 +179,7 @@ export const RecipientCreateTemplateRecipientRecipient$inboundSchema: z.ZodType<
   email: z.string(),
   name: z.string(),
   role: RecipientCreateTemplateRecipientRoleRequest$inboundSchema,
-  signingOrder: z.number().optional(),
+  signingOrder: z.number().int().optional(),
   accessAuth: z.array(
     RecipientCreateTemplateRecipientAccessAuthRequest$inboundSchema,
   ).optional(),
@@ -205,7 +207,7 @@ export const RecipientCreateTemplateRecipientRecipient$outboundSchema:
     email: z.string(),
     name: z.string(),
     role: RecipientCreateTemplateRecipientRoleRequest$outboundSchema,
-    signingOrder: z.number().optional(),
+    signingOrder: z.number().int().optional(),
     accessAuth: z.array(
       RecipientCreateTemplateRecipientAccessAuthRequest$outboundSchema,
     ).optional(),

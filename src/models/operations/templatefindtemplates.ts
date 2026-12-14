@@ -41,7 +41,7 @@ export type TemplateFindTemplatesRequest = {
    */
   type?: TemplateFindTemplatesQueryParamType | undefined;
   /**
-   * The ID of the folder to filter templates by.
+   * The ID of the folder to filter templates by. When omitted, only root-level templates (not in any folder) are returned.
    */
   folderId?: string | undefined;
 };
@@ -67,6 +67,7 @@ export type TemplateFindTemplatesVisibility = ClosedEnum<
 export const TemplateFindTemplatesGlobalAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type TemplateFindTemplatesGlobalAccessAuth = ClosedEnum<
   typeof TemplateFindTemplatesGlobalAccessAuth
@@ -168,6 +169,7 @@ export type TemplateFindTemplatesFieldMetaCheckbox = {
   fontSize?: number | undefined;
   overflow?: TemplateFindTemplatesOverflow9 | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateFindTemplatesValue2> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -206,6 +208,7 @@ export type TemplateFindTemplatesFieldMetaRadio = {
   fontSize?: number | undefined;
   overflow?: TemplateFindTemplatesOverflow8 | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateFindTemplatesValue1> | undefined;
   direction?: TemplateFindTemplatesDirection1 | undefined;
 };
@@ -409,6 +412,14 @@ export type TemplateFindTemplatesTextAlign1 = ClosedEnum<
   typeof TemplateFindTemplatesTextAlign1
 >;
 
+export const TemplateFindTemplatesFontFamily = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type TemplateFindTemplatesFontFamily = ClosedEnum<
+  typeof TemplateFindTemplatesFontFamily
+>;
+
 export type TemplateFindTemplatesFieldMetaInitials = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -418,6 +429,7 @@ export type TemplateFindTemplatesFieldMetaInitials = {
   overflow?: TemplateFindTemplatesOverflow2 | undefined;
   type: "initials";
   textAlign?: TemplateFindTemplatesTextAlign1 | undefined;
+  fontFamily?: TemplateFindTemplatesFontFamily | undefined;
 };
 
 export const TemplateFindTemplatesOverflow1 = {
@@ -478,6 +490,8 @@ export type TemplateFindTemplatesField = {
     | TemplateFindTemplatesFieldMetaCheckbox
     | TemplateFindTemplatesFieldMetaDropdown
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -521,6 +535,7 @@ export type TemplateFindTemplatesSendStatus = ClosedEnum<
 export const TemplateFindTemplatesAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type TemplateFindTemplatesAccessAuth = ClosedEnum<
   typeof TemplateFindTemplatesAccessAuth
@@ -1028,6 +1043,7 @@ export const TemplateFindTemplatesFieldMetaCheckbox$inboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: TemplateFindTemplatesOverflow9$inboundSchema.optional(),
   type: z.literal("checkbox"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => TemplateFindTemplatesValue2$inboundSchema))
     .optional(),
   validationRule: z.string().optional(),
@@ -1043,6 +1059,7 @@ export type TemplateFindTemplatesFieldMetaCheckbox$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateFindTemplatesValue2$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -1062,6 +1079,7 @@ export const TemplateFindTemplatesFieldMetaCheckbox$outboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: TemplateFindTemplatesOverflow9$outboundSchema.optional(),
   type: z.literal("checkbox"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => TemplateFindTemplatesValue2$outboundSchema))
     .optional(),
   validationRule: z.string().optional(),
@@ -1168,6 +1186,7 @@ export const TemplateFindTemplatesFieldMetaRadio$inboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: TemplateFindTemplatesOverflow8$inboundSchema.optional(),
   type: z.literal("radio"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => TemplateFindTemplatesValue1$inboundSchema))
     .optional(),
   direction: TemplateFindTemplatesDirection1$inboundSchema.default("vertical"),
@@ -1181,6 +1200,7 @@ export type TemplateFindTemplatesFieldMetaRadio$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateFindTemplatesValue1$Outbound> | undefined;
   direction: string;
 };
@@ -1198,6 +1218,7 @@ export const TemplateFindTemplatesFieldMetaRadio$outboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: TemplateFindTemplatesOverflow8$outboundSchema.optional(),
   type: z.literal("radio"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => TemplateFindTemplatesValue1$outboundSchema))
     .optional(),
   direction: TemplateFindTemplatesDirection1$outboundSchema.default("vertical"),
@@ -1705,6 +1726,15 @@ export const TemplateFindTemplatesTextAlign1$outboundSchema: z.ZodNativeEnum<
 > = TemplateFindTemplatesTextAlign1$inboundSchema;
 
 /** @internal */
+export const TemplateFindTemplatesFontFamily$inboundSchema: z.ZodNativeEnum<
+  typeof TemplateFindTemplatesFontFamily
+> = z.nativeEnum(TemplateFindTemplatesFontFamily);
+/** @internal */
+export const TemplateFindTemplatesFontFamily$outboundSchema: z.ZodNativeEnum<
+  typeof TemplateFindTemplatesFontFamily
+> = TemplateFindTemplatesFontFamily$inboundSchema;
+
+/** @internal */
 export const TemplateFindTemplatesFieldMetaInitials$inboundSchema: z.ZodType<
   TemplateFindTemplatesFieldMetaInitials,
   z.ZodTypeDef,
@@ -1718,6 +1748,7 @@ export const TemplateFindTemplatesFieldMetaInitials$inboundSchema: z.ZodType<
   overflow: TemplateFindTemplatesOverflow2$inboundSchema.optional(),
   type: z.literal("initials"),
   textAlign: TemplateFindTemplatesTextAlign1$inboundSchema.optional(),
+  fontFamily: TemplateFindTemplatesFontFamily$inboundSchema.optional(),
 });
 /** @internal */
 export type TemplateFindTemplatesFieldMetaInitials$Outbound = {
@@ -1729,6 +1760,7 @@ export type TemplateFindTemplatesFieldMetaInitials$Outbound = {
   overflow?: string | undefined;
   type: "initials";
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -1745,6 +1777,7 @@ export const TemplateFindTemplatesFieldMetaInitials$outboundSchema: z.ZodType<
   overflow: TemplateFindTemplatesOverflow2$outboundSchema.optional(),
   type: z.literal("initials"),
   textAlign: TemplateFindTemplatesTextAlign1$outboundSchema.optional(),
+  fontFamily: TemplateFindTemplatesFontFamily$outboundSchema.optional(),
 });
 
 export function templateFindTemplatesFieldMetaInitialsToJSON(
@@ -1944,6 +1977,8 @@ export const TemplateFindTemplatesField$inboundSchema: z.ZodType<
       z.lazy(() => TemplateFindTemplatesFieldMetaDropdown$inboundSchema),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });
@@ -1974,6 +2009,8 @@ export type TemplateFindTemplatesField$Outbound = {
     | TemplateFindTemplatesFieldMetaCheckbox$Outbound
     | TemplateFindTemplatesFieldMetaDropdown$Outbound
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -2011,6 +2048,8 @@ export const TemplateFindTemplatesField$outboundSchema: z.ZodType<
       z.lazy(() => TemplateFindTemplatesFieldMetaDropdown$outboundSchema),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });

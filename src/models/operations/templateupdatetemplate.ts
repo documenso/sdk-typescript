@@ -20,6 +20,7 @@ export type TemplateUpdateTemplateVisibilityRequest = ClosedEnum<
 export const TemplateUpdateTemplateGlobalAccessAuthRequest = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type TemplateUpdateTemplateGlobalAccessAuthRequest = ClosedEnum<
   typeof TemplateUpdateTemplateGlobalAccessAuthRequest
@@ -182,6 +183,7 @@ export type TemplateUpdateTemplateVisibilityResponse = ClosedEnum<
 export const TemplateUpdateTemplateGlobalAccessAuthResponse = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type TemplateUpdateTemplateGlobalAccessAuthResponse = ClosedEnum<
   typeof TemplateUpdateTemplateGlobalAccessAuthResponse

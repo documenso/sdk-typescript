@@ -53,6 +53,7 @@ export type EnvelopeGetTemplateType = ClosedEnum<
 export const EnvelopeGetGlobalAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type EnvelopeGetGlobalAccessAuth = ClosedEnum<
   typeof EnvelopeGetGlobalAccessAuth
@@ -180,6 +181,7 @@ export type EnvelopeGetSendStatus = ClosedEnum<typeof EnvelopeGetSendStatus>;
 export const EnvelopeGetAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type EnvelopeGetAccessAuth = ClosedEnum<typeof EnvelopeGetAccessAuth>;
 
@@ -286,6 +288,7 @@ export type EnvelopeGetFieldMetaCheckbox = {
   fontSize?: number | undefined;
   overflow?: EnvelopeGetOverflow9 | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeGetValue2> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -320,6 +323,7 @@ export type EnvelopeGetFieldMetaRadio = {
   fontSize?: number | undefined;
   overflow?: EnvelopeGetOverflow8 | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeGetValue1> | undefined;
   direction?: EnvelopeGetDirection1 | undefined;
 };
@@ -499,6 +503,12 @@ export const EnvelopeGetTextAlign1 = {
 } as const;
 export type EnvelopeGetTextAlign1 = ClosedEnum<typeof EnvelopeGetTextAlign1>;
 
+export const EnvelopeGetFontFamily = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type EnvelopeGetFontFamily = ClosedEnum<typeof EnvelopeGetFontFamily>;
+
 export type EnvelopeGetFieldMetaInitials = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -508,6 +518,7 @@ export type EnvelopeGetFieldMetaInitials = {
   overflow?: EnvelopeGetOverflow2 | undefined;
   type: "initials";
   textAlign?: EnvelopeGetTextAlign1 | undefined;
+  fontFamily?: EnvelopeGetFontFamily | undefined;
 };
 
 export const EnvelopeGetOverflow1 = {
@@ -566,6 +577,139 @@ export type EnvelopeGetField = {
     | EnvelopeGetFieldMetaCheckbox
     | EnvelopeGetFieldMetaDropdown
     | null;
+  groupId: string | null;
+  externalId: string | null;
+};
+
+export type EnvelopeGetContentMetaImage = {
+  page: number;
+  positionX: number;
+  positionY: number;
+  width: number;
+  height: number;
+  zIndex?: number | undefined;
+  type: "image";
+  rotation?: number | undefined;
+};
+
+export type EnvelopeGetContentMetaHighlight = {
+  page: number;
+  positionX: number;
+  positionY: number;
+  width: number;
+  height: number;
+  zIndex?: number | undefined;
+  type: "highlight";
+  color?: string | undefined;
+  fillOpacity?: number | undefined;
+};
+
+export const EnvelopeGetShape = {
+  Rectangle: "rectangle",
+} as const;
+export type EnvelopeGetShape = ClosedEnum<typeof EnvelopeGetShape>;
+
+export const EnvelopeGetStrokeStyle2 = {
+  Solid: "solid",
+  Dashed: "dashed",
+  Dotted: "dotted",
+} as const;
+export type EnvelopeGetStrokeStyle2 = ClosedEnum<
+  typeof EnvelopeGetStrokeStyle2
+>;
+
+export type EnvelopeGetContentMetaRectangle = {
+  page: number;
+  positionX: number;
+  positionY: number;
+  width: number;
+  height: number;
+  zIndex?: number | undefined;
+  type: "shape";
+  shape: EnvelopeGetShape;
+  rotation?: number | undefined;
+  strokeWidth?: number | undefined;
+  strokeColor?: string | undefined;
+  strokeStyle?: EnvelopeGetStrokeStyle2 | undefined;
+  fillColor?: string | null | undefined;
+  fillOpacity?: number | undefined;
+};
+
+export const EnvelopeGetStrokeStyle1 = {
+  Solid: "solid",
+  Dashed: "dashed",
+  Dotted: "dotted",
+} as const;
+export type EnvelopeGetStrokeStyle1 = ClosedEnum<
+  typeof EnvelopeGetStrokeStyle1
+>;
+
+export type EnvelopeGetContentMetaLine = {
+  page: number;
+  zIndex?: number | undefined;
+  type: "line";
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  strokeWidth?: number | undefined;
+  strokeColor?: string | undefined;
+  strokeStyle?: EnvelopeGetStrokeStyle1 | undefined;
+};
+
+export const EnvelopeGetContentMetaTextAlign = {
+  Left: "left",
+  Center: "center",
+  Right: "right",
+} as const;
+export type EnvelopeGetContentMetaTextAlign = ClosedEnum<
+  typeof EnvelopeGetContentMetaTextAlign
+>;
+
+export const EnvelopeGetContentMetaVerticalAlign = {
+  Top: "top",
+  Middle: "middle",
+  Bottom: "bottom",
+} as const;
+export type EnvelopeGetContentMetaVerticalAlign = ClosedEnum<
+  typeof EnvelopeGetContentMetaVerticalAlign
+>;
+
+export type EnvelopeGetContentMetaText = {
+  page: number;
+  positionX: number;
+  positionY: number;
+  width: number;
+  height: number;
+  zIndex?: number | undefined;
+  type: "text";
+  text?: string | undefined;
+  textAlign?: EnvelopeGetContentMetaTextAlign | undefined;
+  verticalAlign?: EnvelopeGetContentMetaVerticalAlign | undefined;
+  lineHeight?: number | undefined;
+  letterSpacing?: number | undefined;
+  fontSize?: number | undefined;
+  color?: string | undefined;
+};
+
+export type EnvelopeGetContentMetaUnion =
+  | EnvelopeGetContentMetaText
+  | EnvelopeGetContentMetaLine
+  | EnvelopeGetContentMetaRectangle
+  | EnvelopeGetContentMetaHighlight
+  | EnvelopeGetContentMetaImage;
+
+export type EnvelopeGetContent = {
+  id: string;
+  envelopeId: string;
+  envelopeItemId: string;
+  contentMeta:
+    | EnvelopeGetContentMetaText
+    | EnvelopeGetContentMetaLine
+    | EnvelopeGetContentMetaRectangle
+    | EnvelopeGetContentMetaHighlight
+    | EnvelopeGetContentMetaImage;
+  dataContentId: string | null;
 };
 
 export type EnvelopeGetEnvelopeItem = {
@@ -623,6 +767,7 @@ export type EnvelopeGetResponse = {
   documentMeta: EnvelopeGetDocumentMeta;
   recipients: Array<EnvelopeGetRecipient>;
   fields: Array<EnvelopeGetField>;
+  contents: Array<EnvelopeGetContent>;
   envelopeItems: Array<EnvelopeGetEnvelopeItem>;
   directLink: EnvelopeGetDirectLink | null;
   team: EnvelopeGetTeam;
@@ -1524,6 +1669,7 @@ export const EnvelopeGetFieldMetaCheckbox$inboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: EnvelopeGetOverflow9$inboundSchema.optional(),
   type: z.literal("checkbox"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => EnvelopeGetValue2$inboundSchema)).optional(),
   validationRule: z.string().optional(),
   validationLength: z.number().optional(),
@@ -1538,6 +1684,7 @@ export type EnvelopeGetFieldMetaCheckbox$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeGetValue2$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -1557,6 +1704,7 @@ export const EnvelopeGetFieldMetaCheckbox$outboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: EnvelopeGetOverflow9$outboundSchema.optional(),
   type: z.literal("checkbox"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => EnvelopeGetValue2$outboundSchema)).optional(),
   validationRule: z.string().optional(),
   validationLength: z.number().optional(),
@@ -1658,6 +1806,7 @@ export const EnvelopeGetFieldMetaRadio$inboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: EnvelopeGetOverflow8$inboundSchema.optional(),
   type: z.literal("radio"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => EnvelopeGetValue1$inboundSchema)).optional(),
   direction: EnvelopeGetDirection1$inboundSchema.default("vertical"),
 });
@@ -1670,6 +1819,7 @@ export type EnvelopeGetFieldMetaRadio$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeGetValue1$Outbound> | undefined;
   direction: string;
 };
@@ -1687,6 +1837,7 @@ export const EnvelopeGetFieldMetaRadio$outboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: EnvelopeGetOverflow8$outboundSchema.optional(),
   type: z.literal("radio"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => EnvelopeGetValue1$outboundSchema)).optional(),
   direction: EnvelopeGetDirection1$outboundSchema.default("vertical"),
 });
@@ -2173,6 +2324,15 @@ export const EnvelopeGetTextAlign1$outboundSchema: z.ZodNativeEnum<
 > = EnvelopeGetTextAlign1$inboundSchema;
 
 /** @internal */
+export const EnvelopeGetFontFamily$inboundSchema: z.ZodNativeEnum<
+  typeof EnvelopeGetFontFamily
+> = z.nativeEnum(EnvelopeGetFontFamily);
+/** @internal */
+export const EnvelopeGetFontFamily$outboundSchema: z.ZodNativeEnum<
+  typeof EnvelopeGetFontFamily
+> = EnvelopeGetFontFamily$inboundSchema;
+
+/** @internal */
 export const EnvelopeGetFieldMetaInitials$inboundSchema: z.ZodType<
   EnvelopeGetFieldMetaInitials,
   z.ZodTypeDef,
@@ -2186,6 +2346,7 @@ export const EnvelopeGetFieldMetaInitials$inboundSchema: z.ZodType<
   overflow: EnvelopeGetOverflow2$inboundSchema.optional(),
   type: z.literal("initials"),
   textAlign: EnvelopeGetTextAlign1$inboundSchema.optional(),
+  fontFamily: EnvelopeGetFontFamily$inboundSchema.optional(),
 });
 /** @internal */
 export type EnvelopeGetFieldMetaInitials$Outbound = {
@@ -2197,6 +2358,7 @@ export type EnvelopeGetFieldMetaInitials$Outbound = {
   overflow?: string | undefined;
   type: "initials";
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -2213,6 +2375,7 @@ export const EnvelopeGetFieldMetaInitials$outboundSchema: z.ZodType<
   overflow: EnvelopeGetOverflow2$outboundSchema.optional(),
   type: z.literal("initials"),
   textAlign: EnvelopeGetTextAlign1$outboundSchema.optional(),
+  fontFamily: EnvelopeGetFontFamily$outboundSchema.optional(),
 });
 
 export function envelopeGetFieldMetaInitialsToJSON(
@@ -2400,6 +2563,8 @@ export const EnvelopeGetField$inboundSchema: z.ZodType<
       z.lazy(() => EnvelopeGetFieldMetaDropdown$inboundSchema),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
 });
 /** @internal */
 export type EnvelopeGetField$Outbound = {
@@ -2428,6 +2593,8 @@ export type EnvelopeGetField$Outbound = {
     | EnvelopeGetFieldMetaCheckbox$Outbound
     | EnvelopeGetFieldMetaDropdown$Outbound
     | null;
+  groupId: string | null;
+  externalId: string | null;
 };
 
 /** @internal */
@@ -2463,6 +2630,8 @@ export const EnvelopeGetField$outboundSchema: z.ZodType<
       z.lazy(() => EnvelopeGetFieldMetaDropdown$outboundSchema),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
 });
 
 export function envelopeGetFieldToJSON(
@@ -2479,6 +2648,526 @@ export function envelopeGetFieldFromJSON(
     jsonString,
     (x) => EnvelopeGetField$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'EnvelopeGetField' from JSON`,
+  );
+}
+
+/** @internal */
+export const EnvelopeGetContentMetaImage$inboundSchema: z.ZodType<
+  EnvelopeGetContentMetaImage,
+  z.ZodTypeDef,
+  unknown
+> = z.object({
+  page: z.number().int(),
+  positionX: z.number(),
+  positionY: z.number(),
+  width: z.number(),
+  height: z.number(),
+  zIndex: z.number().int().default(0),
+  type: z.literal("image"),
+  rotation: z.number().default(0),
+});
+/** @internal */
+export type EnvelopeGetContentMetaImage$Outbound = {
+  page: number;
+  positionX: number;
+  positionY: number;
+  width: number;
+  height: number;
+  zIndex: number;
+  type: "image";
+  rotation: number;
+};
+
+/** @internal */
+export const EnvelopeGetContentMetaImage$outboundSchema: z.ZodType<
+  EnvelopeGetContentMetaImage$Outbound,
+  z.ZodTypeDef,
+  EnvelopeGetContentMetaImage
+> = z.object({
+  page: z.number().int(),
+  positionX: z.number(),
+  positionY: z.number(),
+  width: z.number(),
+  height: z.number(),
+  zIndex: z.number().int().default(0),
+  type: z.literal("image"),
+  rotation: z.number().default(0),
+});
+
+export function envelopeGetContentMetaImageToJSON(
+  envelopeGetContentMetaImage: EnvelopeGetContentMetaImage,
+): string {
+  return JSON.stringify(
+    EnvelopeGetContentMetaImage$outboundSchema.parse(
+      envelopeGetContentMetaImage,
+    ),
+  );
+}
+export function envelopeGetContentMetaImageFromJSON(
+  jsonString: string,
+): SafeParseResult<EnvelopeGetContentMetaImage, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnvelopeGetContentMetaImage$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnvelopeGetContentMetaImage' from JSON`,
+  );
+}
+
+/** @internal */
+export const EnvelopeGetContentMetaHighlight$inboundSchema: z.ZodType<
+  EnvelopeGetContentMetaHighlight,
+  z.ZodTypeDef,
+  unknown
+> = z.object({
+  page: z.number().int(),
+  positionX: z.number(),
+  positionY: z.number(),
+  width: z.number(),
+  height: z.number(),
+  zIndex: z.number().int().default(0),
+  type: z.literal("highlight"),
+  color: z.string().default("#ffe600"),
+  fillOpacity: z.number().default(0.4),
+});
+/** @internal */
+export type EnvelopeGetContentMetaHighlight$Outbound = {
+  page: number;
+  positionX: number;
+  positionY: number;
+  width: number;
+  height: number;
+  zIndex: number;
+  type: "highlight";
+  color: string;
+  fillOpacity: number;
+};
+
+/** @internal */
+export const EnvelopeGetContentMetaHighlight$outboundSchema: z.ZodType<
+  EnvelopeGetContentMetaHighlight$Outbound,
+  z.ZodTypeDef,
+  EnvelopeGetContentMetaHighlight
+> = z.object({
+  page: z.number().int(),
+  positionX: z.number(),
+  positionY: z.number(),
+  width: z.number(),
+  height: z.number(),
+  zIndex: z.number().int().default(0),
+  type: z.literal("highlight"),
+  color: z.string().default("#ffe600"),
+  fillOpacity: z.number().default(0.4),
+});
+
+export function envelopeGetContentMetaHighlightToJSON(
+  envelopeGetContentMetaHighlight: EnvelopeGetContentMetaHighlight,
+): string {
+  return JSON.stringify(
+    EnvelopeGetContentMetaHighlight$outboundSchema.parse(
+      envelopeGetContentMetaHighlight,
+    ),
+  );
+}
+export function envelopeGetContentMetaHighlightFromJSON(
+  jsonString: string,
+): SafeParseResult<EnvelopeGetContentMetaHighlight, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnvelopeGetContentMetaHighlight$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnvelopeGetContentMetaHighlight' from JSON`,
+  );
+}
+
+/** @internal */
+export const EnvelopeGetShape$inboundSchema: z.ZodNativeEnum<
+  typeof EnvelopeGetShape
+> = z.nativeEnum(EnvelopeGetShape);
+/** @internal */
+export const EnvelopeGetShape$outboundSchema: z.ZodNativeEnum<
+  typeof EnvelopeGetShape
+> = EnvelopeGetShape$inboundSchema;
+
+/** @internal */
+export const EnvelopeGetStrokeStyle2$inboundSchema: z.ZodNativeEnum<
+  typeof EnvelopeGetStrokeStyle2
+> = z.nativeEnum(EnvelopeGetStrokeStyle2);
+/** @internal */
+export const EnvelopeGetStrokeStyle2$outboundSchema: z.ZodNativeEnum<
+  typeof EnvelopeGetStrokeStyle2
+> = EnvelopeGetStrokeStyle2$inboundSchema;
+
+/** @internal */
+export const EnvelopeGetContentMetaRectangle$inboundSchema: z.ZodType<
+  EnvelopeGetContentMetaRectangle,
+  z.ZodTypeDef,
+  unknown
+> = z.object({
+  page: z.number().int(),
+  positionX: z.number(),
+  positionY: z.number(),
+  width: z.number(),
+  height: z.number(),
+  zIndex: z.number().int().default(0),
+  type: z.literal("shape"),
+  shape: EnvelopeGetShape$inboundSchema,
+  rotation: z.number().default(0),
+  strokeWidth: z.number().default(1),
+  strokeColor: z.string().default("#000000"),
+  strokeStyle: EnvelopeGetStrokeStyle2$inboundSchema.default("solid"),
+  fillColor: z.nullable(z.string()).default(null),
+  fillOpacity: z.number().default(1),
+});
+/** @internal */
+export type EnvelopeGetContentMetaRectangle$Outbound = {
+  page: number;
+  positionX: number;
+  positionY: number;
+  width: number;
+  height: number;
+  zIndex: number;
+  type: "shape";
+  shape: string;
+  rotation: number;
+  strokeWidth: number;
+  strokeColor: string;
+  strokeStyle: string;
+  fillColor: string | null;
+  fillOpacity: number;
+};
+
+/** @internal */
+export const EnvelopeGetContentMetaRectangle$outboundSchema: z.ZodType<
+  EnvelopeGetContentMetaRectangle$Outbound,
+  z.ZodTypeDef,
+  EnvelopeGetContentMetaRectangle
+> = z.object({
+  page: z.number().int(),
+  positionX: z.number(),
+  positionY: z.number(),
+  width: z.number(),
+  height: z.number(),
+  zIndex: z.number().int().default(0),
+  type: z.literal("shape"),
+  shape: EnvelopeGetShape$outboundSchema,
+  rotation: z.number().default(0),
+  strokeWidth: z.number().default(1),
+  strokeColor: z.string().default("#000000"),
+  strokeStyle: EnvelopeGetStrokeStyle2$outboundSchema.default("solid"),
+  fillColor: z.nullable(z.string()).default(null),
+  fillOpacity: z.number().default(1),
+});
+
+export function envelopeGetContentMetaRectangleToJSON(
+  envelopeGetContentMetaRectangle: EnvelopeGetContentMetaRectangle,
+): string {
+  return JSON.stringify(
+    EnvelopeGetContentMetaRectangle$outboundSchema.parse(
+      envelopeGetContentMetaRectangle,
+    ),
+  );
+}
+export function envelopeGetContentMetaRectangleFromJSON(
+  jsonString: string,
+): SafeParseResult<EnvelopeGetContentMetaRectangle, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnvelopeGetContentMetaRectangle$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnvelopeGetContentMetaRectangle' from JSON`,
+  );
+}
+
+/** @internal */
+export const EnvelopeGetStrokeStyle1$inboundSchema: z.ZodNativeEnum<
+  typeof EnvelopeGetStrokeStyle1
+> = z.nativeEnum(EnvelopeGetStrokeStyle1);
+/** @internal */
+export const EnvelopeGetStrokeStyle1$outboundSchema: z.ZodNativeEnum<
+  typeof EnvelopeGetStrokeStyle1
+> = EnvelopeGetStrokeStyle1$inboundSchema;
+
+/** @internal */
+export const EnvelopeGetContentMetaLine$inboundSchema: z.ZodType<
+  EnvelopeGetContentMetaLine,
+  z.ZodTypeDef,
+  unknown
+> = z.object({
+  page: z.number().int(),
+  zIndex: z.number().int().default(0),
+  type: z.literal("line"),
+  x1: z.number(),
+  y1: z.number(),
+  x2: z.number(),
+  y2: z.number(),
+  strokeWidth: z.number().default(1),
+  strokeColor: z.string().default("#000000"),
+  strokeStyle: EnvelopeGetStrokeStyle1$inboundSchema.default("solid"),
+});
+/** @internal */
+export type EnvelopeGetContentMetaLine$Outbound = {
+  page: number;
+  zIndex: number;
+  type: "line";
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  strokeWidth: number;
+  strokeColor: string;
+  strokeStyle: string;
+};
+
+/** @internal */
+export const EnvelopeGetContentMetaLine$outboundSchema: z.ZodType<
+  EnvelopeGetContentMetaLine$Outbound,
+  z.ZodTypeDef,
+  EnvelopeGetContentMetaLine
+> = z.object({
+  page: z.number().int(),
+  zIndex: z.number().int().default(0),
+  type: z.literal("line"),
+  x1: z.number(),
+  y1: z.number(),
+  x2: z.number(),
+  y2: z.number(),
+  strokeWidth: z.number().default(1),
+  strokeColor: z.string().default("#000000"),
+  strokeStyle: EnvelopeGetStrokeStyle1$outboundSchema.default("solid"),
+});
+
+export function envelopeGetContentMetaLineToJSON(
+  envelopeGetContentMetaLine: EnvelopeGetContentMetaLine,
+): string {
+  return JSON.stringify(
+    EnvelopeGetContentMetaLine$outboundSchema.parse(envelopeGetContentMetaLine),
+  );
+}
+export function envelopeGetContentMetaLineFromJSON(
+  jsonString: string,
+): SafeParseResult<EnvelopeGetContentMetaLine, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnvelopeGetContentMetaLine$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnvelopeGetContentMetaLine' from JSON`,
+  );
+}
+
+/** @internal */
+export const EnvelopeGetContentMetaTextAlign$inboundSchema: z.ZodNativeEnum<
+  typeof EnvelopeGetContentMetaTextAlign
+> = z.nativeEnum(EnvelopeGetContentMetaTextAlign);
+/** @internal */
+export const EnvelopeGetContentMetaTextAlign$outboundSchema: z.ZodNativeEnum<
+  typeof EnvelopeGetContentMetaTextAlign
+> = EnvelopeGetContentMetaTextAlign$inboundSchema;
+
+/** @internal */
+export const EnvelopeGetContentMetaVerticalAlign$inboundSchema: z.ZodNativeEnum<
+  typeof EnvelopeGetContentMetaVerticalAlign
+> = z.nativeEnum(EnvelopeGetContentMetaVerticalAlign);
+/** @internal */
+export const EnvelopeGetContentMetaVerticalAlign$outboundSchema:
+  z.ZodNativeEnum<typeof EnvelopeGetContentMetaVerticalAlign> =
+    EnvelopeGetContentMetaVerticalAlign$inboundSchema;
+
+/** @internal */
+export const EnvelopeGetContentMetaText$inboundSchema: z.ZodType<
+  EnvelopeGetContentMetaText,
+  z.ZodTypeDef,
+  unknown
+> = z.object({
+  page: z.number().int(),
+  positionX: z.number(),
+  positionY: z.number(),
+  width: z.number(),
+  height: z.number(),
+  zIndex: z.number().int().default(0),
+  type: z.literal("text"),
+  text: z.string().default(""),
+  textAlign: EnvelopeGetContentMetaTextAlign$inboundSchema.default("left"),
+  verticalAlign: EnvelopeGetContentMetaVerticalAlign$inboundSchema.default(
+    "middle",
+  ),
+  lineHeight: z.number().default(1),
+  letterSpacing: z.number().default(0),
+  fontSize: z.number().default(10),
+  color: z.string().default("#000000"),
+});
+/** @internal */
+export type EnvelopeGetContentMetaText$Outbound = {
+  page: number;
+  positionX: number;
+  positionY: number;
+  width: number;
+  height: number;
+  zIndex: number;
+  type: "text";
+  text: string;
+  textAlign: string;
+  verticalAlign: string;
+  lineHeight: number;
+  letterSpacing: number;
+  fontSize: number;
+  color: string;
+};
+
+/** @internal */
+export const EnvelopeGetContentMetaText$outboundSchema: z.ZodType<
+  EnvelopeGetContentMetaText$Outbound,
+  z.ZodTypeDef,
+  EnvelopeGetContentMetaText
+> = z.object({
+  page: z.number().int(),
+  positionX: z.number(),
+  positionY: z.number(),
+  width: z.number(),
+  height: z.number(),
+  zIndex: z.number().int().default(0),
+  type: z.literal("text"),
+  text: z.string().default(""),
+  textAlign: EnvelopeGetContentMetaTextAlign$outboundSchema.default("left"),
+  verticalAlign: EnvelopeGetContentMetaVerticalAlign$outboundSchema.default(
+    "middle",
+  ),
+  lineHeight: z.number().default(1),
+  letterSpacing: z.number().default(0),
+  fontSize: z.number().default(10),
+  color: z.string().default("#000000"),
+});
+
+export function envelopeGetContentMetaTextToJSON(
+  envelopeGetContentMetaText: EnvelopeGetContentMetaText,
+): string {
+  return JSON.stringify(
+    EnvelopeGetContentMetaText$outboundSchema.parse(envelopeGetContentMetaText),
+  );
+}
+export function envelopeGetContentMetaTextFromJSON(
+  jsonString: string,
+): SafeParseResult<EnvelopeGetContentMetaText, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnvelopeGetContentMetaText$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnvelopeGetContentMetaText' from JSON`,
+  );
+}
+
+/** @internal */
+export const EnvelopeGetContentMetaUnion$inboundSchema: z.ZodType<
+  EnvelopeGetContentMetaUnion,
+  z.ZodTypeDef,
+  unknown
+> = z.union([
+  z.lazy(() => EnvelopeGetContentMetaText$inboundSchema),
+  z.lazy(() => EnvelopeGetContentMetaLine$inboundSchema),
+  z.lazy(() => EnvelopeGetContentMetaRectangle$inboundSchema),
+  z.lazy(() => EnvelopeGetContentMetaHighlight$inboundSchema),
+  z.lazy(() => EnvelopeGetContentMetaImage$inboundSchema),
+]);
+/** @internal */
+export type EnvelopeGetContentMetaUnion$Outbound =
+  | EnvelopeGetContentMetaText$Outbound
+  | EnvelopeGetContentMetaLine$Outbound
+  | EnvelopeGetContentMetaRectangle$Outbound
+  | EnvelopeGetContentMetaHighlight$Outbound
+  | EnvelopeGetContentMetaImage$Outbound;
+
+/** @internal */
+export const EnvelopeGetContentMetaUnion$outboundSchema: z.ZodType<
+  EnvelopeGetContentMetaUnion$Outbound,
+  z.ZodTypeDef,
+  EnvelopeGetContentMetaUnion
+> = z.union([
+  z.lazy(() => EnvelopeGetContentMetaText$outboundSchema),
+  z.lazy(() => EnvelopeGetContentMetaLine$outboundSchema),
+  z.lazy(() => EnvelopeGetContentMetaRectangle$outboundSchema),
+  z.lazy(() => EnvelopeGetContentMetaHighlight$outboundSchema),
+  z.lazy(() => EnvelopeGetContentMetaImage$outboundSchema),
+]);
+
+export function envelopeGetContentMetaUnionToJSON(
+  envelopeGetContentMetaUnion: EnvelopeGetContentMetaUnion,
+): string {
+  return JSON.stringify(
+    EnvelopeGetContentMetaUnion$outboundSchema.parse(
+      envelopeGetContentMetaUnion,
+    ),
+  );
+}
+export function envelopeGetContentMetaUnionFromJSON(
+  jsonString: string,
+): SafeParseResult<EnvelopeGetContentMetaUnion, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnvelopeGetContentMetaUnion$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnvelopeGetContentMetaUnion' from JSON`,
+  );
+}
+
+/** @internal */
+export const EnvelopeGetContent$inboundSchema: z.ZodType<
+  EnvelopeGetContent,
+  z.ZodTypeDef,
+  unknown
+> = z.object({
+  id: z.string(),
+  envelopeId: z.string(),
+  envelopeItemId: z.string(),
+  contentMeta: z.union([
+    z.lazy(() => EnvelopeGetContentMetaText$inboundSchema),
+    z.lazy(() => EnvelopeGetContentMetaLine$inboundSchema),
+    z.lazy(() => EnvelopeGetContentMetaRectangle$inboundSchema),
+    z.lazy(() => EnvelopeGetContentMetaHighlight$inboundSchema),
+    z.lazy(() => EnvelopeGetContentMetaImage$inboundSchema),
+  ]),
+  dataContentId: z.nullable(z.string()),
+});
+/** @internal */
+export type EnvelopeGetContent$Outbound = {
+  id: string;
+  envelopeId: string;
+  envelopeItemId: string;
+  contentMeta:
+    | EnvelopeGetContentMetaText$Outbound
+    | EnvelopeGetContentMetaLine$Outbound
+    | EnvelopeGetContentMetaRectangle$Outbound
+    | EnvelopeGetContentMetaHighlight$Outbound
+    | EnvelopeGetContentMetaImage$Outbound;
+  dataContentId: string | null;
+};
+
+/** @internal */
+export const EnvelopeGetContent$outboundSchema: z.ZodType<
+  EnvelopeGetContent$Outbound,
+  z.ZodTypeDef,
+  EnvelopeGetContent
+> = z.object({
+  id: z.string(),
+  envelopeId: z.string(),
+  envelopeItemId: z.string(),
+  contentMeta: z.union([
+    z.lazy(() => EnvelopeGetContentMetaText$outboundSchema),
+    z.lazy(() => EnvelopeGetContentMetaLine$outboundSchema),
+    z.lazy(() => EnvelopeGetContentMetaRectangle$outboundSchema),
+    z.lazy(() => EnvelopeGetContentMetaHighlight$outboundSchema),
+    z.lazy(() => EnvelopeGetContentMetaImage$outboundSchema),
+  ]),
+  dataContentId: z.nullable(z.string()),
+});
+
+export function envelopeGetContentToJSON(
+  envelopeGetContent: EnvelopeGetContent,
+): string {
+  return JSON.stringify(
+    EnvelopeGetContent$outboundSchema.parse(envelopeGetContent),
+  );
+}
+export function envelopeGetContentFromJSON(
+  jsonString: string,
+): SafeParseResult<EnvelopeGetContent, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EnvelopeGetContent$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EnvelopeGetContent' from JSON`,
   );
 }
 
@@ -2697,6 +3386,7 @@ export const EnvelopeGetResponse$inboundSchema: z.ZodType<
   documentMeta: z.lazy(() => EnvelopeGetDocumentMeta$inboundSchema),
   recipients: z.array(z.lazy(() => EnvelopeGetRecipient$inboundSchema)),
   fields: z.array(z.lazy(() => EnvelopeGetField$inboundSchema)),
+  contents: z.array(z.lazy(() => EnvelopeGetContent$inboundSchema)),
   envelopeItems: z.array(z.lazy(() => EnvelopeGetEnvelopeItem$inboundSchema)),
   directLink: z.nullable(z.lazy(() => EnvelopeGetDirectLink$inboundSchema)),
   team: z.lazy(() => EnvelopeGetTeam$inboundSchema),
@@ -2729,6 +3419,7 @@ export type EnvelopeGetResponse$Outbound = {
   documentMeta: EnvelopeGetDocumentMeta$Outbound;
   recipients: Array<EnvelopeGetRecipient$Outbound>;
   fields: Array<EnvelopeGetField$Outbound>;
+  contents: Array<EnvelopeGetContent$Outbound>;
   envelopeItems: Array<EnvelopeGetEnvelopeItem$Outbound>;
   directLink: EnvelopeGetDirectLink$Outbound | null;
   team: EnvelopeGetTeam$Outbound;
@@ -2768,6 +3459,7 @@ export const EnvelopeGetResponse$outboundSchema: z.ZodType<
   documentMeta: z.lazy(() => EnvelopeGetDocumentMeta$outboundSchema),
   recipients: z.array(z.lazy(() => EnvelopeGetRecipient$outboundSchema)),
   fields: z.array(z.lazy(() => EnvelopeGetField$outboundSchema)),
+  contents: z.array(z.lazy(() => EnvelopeGetContent$outboundSchema)),
   envelopeItems: z.array(z.lazy(() => EnvelopeGetEnvelopeItem$outboundSchema)),
   directLink: z.nullable(z.lazy(() => EnvelopeGetDirectLink$outboundSchema)),
   team: z.lazy(() => EnvelopeGetTeam$outboundSchema),

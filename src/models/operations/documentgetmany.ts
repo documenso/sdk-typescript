@@ -40,6 +40,7 @@ export type DocumentGetManySource = ClosedEnum<typeof DocumentGetManySource>;
 export const DocumentGetManyGlobalAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type DocumentGetManyGlobalAccessAuth = ClosedEnum<
   typeof DocumentGetManyGlobalAccessAuth
@@ -105,6 +106,7 @@ export type DocumentGetManySendStatus = ClosedEnum<
 export const DocumentGetManyAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type DocumentGetManyAccessAuth = ClosedEnum<
   typeof DocumentGetManyAccessAuth

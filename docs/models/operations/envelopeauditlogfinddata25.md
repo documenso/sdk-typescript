@@ -14,8 +14,9 @@ let value: EnvelopeAuditLogFindData25 = {
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `recipientEmail`   | *string*           | :heavy_check_mark: | N/A                |
-| `recipientName`    | *string*           | :heavy_check_mark: | N/A                |
-| `recipientId`      | *number*           | :heavy_check_mark: | N/A                |
+| Field                                                    | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `recipientEmail`                                         | *string*                                                 | :heavy_check_mark:                                       | N/A                                                      |
+| `recipientName`                                          | *string*                                                 | :heavy_check_mark:                                       | N/A                                                      |
+| `recipientId`                                            | *number*                                                 | :heavy_check_mark:                                       | N/A                                                      |
+| `method`                                                 | [operations.Method2](../../models/operations/method2.md) | :heavy_minus_sign:                                       | N/A                                                      |

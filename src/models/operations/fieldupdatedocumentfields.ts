@@ -91,6 +91,7 @@ export type FieldUpdateDocumentFieldsFieldMetaCheckboxRequest = {
   fontSize?: number | undefined;
   overflow?: FieldUpdateDocumentFieldsOverflowCheckbox | undefined;
   type: FieldUpdateDocumentFieldsTypeCheckboxEnum;
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldUpdateDocumentFieldsValueCheckbox> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -147,6 +148,7 @@ export type FieldUpdateDocumentFieldsFieldMetaRadioRequest = {
   fontSize?: number | undefined;
   overflow?: FieldUpdateDocumentFieldsOverflowRadio | undefined;
   type: FieldUpdateDocumentFieldsTypeRadioEnum;
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldUpdateDocumentFieldsValueRadio> | undefined;
   direction?: FieldUpdateDocumentFieldsDirectionRadio | undefined;
 };
@@ -461,6 +463,14 @@ export type FieldUpdateDocumentFieldsTextAlignInitials = ClosedEnum<
   typeof FieldUpdateDocumentFieldsTextAlignInitials
 >;
 
+export const FieldUpdateDocumentFieldsFontFamilyRequest = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type FieldUpdateDocumentFieldsFontFamilyRequest = ClosedEnum<
+  typeof FieldUpdateDocumentFieldsFontFamilyRequest
+>;
+
 export type FieldUpdateDocumentFieldsFieldMetaInitialsRequest = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -470,6 +480,7 @@ export type FieldUpdateDocumentFieldsFieldMetaInitialsRequest = {
   overflow?: FieldUpdateDocumentFieldsOverflowInitials | undefined;
   type: FieldUpdateDocumentFieldsTypeInitialsEnum;
   textAlign?: FieldUpdateDocumentFieldsTextAlignInitials | undefined;
+  fontFamily?: FieldUpdateDocumentFieldsFontFamilyRequest | undefined;
 };
 
 export type FieldUpdateDocumentFieldsFieldInitials = {
@@ -636,6 +647,7 @@ export type FieldUpdateDocumentFieldsFieldMetaCheckboxResponse = {
   fontSize?: number | undefined;
   overflow?: FieldUpdateDocumentFieldsOverflowResponse9 | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldUpdateDocumentFieldsValueResponse2> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -674,6 +686,7 @@ export type FieldUpdateDocumentFieldsFieldMetaRadioResponse = {
   fontSize?: number | undefined;
   overflow?: FieldUpdateDocumentFieldsOverflowResponse8 | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldUpdateDocumentFieldsValueResponse1> | undefined;
   direction?: FieldUpdateDocumentFieldsDirectionResponse1 | undefined;
 };
@@ -883,6 +896,14 @@ export type FieldUpdateDocumentFieldsTextAlignResponse1 = ClosedEnum<
   typeof FieldUpdateDocumentFieldsTextAlignResponse1
 >;
 
+export const FieldUpdateDocumentFieldsFontFamilyResponse = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type FieldUpdateDocumentFieldsFontFamilyResponse = ClosedEnum<
+  typeof FieldUpdateDocumentFieldsFontFamilyResponse
+>;
+
 export type FieldUpdateDocumentFieldsFieldMetaInitialsResponse = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -892,6 +913,7 @@ export type FieldUpdateDocumentFieldsFieldMetaInitialsResponse = {
   overflow?: FieldUpdateDocumentFieldsOverflowResponse2 | undefined;
   type: "initials";
   textAlign?: FieldUpdateDocumentFieldsTextAlignResponse1 | undefined;
+  fontFamily?: FieldUpdateDocumentFieldsFontFamilyResponse | undefined;
 };
 
 export const FieldUpdateDocumentFieldsOverflowResponse1 = {
@@ -952,6 +974,8 @@ export type FieldUpdateDocumentFieldsFieldResponse = {
     | FieldUpdateDocumentFieldsFieldMetaCheckboxResponse
     | FieldUpdateDocumentFieldsFieldMetaDropdownResponse
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -1265,6 +1289,7 @@ export const FieldUpdateDocumentFieldsFieldMetaCheckboxRequest$inboundSchema:
     overflow: FieldUpdateDocumentFieldsOverflowCheckbox$inboundSchema
       .optional(),
     type: FieldUpdateDocumentFieldsTypeCheckboxEnum$inboundSchema,
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => FieldUpdateDocumentFieldsValueCheckbox$inboundSchema),
     ).optional(),
@@ -1283,6 +1308,7 @@ export type FieldUpdateDocumentFieldsFieldMetaCheckboxRequest$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: string;
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldUpdateDocumentFieldsValueCheckbox$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -1304,6 +1330,7 @@ export const FieldUpdateDocumentFieldsFieldMetaCheckboxRequest$outboundSchema:
     overflow: FieldUpdateDocumentFieldsOverflowCheckbox$outboundSchema
       .optional(),
     type: FieldUpdateDocumentFieldsTypeCheckboxEnum$outboundSchema,
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => FieldUpdateDocumentFieldsValueCheckbox$outboundSchema),
     ).optional(),
@@ -1500,6 +1527,7 @@ export const FieldUpdateDocumentFieldsFieldMetaRadioRequest$inboundSchema:
     fontSize: z.number().default(12),
     overflow: FieldUpdateDocumentFieldsOverflowRadio$inboundSchema.optional(),
     type: FieldUpdateDocumentFieldsTypeRadioEnum$inboundSchema,
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => FieldUpdateDocumentFieldsValueRadio$inboundSchema),
     ).optional(),
@@ -1516,6 +1544,7 @@ export type FieldUpdateDocumentFieldsFieldMetaRadioRequest$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: string;
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldUpdateDocumentFieldsValueRadio$Outbound> | undefined;
   direction: string;
 };
@@ -1534,6 +1563,7 @@ export const FieldUpdateDocumentFieldsFieldMetaRadioRequest$outboundSchema:
     fontSize: z.number().default(12),
     overflow: FieldUpdateDocumentFieldsOverflowRadio$outboundSchema.optional(),
     type: FieldUpdateDocumentFieldsTypeRadioEnum$outboundSchema,
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => FieldUpdateDocumentFieldsValueRadio$outboundSchema),
     ).optional(),
@@ -2584,6 +2614,15 @@ export const FieldUpdateDocumentFieldsTextAlignInitials$outboundSchema:
     FieldUpdateDocumentFieldsTextAlignInitials$inboundSchema;
 
 /** @internal */
+export const FieldUpdateDocumentFieldsFontFamilyRequest$inboundSchema:
+  z.ZodNativeEnum<typeof FieldUpdateDocumentFieldsFontFamilyRequest> = z
+    .nativeEnum(FieldUpdateDocumentFieldsFontFamilyRequest);
+/** @internal */
+export const FieldUpdateDocumentFieldsFontFamilyRequest$outboundSchema:
+  z.ZodNativeEnum<typeof FieldUpdateDocumentFieldsFontFamilyRequest> =
+    FieldUpdateDocumentFieldsFontFamilyRequest$inboundSchema;
+
+/** @internal */
 export const FieldUpdateDocumentFieldsFieldMetaInitialsRequest$inboundSchema:
   z.ZodType<
     FieldUpdateDocumentFieldsFieldMetaInitialsRequest,
@@ -2600,6 +2639,8 @@ export const FieldUpdateDocumentFieldsFieldMetaInitialsRequest$inboundSchema:
     type: FieldUpdateDocumentFieldsTypeInitialsEnum$inboundSchema,
     textAlign: FieldUpdateDocumentFieldsTextAlignInitials$inboundSchema
       .optional(),
+    fontFamily: FieldUpdateDocumentFieldsFontFamilyRequest$inboundSchema
+      .optional(),
   });
 /** @internal */
 export type FieldUpdateDocumentFieldsFieldMetaInitialsRequest$Outbound = {
@@ -2611,6 +2652,7 @@ export type FieldUpdateDocumentFieldsFieldMetaInitialsRequest$Outbound = {
   overflow?: string | undefined;
   type: string;
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -2629,6 +2671,8 @@ export const FieldUpdateDocumentFieldsFieldMetaInitialsRequest$outboundSchema:
       .optional(),
     type: FieldUpdateDocumentFieldsTypeInitialsEnum$outboundSchema,
     textAlign: FieldUpdateDocumentFieldsTextAlignInitials$outboundSchema
+      .optional(),
+    fontFamily: FieldUpdateDocumentFieldsFontFamilyRequest$outboundSchema
       .optional(),
   });
 
@@ -3349,6 +3393,7 @@ export const FieldUpdateDocumentFieldsFieldMetaCheckboxResponse$inboundSchema:
     overflow: FieldUpdateDocumentFieldsOverflowResponse9$inboundSchema
       .optional(),
     type: z.literal("checkbox"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => FieldUpdateDocumentFieldsValueResponse2$inboundSchema),
     ).optional(),
@@ -3366,6 +3411,7 @@ export type FieldUpdateDocumentFieldsFieldMetaCheckboxResponse$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldUpdateDocumentFieldsValueResponse2$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -3387,6 +3433,7 @@ export const FieldUpdateDocumentFieldsFieldMetaCheckboxResponse$outboundSchema:
     overflow: FieldUpdateDocumentFieldsOverflowResponse9$outboundSchema
       .optional(),
     type: z.literal("checkbox"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => FieldUpdateDocumentFieldsValueResponse2$outboundSchema),
     ).optional(),
@@ -3509,6 +3556,7 @@ export const FieldUpdateDocumentFieldsFieldMetaRadioResponse$inboundSchema:
     overflow: FieldUpdateDocumentFieldsOverflowResponse8$inboundSchema
       .optional(),
     type: z.literal("radio"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => FieldUpdateDocumentFieldsValueResponse1$inboundSchema),
     ).optional(),
@@ -3524,6 +3572,7 @@ export type FieldUpdateDocumentFieldsFieldMetaRadioResponse$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldUpdateDocumentFieldsValueResponse1$Outbound> | undefined;
   direction: string;
 };
@@ -3543,6 +3592,7 @@ export const FieldUpdateDocumentFieldsFieldMetaRadioResponse$outboundSchema:
     overflow: FieldUpdateDocumentFieldsOverflowResponse8$outboundSchema
       .optional(),
     type: z.literal("radio"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => FieldUpdateDocumentFieldsValueResponse1$outboundSchema),
     ).optional(),
@@ -4126,6 +4176,15 @@ export const FieldUpdateDocumentFieldsTextAlignResponse1$outboundSchema:
     FieldUpdateDocumentFieldsTextAlignResponse1$inboundSchema;
 
 /** @internal */
+export const FieldUpdateDocumentFieldsFontFamilyResponse$inboundSchema:
+  z.ZodNativeEnum<typeof FieldUpdateDocumentFieldsFontFamilyResponse> = z
+    .nativeEnum(FieldUpdateDocumentFieldsFontFamilyResponse);
+/** @internal */
+export const FieldUpdateDocumentFieldsFontFamilyResponse$outboundSchema:
+  z.ZodNativeEnum<typeof FieldUpdateDocumentFieldsFontFamilyResponse> =
+    FieldUpdateDocumentFieldsFontFamilyResponse$inboundSchema;
+
+/** @internal */
 export const FieldUpdateDocumentFieldsFieldMetaInitialsResponse$inboundSchema:
   z.ZodType<
     FieldUpdateDocumentFieldsFieldMetaInitialsResponse,
@@ -4142,6 +4201,8 @@ export const FieldUpdateDocumentFieldsFieldMetaInitialsResponse$inboundSchema:
     type: z.literal("initials"),
     textAlign: FieldUpdateDocumentFieldsTextAlignResponse1$inboundSchema
       .optional(),
+    fontFamily: FieldUpdateDocumentFieldsFontFamilyResponse$inboundSchema
+      .optional(),
   });
 /** @internal */
 export type FieldUpdateDocumentFieldsFieldMetaInitialsResponse$Outbound = {
@@ -4153,6 +4214,7 @@ export type FieldUpdateDocumentFieldsFieldMetaInitialsResponse$Outbound = {
   overflow?: string | undefined;
   type: "initials";
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -4171,6 +4233,8 @@ export const FieldUpdateDocumentFieldsFieldMetaInitialsResponse$outboundSchema:
       .optional(),
     type: z.literal("initials"),
     textAlign: FieldUpdateDocumentFieldsTextAlignResponse1$outboundSchema
+      .optional(),
+    fontFamily: FieldUpdateDocumentFieldsFontFamilyResponse$outboundSchema
       .optional(),
   });
 
@@ -4424,6 +4488,8 @@ export const FieldUpdateDocumentFieldsFieldResponse$inboundSchema: z.ZodType<
       ),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });
@@ -4454,6 +4520,8 @@ export type FieldUpdateDocumentFieldsFieldResponse$Outbound = {
     | FieldUpdateDocumentFieldsFieldMetaCheckboxResponse$Outbound
     | FieldUpdateDocumentFieldsFieldMetaDropdownResponse$Outbound
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -4511,6 +4579,8 @@ export const FieldUpdateDocumentFieldsFieldResponse$outboundSchema: z.ZodType<
       ),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });

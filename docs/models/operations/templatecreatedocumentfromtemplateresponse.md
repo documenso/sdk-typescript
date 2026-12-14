@@ -120,6 +120,8 @@ let value: TemplateCreateDocumentFromTemplateResponse = {
         fontSize: 12,
         type: "text",
       },
+      groupId: "<id>",
+      externalId: "<id>",
     },
   ],
 };

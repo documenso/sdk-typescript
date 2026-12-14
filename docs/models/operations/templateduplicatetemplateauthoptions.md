@@ -7,7 +7,7 @@ import { TemplateDuplicateTemplateAuthOptions } from "@documenso/sdk-typescript/
 
 let value: TemplateDuplicateTemplateAuthOptions = {
   globalAccessAuth: [
-    "ACCOUNT",
+    "TWO_FACTOR_AUTH",
   ],
   globalActionAuth: [
     "ACCOUNT",

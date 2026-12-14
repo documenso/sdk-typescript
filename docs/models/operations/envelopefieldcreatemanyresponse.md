@@ -27,6 +27,8 @@ let value: EnvelopeFieldCreateManyResponse = {
         fontSize: 12,
         type: "dropdown",
       },
+      groupId: "<id>",
+      externalId: "<id>",
     },
   ],
 };

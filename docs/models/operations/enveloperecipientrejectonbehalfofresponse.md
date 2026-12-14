@@ -51,6 +51,8 @@ let value: EnvelopeRecipientRejectOnBehalfOfResponse = {
         fontSize: 12,
         type: "initials",
       },
+      groupId: "<id>",
+      externalId: "<id>",
     },
   ],
 };

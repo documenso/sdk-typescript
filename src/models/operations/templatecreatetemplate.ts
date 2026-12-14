@@ -21,6 +21,7 @@ export type TemplateCreateTemplateVisibility = ClosedEnum<
 export const TemplateCreateTemplateGlobalAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type TemplateCreateTemplateGlobalAccessAuth = ClosedEnum<
   typeof TemplateCreateTemplateGlobalAccessAuth

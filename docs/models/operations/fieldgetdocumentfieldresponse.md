@@ -25,6 +25,8 @@ let value: FieldGetDocumentFieldResponse = {
     fontSize: 12,
     type: "name",
   },
+  groupId: "<id>",
+  externalId: "<id>",
 };
 ```
 
@@ -46,5 +48,7 @@ let value: FieldGetDocumentFieldResponse = {
 | `customText`                                                                                         | *string*                                                                                             | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
 | `inserted`                                                                                           | *boolean*                                                                                            | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
 | `fieldMeta`                                                                                          | *operations.FieldGetDocumentFieldFieldMetaUnion*                                                     | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| `groupId`                                                                                            | *string*                                                                                             | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| `externalId`                                                                                         | *string*                                                                                             | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
 | `documentId`                                                                                         | *number*                                                                                             | :heavy_minus_sign:                                                                                   | N/A                                                                                                  |
 | `templateId`                                                                                         | *number*                                                                                             | :heavy_minus_sign:                                                                                   | N/A                                                                                                  |

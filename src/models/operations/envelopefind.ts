@@ -123,7 +123,7 @@ export type EnvelopeFindRequest = {
    */
   hasExpiredRecipients?: EnvelopeFindHasExpiredRecipients | undefined;
   /**
-   * Filter envelopes by folder ID.
+   * Filter envelopes by folder ID. When omitted, only root-level envelopes (not in any folder) are returned.
    */
   folderId?: string | undefined;
   orderByColumn?: EnvelopeFindOrderByColumn | undefined;
@@ -174,6 +174,7 @@ export type EnvelopeFindTemplateType = ClosedEnum<
 export const EnvelopeFindGlobalAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type EnvelopeFindGlobalAccessAuth = ClosedEnum<
   typeof EnvelopeFindGlobalAccessAuth
@@ -235,6 +236,7 @@ export type EnvelopeFindSendStatus = ClosedEnum<typeof EnvelopeFindSendStatus>;
 export const EnvelopeFindAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type EnvelopeFindAccessAuth = ClosedEnum<typeof EnvelopeFindAccessAuth>;
 

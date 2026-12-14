@@ -7,7 +7,7 @@ import { RecipientCreateTemplateRecipientsAuthOptions } from "@documenso/sdk-typ
 
 let value: RecipientCreateTemplateRecipientsAuthOptions = {
   accessAuth: [
-    "TWO_FACTOR_AUTH",
+    "EXTERNAL_TWO_FACTOR_AUTH",
   ],
   actionAuth: [
     "ACCOUNT",

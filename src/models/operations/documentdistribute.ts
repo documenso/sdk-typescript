@@ -126,6 +126,7 @@ export type DocumentDistributeSource = ClosedEnum<
 export const DocumentDistributeGlobalAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type DocumentDistributeGlobalAccessAuth = ClosedEnum<
   typeof DocumentDistributeGlobalAccessAuth

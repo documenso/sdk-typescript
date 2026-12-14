@@ -20,6 +20,7 @@ export type EnvelopeUpdateVisibilityRequest = ClosedEnum<
 export const EnvelopeUpdateGlobalAccessAuthRequest = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type EnvelopeUpdateGlobalAccessAuthRequest = ClosedEnum<
   typeof EnvelopeUpdateGlobalAccessAuthRequest
@@ -271,6 +272,7 @@ export type EnvelopeUpdateTemplateTypeResponse = ClosedEnum<
 export const EnvelopeUpdateGlobalAccessAuthResponse = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type EnvelopeUpdateGlobalAccessAuthResponse = ClosedEnum<
   typeof EnvelopeUpdateGlobalAccessAuthResponse

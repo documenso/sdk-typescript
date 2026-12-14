@@ -7,7 +7,7 @@ import { RecipientUpdateDocumentRecipientsAuthOptions } from "@documenso/sdk-typ
 
 let value: RecipientUpdateDocumentRecipientsAuthOptions = {
   accessAuth: [
-    "TWO_FACTOR_AUTH",
+    "EXTERNAL_TWO_FACTOR_AUTH",
   ],
   actionAuth: [],
 };

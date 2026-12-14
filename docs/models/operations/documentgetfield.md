@@ -24,6 +24,8 @@ let value: DocumentGetField = {
     type: "radio",
     direction: "vertical",
   },
+  groupId: "<id>",
+  externalId: "<id>",
 };
 ```
 
@@ -45,5 +47,7 @@ let value: DocumentGetField = {
 | `customText`                                                                               | *string*                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
 | `inserted`                                                                                 | *boolean*                                                                                  | :heavy_check_mark:                                                                         | N/A                                                                                        |
 | `fieldMeta`                                                                                | *operations.DocumentGetFieldMetaUnion*                                                     | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `groupId`                                                                                  | *string*                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `externalId`                                                                               | *string*                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
 | `documentId`                                                                               | *number*                                                                                   | :heavy_minus_sign:                                                                         | N/A                                                                                        |
 | `templateId`                                                                               | *number*                                                                                   | :heavy_minus_sign:                                                                         | N/A                                                                                        |

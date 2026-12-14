@@ -46,6 +46,8 @@ export type EnvelopeFieldUpdateManyDataDropdown = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaDropdownRequest | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -92,6 +94,7 @@ export type EnvelopeFieldUpdateManyFieldMetaCheckboxRequest = {
   fontSize?: number | undefined;
   overflow?: EnvelopeFieldUpdateManyOverflowCheckbox | undefined;
   type: EnvelopeFieldUpdateManyTypeCheckboxEnum;
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeFieldUpdateManyValueCheckbox> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -103,6 +106,8 @@ export type EnvelopeFieldUpdateManyDataCheckbox = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaCheckboxRequest | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -149,6 +154,7 @@ export type EnvelopeFieldUpdateManyFieldMetaRadioRequest = {
   fontSize?: number | undefined;
   overflow?: EnvelopeFieldUpdateManyOverflowRadio | undefined;
   type: EnvelopeFieldUpdateManyTypeRadioEnum;
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeFieldUpdateManyValueRadio> | undefined;
   direction?: EnvelopeFieldUpdateManyDirectionRadio | undefined;
 };
@@ -158,6 +164,8 @@ export type EnvelopeFieldUpdateManyDataRadio = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaRadioRequest | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -223,6 +231,8 @@ export type EnvelopeFieldUpdateManyDataNumber = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaNumberRequest | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -286,6 +296,8 @@ export type EnvelopeFieldUpdateManyDataText = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaTextRequest | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -335,6 +347,8 @@ export type EnvelopeFieldUpdateManyDataDate = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaDateRequest | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -384,6 +398,8 @@ export type EnvelopeFieldUpdateManyDataEmail = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaEmailRequest | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -433,6 +449,8 @@ export type EnvelopeFieldUpdateManyDataName = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaNameRequest | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -466,6 +484,14 @@ export type EnvelopeFieldUpdateManyTextAlignInitials = ClosedEnum<
   typeof EnvelopeFieldUpdateManyTextAlignInitials
 >;
 
+export const EnvelopeFieldUpdateManyFontFamilyRequest = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type EnvelopeFieldUpdateManyFontFamilyRequest = ClosedEnum<
+  typeof EnvelopeFieldUpdateManyFontFamilyRequest
+>;
+
 export type EnvelopeFieldUpdateManyFieldMetaInitialsRequest = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -475,6 +501,7 @@ export type EnvelopeFieldUpdateManyFieldMetaInitialsRequest = {
   overflow?: EnvelopeFieldUpdateManyOverflowInitials | undefined;
   type: EnvelopeFieldUpdateManyTypeInitialsEnum;
   textAlign?: EnvelopeFieldUpdateManyTextAlignInitials | undefined;
+  fontFamily?: EnvelopeFieldUpdateManyFontFamilyRequest | undefined;
 };
 
 export type EnvelopeFieldUpdateManyDataInitials = {
@@ -482,6 +509,8 @@ export type EnvelopeFieldUpdateManyDataInitials = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaInitialsRequest | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -493,6 +522,8 @@ export type EnvelopeFieldUpdateManyDataFreeSignature = {
   type: "FREE_SIGNATURE";
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -532,6 +563,8 @@ export type EnvelopeFieldUpdateManyDataSignature = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaSignatureRequest | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -644,6 +677,7 @@ export type EnvelopeFieldUpdateManyFieldMetaCheckboxResponse = {
   fontSize?: number | undefined;
   overflow?: EnvelopeFieldUpdateManyOverflowResponse9 | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeFieldUpdateManyValueResponse2> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -682,6 +716,7 @@ export type EnvelopeFieldUpdateManyFieldMetaRadioResponse = {
   fontSize?: number | undefined;
   overflow?: EnvelopeFieldUpdateManyOverflowResponse8 | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeFieldUpdateManyValueResponse1> | undefined;
   direction?: EnvelopeFieldUpdateManyDirectionResponse1 | undefined;
 };
@@ -891,6 +926,14 @@ export type EnvelopeFieldUpdateManyTextAlignResponse1 = ClosedEnum<
   typeof EnvelopeFieldUpdateManyTextAlignResponse1
 >;
 
+export const EnvelopeFieldUpdateManyFontFamilyResponse = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type EnvelopeFieldUpdateManyFontFamilyResponse = ClosedEnum<
+  typeof EnvelopeFieldUpdateManyFontFamilyResponse
+>;
+
 export type EnvelopeFieldUpdateManyFieldMetaInitialsResponse = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -900,6 +943,7 @@ export type EnvelopeFieldUpdateManyFieldMetaInitialsResponse = {
   overflow?: EnvelopeFieldUpdateManyOverflowResponse2 | undefined;
   type: "initials";
   textAlign?: EnvelopeFieldUpdateManyTextAlignResponse1 | undefined;
+  fontFamily?: EnvelopeFieldUpdateManyFontFamilyResponse | undefined;
 };
 
 export const EnvelopeFieldUpdateManyOverflowResponse1 = {
@@ -960,6 +1004,8 @@ export type EnvelopeFieldUpdateManyDataResponse = {
     | EnvelopeFieldUpdateManyFieldMetaCheckboxResponse
     | EnvelopeFieldUpdateManyFieldMetaDropdownResponse
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -1121,6 +1167,8 @@ export const EnvelopeFieldUpdateManyDataDropdown$inboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -1135,6 +1183,8 @@ export type EnvelopeFieldUpdateManyDataDropdown$Outbound = {
     | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -1154,6 +1204,8 @@ export const EnvelopeFieldUpdateManyDataDropdown$outboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -1270,6 +1322,7 @@ export const EnvelopeFieldUpdateManyFieldMetaCheckboxRequest$inboundSchema:
     fontSize: z.number().default(12),
     overflow: EnvelopeFieldUpdateManyOverflowCheckbox$inboundSchema.optional(),
     type: EnvelopeFieldUpdateManyTypeCheckboxEnum$inboundSchema,
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => EnvelopeFieldUpdateManyValueCheckbox$inboundSchema),
     ).optional(),
@@ -1288,6 +1341,7 @@ export type EnvelopeFieldUpdateManyFieldMetaCheckboxRequest$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: string;
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeFieldUpdateManyValueCheckbox$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -1308,6 +1362,7 @@ export const EnvelopeFieldUpdateManyFieldMetaCheckboxRequest$outboundSchema:
     fontSize: z.number().default(12),
     overflow: EnvelopeFieldUpdateManyOverflowCheckbox$outboundSchema.optional(),
     type: EnvelopeFieldUpdateManyTypeCheckboxEnum$outboundSchema,
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => EnvelopeFieldUpdateManyValueCheckbox$outboundSchema),
     ).optional(),
@@ -1356,6 +1411,8 @@ export const EnvelopeFieldUpdateManyDataCheckbox$inboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -1370,6 +1427,8 @@ export type EnvelopeFieldUpdateManyDataCheckbox$Outbound = {
     | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -1389,6 +1448,8 @@ export const EnvelopeFieldUpdateManyDataCheckbox$outboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -1507,6 +1568,7 @@ export const EnvelopeFieldUpdateManyFieldMetaRadioRequest$inboundSchema:
     fontSize: z.number().default(12),
     overflow: EnvelopeFieldUpdateManyOverflowRadio$inboundSchema.optional(),
     type: EnvelopeFieldUpdateManyTypeRadioEnum$inboundSchema,
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => EnvelopeFieldUpdateManyValueRadio$inboundSchema),
     ).optional(),
@@ -1523,6 +1585,7 @@ export type EnvelopeFieldUpdateManyFieldMetaRadioRequest$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: string;
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeFieldUpdateManyValueRadio$Outbound> | undefined;
   direction: string;
 };
@@ -1541,6 +1604,7 @@ export const EnvelopeFieldUpdateManyFieldMetaRadioRequest$outboundSchema:
     fontSize: z.number().default(12),
     overflow: EnvelopeFieldUpdateManyOverflowRadio$outboundSchema.optional(),
     type: EnvelopeFieldUpdateManyTypeRadioEnum$outboundSchema,
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => EnvelopeFieldUpdateManyValueRadio$outboundSchema),
     ).optional(),
@@ -1587,6 +1651,8 @@ export const EnvelopeFieldUpdateManyDataRadio$inboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -1599,6 +1665,8 @@ export type EnvelopeFieldUpdateManyDataRadio$Outbound = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaRadioRequest$Outbound | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -1618,6 +1686,8 @@ export const EnvelopeFieldUpdateManyDataRadio$outboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -1791,6 +1861,8 @@ export const EnvelopeFieldUpdateManyDataNumber$inboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -1805,6 +1877,8 @@ export type EnvelopeFieldUpdateManyDataNumber$Outbound = {
     | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -1824,6 +1898,8 @@ export const EnvelopeFieldUpdateManyDataNumber$outboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -1989,6 +2065,8 @@ export const EnvelopeFieldUpdateManyDataText$inboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -2001,6 +2079,8 @@ export type EnvelopeFieldUpdateManyDataText$Outbound = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaTextRequest$Outbound | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -2020,6 +2100,8 @@ export const EnvelopeFieldUpdateManyDataText$outboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -2159,6 +2241,8 @@ export const EnvelopeFieldUpdateManyDataDate$inboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -2171,6 +2255,8 @@ export type EnvelopeFieldUpdateManyDataDate$Outbound = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaDateRequest$Outbound | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -2190,6 +2276,8 @@ export const EnvelopeFieldUpdateManyDataDate$outboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -2333,6 +2421,8 @@ export const EnvelopeFieldUpdateManyDataEmail$inboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -2345,6 +2435,8 @@ export type EnvelopeFieldUpdateManyDataEmail$Outbound = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaEmailRequest$Outbound | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -2364,6 +2456,8 @@ export const EnvelopeFieldUpdateManyDataEmail$outboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -2501,6 +2595,8 @@ export const EnvelopeFieldUpdateManyDataName$inboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -2513,6 +2609,8 @@ export type EnvelopeFieldUpdateManyDataName$Outbound = {
   fieldMeta?: EnvelopeFieldUpdateManyFieldMetaNameRequest$Outbound | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -2532,6 +2630,8 @@ export const EnvelopeFieldUpdateManyDataName$outboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -2586,6 +2686,15 @@ export const EnvelopeFieldUpdateManyTextAlignInitials$outboundSchema:
     EnvelopeFieldUpdateManyTextAlignInitials$inboundSchema;
 
 /** @internal */
+export const EnvelopeFieldUpdateManyFontFamilyRequest$inboundSchema:
+  z.ZodNativeEnum<typeof EnvelopeFieldUpdateManyFontFamilyRequest> = z
+    .nativeEnum(EnvelopeFieldUpdateManyFontFamilyRequest);
+/** @internal */
+export const EnvelopeFieldUpdateManyFontFamilyRequest$outboundSchema:
+  z.ZodNativeEnum<typeof EnvelopeFieldUpdateManyFontFamilyRequest> =
+    EnvelopeFieldUpdateManyFontFamilyRequest$inboundSchema;
+
+/** @internal */
 export const EnvelopeFieldUpdateManyFieldMetaInitialsRequest$inboundSchema:
   z.ZodType<
     EnvelopeFieldUpdateManyFieldMetaInitialsRequest,
@@ -2601,6 +2710,8 @@ export const EnvelopeFieldUpdateManyFieldMetaInitialsRequest$inboundSchema:
     type: EnvelopeFieldUpdateManyTypeInitialsEnum$inboundSchema,
     textAlign: EnvelopeFieldUpdateManyTextAlignInitials$inboundSchema
       .optional(),
+    fontFamily: EnvelopeFieldUpdateManyFontFamilyRequest$inboundSchema
+      .optional(),
   });
 /** @internal */
 export type EnvelopeFieldUpdateManyFieldMetaInitialsRequest$Outbound = {
@@ -2612,6 +2723,7 @@ export type EnvelopeFieldUpdateManyFieldMetaInitialsRequest$Outbound = {
   overflow?: string | undefined;
   type: string;
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -2629,6 +2741,8 @@ export const EnvelopeFieldUpdateManyFieldMetaInitialsRequest$outboundSchema:
     overflow: EnvelopeFieldUpdateManyOverflowInitials$outboundSchema.optional(),
     type: EnvelopeFieldUpdateManyTypeInitialsEnum$outboundSchema,
     textAlign: EnvelopeFieldUpdateManyTextAlignInitials$outboundSchema
+      .optional(),
+    fontFamily: EnvelopeFieldUpdateManyFontFamilyRequest$outboundSchema
       .optional(),
   });
 
@@ -2670,6 +2784,8 @@ export const EnvelopeFieldUpdateManyDataInitials$inboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -2684,6 +2800,8 @@ export type EnvelopeFieldUpdateManyDataInitials$Outbound = {
     | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -2703,6 +2821,8 @@ export const EnvelopeFieldUpdateManyDataInitials$outboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -2739,6 +2859,8 @@ export const EnvelopeFieldUpdateManyDataFreeSignature$inboundSchema: z.ZodType<
   type: z.literal("FREE_SIGNATURE"),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -2750,6 +2872,8 @@ export type EnvelopeFieldUpdateManyDataFreeSignature$Outbound = {
   type: "FREE_SIGNATURE";
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -2766,6 +2890,8 @@ export const EnvelopeFieldUpdateManyDataFreeSignature$outboundSchema: z.ZodType<
   type: z.literal("FREE_SIGNATURE"),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -2901,6 +3027,8 @@ export const EnvelopeFieldUpdateManyDataSignature$inboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -2915,6 +3043,8 @@ export type EnvelopeFieldUpdateManyDataSignature$Outbound = {
     | undefined;
   id: number;
   envelopeItemId?: string | undefined;
+  groupId?: string | null | undefined;
+  externalId?: string | null | undefined;
   page?: number | undefined;
   positionX?: number | undefined;
   positionY?: number | undefined;
@@ -2934,6 +3064,8 @@ export const EnvelopeFieldUpdateManyDataSignature$outboundSchema: z.ZodType<
   ).optional(),
   id: z.number(),
   envelopeItemId: z.string().optional(),
+  groupId: z.nullable(z.string()).optional(),
+  externalId: z.nullable(z.string()).optional(),
   page: z.number().optional(),
   positionX: z.number().optional(),
   positionY: z.number().optional(),
@@ -3335,6 +3467,7 @@ export const EnvelopeFieldUpdateManyFieldMetaCheckboxResponse$inboundSchema:
     fontSize: z.number().default(12),
     overflow: EnvelopeFieldUpdateManyOverflowResponse9$inboundSchema.optional(),
     type: z.literal("checkbox"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => EnvelopeFieldUpdateManyValueResponse2$inboundSchema),
     ).optional(),
@@ -3353,6 +3486,7 @@ export type EnvelopeFieldUpdateManyFieldMetaCheckboxResponse$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeFieldUpdateManyValueResponse2$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -3374,6 +3508,7 @@ export const EnvelopeFieldUpdateManyFieldMetaCheckboxResponse$outboundSchema:
     overflow: EnvelopeFieldUpdateManyOverflowResponse9$outboundSchema
       .optional(),
     type: z.literal("checkbox"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => EnvelopeFieldUpdateManyValueResponse2$outboundSchema),
     ).optional(),
@@ -3490,6 +3625,7 @@ export const EnvelopeFieldUpdateManyFieldMetaRadioResponse$inboundSchema:
     fontSize: z.number().default(12),
     overflow: EnvelopeFieldUpdateManyOverflowResponse8$inboundSchema.optional(),
     type: z.literal("radio"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => EnvelopeFieldUpdateManyValueResponse1$inboundSchema),
     ).optional(),
@@ -3506,6 +3642,7 @@ export type EnvelopeFieldUpdateManyFieldMetaRadioResponse$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeFieldUpdateManyValueResponse1$Outbound> | undefined;
   direction: string;
 };
@@ -3525,6 +3662,7 @@ export const EnvelopeFieldUpdateManyFieldMetaRadioResponse$outboundSchema:
     overflow: EnvelopeFieldUpdateManyOverflowResponse8$outboundSchema
       .optional(),
     type: z.literal("radio"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => EnvelopeFieldUpdateManyValueResponse1$outboundSchema),
     ).optional(),
@@ -4106,6 +4244,15 @@ export const EnvelopeFieldUpdateManyTextAlignResponse1$outboundSchema:
     EnvelopeFieldUpdateManyTextAlignResponse1$inboundSchema;
 
 /** @internal */
+export const EnvelopeFieldUpdateManyFontFamilyResponse$inboundSchema:
+  z.ZodNativeEnum<typeof EnvelopeFieldUpdateManyFontFamilyResponse> = z
+    .nativeEnum(EnvelopeFieldUpdateManyFontFamilyResponse);
+/** @internal */
+export const EnvelopeFieldUpdateManyFontFamilyResponse$outboundSchema:
+  z.ZodNativeEnum<typeof EnvelopeFieldUpdateManyFontFamilyResponse> =
+    EnvelopeFieldUpdateManyFontFamilyResponse$inboundSchema;
+
+/** @internal */
 export const EnvelopeFieldUpdateManyFieldMetaInitialsResponse$inboundSchema:
   z.ZodType<
     EnvelopeFieldUpdateManyFieldMetaInitialsResponse,
@@ -4121,6 +4268,8 @@ export const EnvelopeFieldUpdateManyFieldMetaInitialsResponse$inboundSchema:
     type: z.literal("initials"),
     textAlign: EnvelopeFieldUpdateManyTextAlignResponse1$inboundSchema
       .optional(),
+    fontFamily: EnvelopeFieldUpdateManyFontFamilyResponse$inboundSchema
+      .optional(),
   });
 /** @internal */
 export type EnvelopeFieldUpdateManyFieldMetaInitialsResponse$Outbound = {
@@ -4132,6 +4281,7 @@ export type EnvelopeFieldUpdateManyFieldMetaInitialsResponse$Outbound = {
   overflow?: string | undefined;
   type: "initials";
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -4150,6 +4300,8 @@ export const EnvelopeFieldUpdateManyFieldMetaInitialsResponse$outboundSchema:
       .optional(),
     type: z.literal("initials"),
     textAlign: EnvelopeFieldUpdateManyTextAlignResponse1$outboundSchema
+      .optional(),
+    fontFamily: EnvelopeFieldUpdateManyFontFamilyResponse$outboundSchema
       .optional(),
   });
 
@@ -4373,6 +4525,8 @@ export const EnvelopeFieldUpdateManyDataResponse$inboundSchema: z.ZodType<
       ),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });
@@ -4403,6 +4557,8 @@ export type EnvelopeFieldUpdateManyDataResponse$Outbound = {
     | EnvelopeFieldUpdateManyFieldMetaCheckboxResponse$Outbound
     | EnvelopeFieldUpdateManyFieldMetaDropdownResponse$Outbound
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -4454,6 +4610,8 @@ export const EnvelopeFieldUpdateManyDataResponse$outboundSchema: z.ZodType<
       ),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });

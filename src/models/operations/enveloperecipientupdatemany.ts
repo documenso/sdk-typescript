@@ -33,6 +33,7 @@ export type EnvelopeRecipientUpdateManyRoleRequest = ClosedEnum<
 export const EnvelopeRecipientUpdateManyAccessAuthRequest = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type EnvelopeRecipientUpdateManyAccessAuthRequest = ClosedEnum<
   typeof EnvelopeRecipientUpdateManyAccessAuthRequest
@@ -103,6 +104,7 @@ export type EnvelopeRecipientUpdateManySendStatus = ClosedEnum<
 export const EnvelopeRecipientUpdateManyAuthOptionsAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type EnvelopeRecipientUpdateManyAuthOptionsAccessAuth = ClosedEnum<
   typeof EnvelopeRecipientUpdateManyAuthOptionsAccessAuth
@@ -240,7 +242,7 @@ export const EnvelopeRecipientUpdateManyDataRequest$inboundSchema: z.ZodType<
   ]).optional(),
   name: z.string().optional(),
   role: EnvelopeRecipientUpdateManyRoleRequest$inboundSchema.optional(),
-  signingOrder: z.number().optional(),
+  signingOrder: z.number().int().optional(),
   accessAuth: z.array(
     EnvelopeRecipientUpdateManyAccessAuthRequest$inboundSchema,
   ).optional(),
@@ -272,7 +274,7 @@ export const EnvelopeRecipientUpdateManyDataRequest$outboundSchema: z.ZodType<
   ]).optional(),
   name: z.string().optional(),
   role: EnvelopeRecipientUpdateManyRoleRequest$outboundSchema.optional(),
-  signingOrder: z.number().optional(),
+  signingOrder: z.number().int().optional(),
   accessAuth: z.array(
     EnvelopeRecipientUpdateManyAccessAuthRequest$outboundSchema,
   ).optional(),

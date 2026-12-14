@@ -12,17 +12,9 @@ let value: EnvelopeAuditLogFindData32 = {
   fieldType: "<value>",
   changes: [
     {
-      type: "POSITION",
-      from: {
-        page: 6349.45,
-        positionX: 9065.35,
-        positionY: 5207.41,
-      },
-      to: {
-        page: 3540.14,
-        positionX: 9008.77,
-        positionY: 3467.71,
-      },
+      type: "EXTERNAL_ID",
+      from: null,
+      to: "<value>",
     },
   ],
 };

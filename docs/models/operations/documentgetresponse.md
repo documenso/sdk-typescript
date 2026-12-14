@@ -100,6 +100,8 @@ let value: DocumentGetResponse = {
         fontSize: 12,
         type: "number",
       },
+      groupId: "<id>",
+      externalId: "<id>",
     },
   ],
 };

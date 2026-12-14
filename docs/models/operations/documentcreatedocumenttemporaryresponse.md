@@ -125,10 +125,12 @@ let value: DocumentCreateDocumentTemporaryResponse = {
           fontSize: 12,
           type: "initials",
         },
+        groupId: "<id>",
+        externalId: "<id>",
       },
     ],
   },
-  uploadUrl: "https://turbulent-plastic.info",
+  uploadUrl: "https://lucky-wombat.info",
 };
 ```
 
