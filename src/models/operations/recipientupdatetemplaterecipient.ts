@@ -22,6 +22,7 @@ export type RecipientUpdateTemplateRecipientRoleRequest = ClosedEnum<
 export const RecipientUpdateTemplateRecipientAccessAuthRequest = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type RecipientUpdateTemplateRecipientAccessAuthRequest = ClosedEnum<
   typeof RecipientUpdateTemplateRecipientAccessAuthRequest
@@ -96,6 +97,7 @@ export type RecipientUpdateTemplateRecipientSendStatus = ClosedEnum<
 export const RecipientUpdateTemplateRecipientAuthOptionsAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type RecipientUpdateTemplateRecipientAuthOptionsAccessAuth = ClosedEnum<
   typeof RecipientUpdateTemplateRecipientAuthOptionsAccessAuth
@@ -192,6 +194,7 @@ export type RecipientUpdateTemplateRecipientFieldMetaCheckbox = {
   fontSize?: number | undefined;
   overflow?: RecipientUpdateTemplateRecipientOverflow9 | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<RecipientUpdateTemplateRecipientValue2> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -230,6 +233,7 @@ export type RecipientUpdateTemplateRecipientFieldMetaRadio = {
   fontSize?: number | undefined;
   overflow?: RecipientUpdateTemplateRecipientOverflow8 | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<RecipientUpdateTemplateRecipientValue1> | undefined;
   direction?: RecipientUpdateTemplateRecipientDirection1 | undefined;
 };
@@ -439,6 +443,14 @@ export type RecipientUpdateTemplateRecipientTextAlign1 = ClosedEnum<
   typeof RecipientUpdateTemplateRecipientTextAlign1
 >;
 
+export const RecipientUpdateTemplateRecipientFontFamily = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type RecipientUpdateTemplateRecipientFontFamily = ClosedEnum<
+  typeof RecipientUpdateTemplateRecipientFontFamily
+>;
+
 export type RecipientUpdateTemplateRecipientFieldMetaInitials = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -448,6 +460,7 @@ export type RecipientUpdateTemplateRecipientFieldMetaInitials = {
   overflow?: RecipientUpdateTemplateRecipientOverflow2 | undefined;
   type: "initials";
   textAlign?: RecipientUpdateTemplateRecipientTextAlign1 | undefined;
+  fontFamily?: RecipientUpdateTemplateRecipientFontFamily | undefined;
 };
 
 export const RecipientUpdateTemplateRecipientOverflow1 = {
@@ -508,6 +521,8 @@ export type RecipientUpdateTemplateRecipientField = {
     | RecipientUpdateTemplateRecipientFieldMetaCheckbox
     | RecipientUpdateTemplateRecipientFieldMetaDropdown
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -575,7 +590,7 @@ export const RecipientUpdateTemplateRecipientRecipient$inboundSchema: z.ZodType<
   email: z.string().optional(),
   name: z.string().optional(),
   role: RecipientUpdateTemplateRecipientRoleRequest$inboundSchema.optional(),
-  signingOrder: z.number().optional(),
+  signingOrder: z.number().int().optional(),
   accessAuth: z.array(
     RecipientUpdateTemplateRecipientAccessAuthRequest$inboundSchema,
   ).optional(),
@@ -605,7 +620,7 @@ export const RecipientUpdateTemplateRecipientRecipient$outboundSchema:
     email: z.string().optional(),
     name: z.string().optional(),
     role: RecipientUpdateTemplateRecipientRoleRequest$outboundSchema.optional(),
-    signingOrder: z.number().optional(),
+    signingOrder: z.number().int().optional(),
     accessAuth: z.array(
       RecipientUpdateTemplateRecipientAccessAuthRequest$outboundSchema,
     ).optional(),
@@ -1037,6 +1052,7 @@ export const RecipientUpdateTemplateRecipientFieldMetaCheckbox$inboundSchema:
     overflow: RecipientUpdateTemplateRecipientOverflow9$inboundSchema
       .optional(),
     type: z.literal("checkbox"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => RecipientUpdateTemplateRecipientValue2$inboundSchema),
     ).optional(),
@@ -1055,6 +1071,7 @@ export type RecipientUpdateTemplateRecipientFieldMetaCheckbox$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<RecipientUpdateTemplateRecipientValue2$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -1076,6 +1093,7 @@ export const RecipientUpdateTemplateRecipientFieldMetaCheckbox$outboundSchema:
     overflow: RecipientUpdateTemplateRecipientOverflow9$outboundSchema
       .optional(),
     type: z.literal("checkbox"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => RecipientUpdateTemplateRecipientValue2$outboundSchema),
     ).optional(),
@@ -1193,6 +1211,7 @@ export const RecipientUpdateTemplateRecipientFieldMetaRadio$inboundSchema:
     overflow: RecipientUpdateTemplateRecipientOverflow8$inboundSchema
       .optional(),
     type: z.literal("radio"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => RecipientUpdateTemplateRecipientValue1$inboundSchema),
     ).optional(),
@@ -1209,6 +1228,7 @@ export type RecipientUpdateTemplateRecipientFieldMetaRadio$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<RecipientUpdateTemplateRecipientValue1$Outbound> | undefined;
   direction: string;
 };
@@ -1228,6 +1248,7 @@ export const RecipientUpdateTemplateRecipientFieldMetaRadio$outboundSchema:
     overflow: RecipientUpdateTemplateRecipientOverflow8$outboundSchema
       .optional(),
     type: z.literal("radio"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => RecipientUpdateTemplateRecipientValue1$outboundSchema),
     ).optional(),
@@ -1811,6 +1832,15 @@ export const RecipientUpdateTemplateRecipientTextAlign1$outboundSchema:
     RecipientUpdateTemplateRecipientTextAlign1$inboundSchema;
 
 /** @internal */
+export const RecipientUpdateTemplateRecipientFontFamily$inboundSchema:
+  z.ZodNativeEnum<typeof RecipientUpdateTemplateRecipientFontFamily> = z
+    .nativeEnum(RecipientUpdateTemplateRecipientFontFamily);
+/** @internal */
+export const RecipientUpdateTemplateRecipientFontFamily$outboundSchema:
+  z.ZodNativeEnum<typeof RecipientUpdateTemplateRecipientFontFamily> =
+    RecipientUpdateTemplateRecipientFontFamily$inboundSchema;
+
+/** @internal */
 export const RecipientUpdateTemplateRecipientFieldMetaInitials$inboundSchema:
   z.ZodType<
     RecipientUpdateTemplateRecipientFieldMetaInitials,
@@ -1827,6 +1857,8 @@ export const RecipientUpdateTemplateRecipientFieldMetaInitials$inboundSchema:
     type: z.literal("initials"),
     textAlign: RecipientUpdateTemplateRecipientTextAlign1$inboundSchema
       .optional(),
+    fontFamily: RecipientUpdateTemplateRecipientFontFamily$inboundSchema
+      .optional(),
   });
 /** @internal */
 export type RecipientUpdateTemplateRecipientFieldMetaInitials$Outbound = {
@@ -1838,6 +1870,7 @@ export type RecipientUpdateTemplateRecipientFieldMetaInitials$Outbound = {
   overflow?: string | undefined;
   type: "initials";
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -1856,6 +1889,8 @@ export const RecipientUpdateTemplateRecipientFieldMetaInitials$outboundSchema:
       .optional(),
     type: z.literal("initials"),
     textAlign: RecipientUpdateTemplateRecipientTextAlign1$outboundSchema
+      .optional(),
+    fontFamily: RecipientUpdateTemplateRecipientFontFamily$outboundSchema
       .optional(),
   });
 
@@ -2107,6 +2142,8 @@ export const RecipientUpdateTemplateRecipientField$inboundSchema: z.ZodType<
       ),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });
@@ -2137,6 +2174,8 @@ export type RecipientUpdateTemplateRecipientField$Outbound = {
     | RecipientUpdateTemplateRecipientFieldMetaCheckbox$Outbound
     | RecipientUpdateTemplateRecipientFieldMetaDropdown$Outbound
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -2194,6 +2233,8 @@ export const RecipientUpdateTemplateRecipientField$outboundSchema: z.ZodType<
       ),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });

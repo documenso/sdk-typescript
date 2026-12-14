@@ -223,6 +223,7 @@ export type TemplateCreateDocumentFromTemplateRequest = {
   externalId?: string | undefined;
   recipients: Array<TemplateCreateDocumentFromTemplateRecipientRequest>;
   distributeDocument?: boolean | undefined;
+  includeContents?: boolean | undefined;
   customDocumentDataId?: string | undefined;
   customDocumentData?:
     | Array<TemplateCreateDocumentFromTemplateCustomDocumentDatum>
@@ -275,6 +276,7 @@ export type TemplateCreateDocumentFromTemplateSource = ClosedEnum<
 export const TemplateCreateDocumentFromTemplateGlobalAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type TemplateCreateDocumentFromTemplateGlobalAccessAuth = ClosedEnum<
   typeof TemplateCreateDocumentFromTemplateGlobalAccessAuth
@@ -531,6 +533,7 @@ export type TemplateCreateDocumentFromTemplateSendStatus = ClosedEnum<
 export const TemplateCreateDocumentFromTemplateAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type TemplateCreateDocumentFromTemplateAccessAuth = ClosedEnum<
   typeof TemplateCreateDocumentFromTemplateAccessAuth
@@ -649,6 +652,7 @@ export type TemplateCreateDocumentFromTemplateFieldMetaCheckbox = {
   fontSize?: number | undefined;
   overflow?: TemplateCreateDocumentFromTemplateOverflow9 | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateCreateDocumentFromTemplateValue2> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -687,6 +691,7 @@ export type TemplateCreateDocumentFromTemplateFieldMetaRadio = {
   fontSize?: number | undefined;
   overflow?: TemplateCreateDocumentFromTemplateOverflow8 | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateCreateDocumentFromTemplateValue1> | undefined;
   direction?: TemplateCreateDocumentFromTemplateDirection1 | undefined;
 };
@@ -896,6 +901,14 @@ export type TemplateCreateDocumentFromTemplateTextAlign1 = ClosedEnum<
   typeof TemplateCreateDocumentFromTemplateTextAlign1
 >;
 
+export const TemplateCreateDocumentFromTemplateFontFamily = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type TemplateCreateDocumentFromTemplateFontFamily = ClosedEnum<
+  typeof TemplateCreateDocumentFromTemplateFontFamily
+>;
+
 export type TemplateCreateDocumentFromTemplateFieldMetaInitials = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -905,6 +918,7 @@ export type TemplateCreateDocumentFromTemplateFieldMetaInitials = {
   overflow?: TemplateCreateDocumentFromTemplateOverflow2 | undefined;
   type: "initials";
   textAlign?: TemplateCreateDocumentFromTemplateTextAlign1 | undefined;
+  fontFamily?: TemplateCreateDocumentFromTemplateFontFamily | undefined;
 };
 
 export const TemplateCreateDocumentFromTemplateOverflow1 = {
@@ -965,6 +979,8 @@ export type TemplateCreateDocumentFromTemplateField = {
     | TemplateCreateDocumentFromTemplateFieldMetaCheckbox
     | TemplateCreateDocumentFromTemplateFieldMetaDropdown
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -2149,6 +2165,7 @@ export const TemplateCreateDocumentFromTemplateRequest$inboundSchema: z.ZodType<
     ),
   ),
   distributeDocument: z.boolean().optional(),
+  includeContents: z.boolean().optional(),
   customDocumentDataId: z.string().optional(),
   customDocumentData: z.array(
     z.lazy(() =>
@@ -2195,6 +2212,7 @@ export type TemplateCreateDocumentFromTemplateRequest$Outbound = {
     TemplateCreateDocumentFromTemplateRecipientRequest$Outbound
   >;
   distributeDocument?: boolean | undefined;
+  includeContents?: boolean | undefined;
   customDocumentDataId?: string | undefined;
   customDocumentData?:
     | Array<TemplateCreateDocumentFromTemplateCustomDocumentDatum$Outbound>
@@ -2232,6 +2250,7 @@ export const TemplateCreateDocumentFromTemplateRequest$outboundSchema:
       ),
     ),
     distributeDocument: z.boolean().optional(),
+    includeContents: z.boolean().optional(),
     customDocumentDataId: z.string().optional(),
     customDocumentData: z.array(
       z.lazy(() =>
@@ -3963,6 +3982,7 @@ export const TemplateCreateDocumentFromTemplateFieldMetaCheckbox$inboundSchema:
     overflow: TemplateCreateDocumentFromTemplateOverflow9$inboundSchema
       .optional(),
     type: z.literal("checkbox"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => TemplateCreateDocumentFromTemplateValue2$inboundSchema),
     ).optional(),
@@ -3980,6 +4000,7 @@ export type TemplateCreateDocumentFromTemplateFieldMetaCheckbox$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateCreateDocumentFromTemplateValue2$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -4001,6 +4022,7 @@ export const TemplateCreateDocumentFromTemplateFieldMetaCheckbox$outboundSchema:
     overflow: TemplateCreateDocumentFromTemplateOverflow9$outboundSchema
       .optional(),
     type: z.literal("checkbox"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => TemplateCreateDocumentFromTemplateValue2$outboundSchema),
     ).optional(),
@@ -4123,6 +4145,7 @@ export const TemplateCreateDocumentFromTemplateFieldMetaRadio$inboundSchema:
     overflow: TemplateCreateDocumentFromTemplateOverflow8$inboundSchema
       .optional(),
     type: z.literal("radio"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => TemplateCreateDocumentFromTemplateValue1$inboundSchema),
     ).optional(),
@@ -4138,6 +4161,7 @@ export type TemplateCreateDocumentFromTemplateFieldMetaRadio$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateCreateDocumentFromTemplateValue1$Outbound> | undefined;
   direction: string;
 };
@@ -4157,6 +4181,7 @@ export const TemplateCreateDocumentFromTemplateFieldMetaRadio$outboundSchema:
     overflow: TemplateCreateDocumentFromTemplateOverflow8$outboundSchema
       .optional(),
     type: z.literal("radio"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => TemplateCreateDocumentFromTemplateValue1$outboundSchema),
     ).optional(),
@@ -4738,6 +4763,15 @@ export const TemplateCreateDocumentFromTemplateTextAlign1$outboundSchema:
     TemplateCreateDocumentFromTemplateTextAlign1$inboundSchema;
 
 /** @internal */
+export const TemplateCreateDocumentFromTemplateFontFamily$inboundSchema:
+  z.ZodNativeEnum<typeof TemplateCreateDocumentFromTemplateFontFamily> = z
+    .nativeEnum(TemplateCreateDocumentFromTemplateFontFamily);
+/** @internal */
+export const TemplateCreateDocumentFromTemplateFontFamily$outboundSchema:
+  z.ZodNativeEnum<typeof TemplateCreateDocumentFromTemplateFontFamily> =
+    TemplateCreateDocumentFromTemplateFontFamily$inboundSchema;
+
+/** @internal */
 export const TemplateCreateDocumentFromTemplateFieldMetaInitials$inboundSchema:
   z.ZodType<
     TemplateCreateDocumentFromTemplateFieldMetaInitials,
@@ -4754,6 +4788,8 @@ export const TemplateCreateDocumentFromTemplateFieldMetaInitials$inboundSchema:
     type: z.literal("initials"),
     textAlign: TemplateCreateDocumentFromTemplateTextAlign1$inboundSchema
       .optional(),
+    fontFamily: TemplateCreateDocumentFromTemplateFontFamily$inboundSchema
+      .optional(),
   });
 /** @internal */
 export type TemplateCreateDocumentFromTemplateFieldMetaInitials$Outbound = {
@@ -4765,6 +4801,7 @@ export type TemplateCreateDocumentFromTemplateFieldMetaInitials$Outbound = {
   overflow?: string | undefined;
   type: "initials";
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -4783,6 +4820,8 @@ export const TemplateCreateDocumentFromTemplateFieldMetaInitials$outboundSchema:
       .optional(),
     type: z.literal("initials"),
     textAlign: TemplateCreateDocumentFromTemplateTextAlign1$outboundSchema
+      .optional(),
+    fontFamily: TemplateCreateDocumentFromTemplateFontFamily$outboundSchema
       .optional(),
   });
 
@@ -5055,6 +5094,8 @@ export const TemplateCreateDocumentFromTemplateField$inboundSchema: z.ZodType<
       ),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });
@@ -5085,6 +5126,8 @@ export type TemplateCreateDocumentFromTemplateField$Outbound = {
     | TemplateCreateDocumentFromTemplateFieldMetaCheckbox$Outbound
     | TemplateCreateDocumentFromTemplateFieldMetaDropdown$Outbound
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -5142,6 +5185,8 @@ export const TemplateCreateDocumentFromTemplateField$outboundSchema: z.ZodType<
       ),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });

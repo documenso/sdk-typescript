@@ -79,6 +79,8 @@ let value: TemplateCreateTemplateTemporaryResponse = {
           overflow: "auto",
           type: "date",
         },
+        groupId: "<id>",
+        externalId: "<id>",
       },
     ],
     folder: {
@@ -100,7 +102,7 @@ let value: TemplateCreateTemplateTemporaryResponse = {
       },
     ],
   },
-  uploadUrl: "https://unwritten-diver.biz/",
+  uploadUrl: "https://graceful-meadow.net/",
 };
 ```
 

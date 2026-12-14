@@ -20,6 +20,7 @@ export type DocumentUpdateVisibilityRequest = ClosedEnum<
 export const DocumentUpdateGlobalAccessAuthRequest = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type DocumentUpdateGlobalAccessAuthRequest = ClosedEnum<
   typeof DocumentUpdateGlobalAccessAuthRequest
@@ -249,6 +250,7 @@ export type DocumentUpdateSource = ClosedEnum<typeof DocumentUpdateSource>;
 export const DocumentUpdateGlobalAccessAuthResponse = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type DocumentUpdateGlobalAccessAuthResponse = ClosedEnum<
   typeof DocumentUpdateGlobalAccessAuthResponse

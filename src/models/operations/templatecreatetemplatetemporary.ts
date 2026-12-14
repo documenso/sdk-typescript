@@ -20,6 +20,7 @@ export type TemplateCreateTemplateTemporaryVisibilityRequest = ClosedEnum<
 export const TemplateCreateTemplateTemporaryGlobalAccessAuthRequest = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type TemplateCreateTemplateTemporaryGlobalAccessAuthRequest = ClosedEnum<
   typeof TemplateCreateTemplateTemporaryGlobalAccessAuthRequest
@@ -192,6 +193,7 @@ export type TemplateCreateTemplateTemporaryVisibilityResponse = ClosedEnum<
 export const TemplateCreateTemplateTemporaryGlobalAccessAuthResponse = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type TemplateCreateTemplateTemporaryGlobalAccessAuthResponse =
   ClosedEnum<typeof TemplateCreateTemplateTemporaryGlobalAccessAuthResponse>;
@@ -336,6 +338,7 @@ export type TemplateCreateTemplateTemporarySendStatus = ClosedEnum<
 export const TemplateCreateTemplateTemporaryAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type TemplateCreateTemplateTemporaryAccessAuth = ClosedEnum<
   typeof TemplateCreateTemplateTemporaryAccessAuth
@@ -454,6 +457,7 @@ export type TemplateCreateTemplateTemporaryFieldMetaCheckbox = {
   fontSize?: number | undefined;
   overflow?: TemplateCreateTemplateTemporaryOverflow9 | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateCreateTemplateTemporaryValue2> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -492,6 +496,7 @@ export type TemplateCreateTemplateTemporaryFieldMetaRadio = {
   fontSize?: number | undefined;
   overflow?: TemplateCreateTemplateTemporaryOverflow8 | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateCreateTemplateTemporaryValue1> | undefined;
   direction?: TemplateCreateTemplateTemporaryDirection1 | undefined;
 };
@@ -701,6 +706,14 @@ export type TemplateCreateTemplateTemporaryTextAlign1 = ClosedEnum<
   typeof TemplateCreateTemplateTemporaryTextAlign1
 >;
 
+export const TemplateCreateTemplateTemporaryFontFamily = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type TemplateCreateTemplateTemporaryFontFamily = ClosedEnum<
+  typeof TemplateCreateTemplateTemporaryFontFamily
+>;
+
 export type TemplateCreateTemplateTemporaryFieldMetaInitials = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -710,6 +723,7 @@ export type TemplateCreateTemplateTemporaryFieldMetaInitials = {
   overflow?: TemplateCreateTemplateTemporaryOverflow2 | undefined;
   type: "initials";
   textAlign?: TemplateCreateTemplateTemporaryTextAlign1 | undefined;
+  fontFamily?: TemplateCreateTemplateTemporaryFontFamily | undefined;
 };
 
 export const TemplateCreateTemplateTemporaryOverflow1 = {
@@ -770,6 +784,8 @@ export type TemplateCreateTemplateTemporaryField = {
     | TemplateCreateTemplateTemporaryFieldMetaCheckbox
     | TemplateCreateTemplateTemporaryFieldMetaDropdown
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -2195,6 +2211,7 @@ export const TemplateCreateTemplateTemporaryFieldMetaCheckbox$inboundSchema:
     fontSize: z.number().default(12),
     overflow: TemplateCreateTemplateTemporaryOverflow9$inboundSchema.optional(),
     type: z.literal("checkbox"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => TemplateCreateTemplateTemporaryValue2$inboundSchema),
     ).optional(),
@@ -2213,6 +2230,7 @@ export type TemplateCreateTemplateTemporaryFieldMetaCheckbox$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateCreateTemplateTemporaryValue2$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -2234,6 +2252,7 @@ export const TemplateCreateTemplateTemporaryFieldMetaCheckbox$outboundSchema:
     overflow: TemplateCreateTemplateTemporaryOverflow9$outboundSchema
       .optional(),
     type: z.literal("checkbox"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => TemplateCreateTemplateTemporaryValue2$outboundSchema),
     ).optional(),
@@ -2350,6 +2369,7 @@ export const TemplateCreateTemplateTemporaryFieldMetaRadio$inboundSchema:
     fontSize: z.number().default(12),
     overflow: TemplateCreateTemplateTemporaryOverflow8$inboundSchema.optional(),
     type: z.literal("radio"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => TemplateCreateTemplateTemporaryValue1$inboundSchema),
     ).optional(),
@@ -2366,6 +2386,7 @@ export type TemplateCreateTemplateTemporaryFieldMetaRadio$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateCreateTemplateTemporaryValue1$Outbound> | undefined;
   direction: string;
 };
@@ -2385,6 +2406,7 @@ export const TemplateCreateTemplateTemporaryFieldMetaRadio$outboundSchema:
     overflow: TemplateCreateTemplateTemporaryOverflow8$outboundSchema
       .optional(),
     type: z.literal("radio"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => TemplateCreateTemplateTemporaryValue1$outboundSchema),
     ).optional(),
@@ -2966,6 +2988,15 @@ export const TemplateCreateTemplateTemporaryTextAlign1$outboundSchema:
     TemplateCreateTemplateTemporaryTextAlign1$inboundSchema;
 
 /** @internal */
+export const TemplateCreateTemplateTemporaryFontFamily$inboundSchema:
+  z.ZodNativeEnum<typeof TemplateCreateTemplateTemporaryFontFamily> = z
+    .nativeEnum(TemplateCreateTemplateTemporaryFontFamily);
+/** @internal */
+export const TemplateCreateTemplateTemporaryFontFamily$outboundSchema:
+  z.ZodNativeEnum<typeof TemplateCreateTemplateTemporaryFontFamily> =
+    TemplateCreateTemplateTemporaryFontFamily$inboundSchema;
+
+/** @internal */
 export const TemplateCreateTemplateTemporaryFieldMetaInitials$inboundSchema:
   z.ZodType<
     TemplateCreateTemplateTemporaryFieldMetaInitials,
@@ -2981,6 +3012,8 @@ export const TemplateCreateTemplateTemporaryFieldMetaInitials$inboundSchema:
     type: z.literal("initials"),
     textAlign: TemplateCreateTemplateTemporaryTextAlign1$inboundSchema
       .optional(),
+    fontFamily: TemplateCreateTemplateTemporaryFontFamily$inboundSchema
+      .optional(),
   });
 /** @internal */
 export type TemplateCreateTemplateTemporaryFieldMetaInitials$Outbound = {
@@ -2992,6 +3025,7 @@ export type TemplateCreateTemplateTemporaryFieldMetaInitials$Outbound = {
   overflow?: string | undefined;
   type: "initials";
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -3010,6 +3044,8 @@ export const TemplateCreateTemplateTemporaryFieldMetaInitials$outboundSchema:
       .optional(),
     type: z.literal("initials"),
     textAlign: TemplateCreateTemplateTemporaryTextAlign1$outboundSchema
+      .optional(),
+    fontFamily: TemplateCreateTemplateTemporaryFontFamily$outboundSchema
       .optional(),
   });
 
@@ -3255,6 +3291,8 @@ export const TemplateCreateTemplateTemporaryField$inboundSchema: z.ZodType<
       ),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });
@@ -3285,6 +3323,8 @@ export type TemplateCreateTemplateTemporaryField$Outbound = {
     | TemplateCreateTemplateTemporaryFieldMetaCheckbox$Outbound
     | TemplateCreateTemplateTemporaryFieldMetaDropdown$Outbound
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -3336,6 +3376,8 @@ export const TemplateCreateTemplateTemporaryField$outboundSchema: z.ZodType<
       ),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });

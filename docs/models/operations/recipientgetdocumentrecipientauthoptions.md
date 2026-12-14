@@ -7,7 +7,7 @@ import { RecipientGetDocumentRecipientAuthOptions } from "@documenso/sdk-typescr
 
 let value: RecipientGetDocumentRecipientAuthOptions = {
   accessAuth: [
-    "TWO_FACTOR_AUTH",
+    "EXTERNAL_TWO_FACTOR_AUTH",
   ],
   actionAuth: [],
 };

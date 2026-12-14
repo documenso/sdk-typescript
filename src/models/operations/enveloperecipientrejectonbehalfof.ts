@@ -62,6 +62,7 @@ export type EnvelopeRecipientRejectOnBehalfOfSendStatus = ClosedEnum<
 export const EnvelopeRecipientRejectOnBehalfOfAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type EnvelopeRecipientRejectOnBehalfOfAccessAuth = ClosedEnum<
   typeof EnvelopeRecipientRejectOnBehalfOfAccessAuth
@@ -158,6 +159,7 @@ export type EnvelopeRecipientRejectOnBehalfOfFieldMetaCheckbox = {
   fontSize?: number | undefined;
   overflow?: EnvelopeRecipientRejectOnBehalfOfOverflow9 | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeRecipientRejectOnBehalfOfValue2> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -196,6 +198,7 @@ export type EnvelopeRecipientRejectOnBehalfOfFieldMetaRadio = {
   fontSize?: number | undefined;
   overflow?: EnvelopeRecipientRejectOnBehalfOfOverflow8 | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeRecipientRejectOnBehalfOfValue1> | undefined;
   direction?: EnvelopeRecipientRejectOnBehalfOfDirection1 | undefined;
 };
@@ -405,6 +408,14 @@ export type EnvelopeRecipientRejectOnBehalfOfTextAlign1 = ClosedEnum<
   typeof EnvelopeRecipientRejectOnBehalfOfTextAlign1
 >;
 
+export const EnvelopeRecipientRejectOnBehalfOfFontFamily = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type EnvelopeRecipientRejectOnBehalfOfFontFamily = ClosedEnum<
+  typeof EnvelopeRecipientRejectOnBehalfOfFontFamily
+>;
+
 export type EnvelopeRecipientRejectOnBehalfOfFieldMetaInitials = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -414,6 +425,7 @@ export type EnvelopeRecipientRejectOnBehalfOfFieldMetaInitials = {
   overflow?: EnvelopeRecipientRejectOnBehalfOfOverflow2 | undefined;
   type: "initials";
   textAlign?: EnvelopeRecipientRejectOnBehalfOfTextAlign1 | undefined;
+  fontFamily?: EnvelopeRecipientRejectOnBehalfOfFontFamily | undefined;
 };
 
 export const EnvelopeRecipientRejectOnBehalfOfOverflow1 = {
@@ -474,6 +486,8 @@ export type EnvelopeRecipientRejectOnBehalfOfField = {
     | EnvelopeRecipientRejectOnBehalfOfFieldMetaCheckbox
     | EnvelopeRecipientRejectOnBehalfOfFieldMetaDropdown
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -970,6 +984,7 @@ export const EnvelopeRecipientRejectOnBehalfOfFieldMetaCheckbox$inboundSchema:
     overflow: EnvelopeRecipientRejectOnBehalfOfOverflow9$inboundSchema
       .optional(),
     type: z.literal("checkbox"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => EnvelopeRecipientRejectOnBehalfOfValue2$inboundSchema),
     ).optional(),
@@ -987,6 +1002,7 @@ export type EnvelopeRecipientRejectOnBehalfOfFieldMetaCheckbox$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeRecipientRejectOnBehalfOfValue2$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -1008,6 +1024,7 @@ export const EnvelopeRecipientRejectOnBehalfOfFieldMetaCheckbox$outboundSchema:
     overflow: EnvelopeRecipientRejectOnBehalfOfOverflow9$outboundSchema
       .optional(),
     type: z.literal("checkbox"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => EnvelopeRecipientRejectOnBehalfOfValue2$outboundSchema),
     ).optional(),
@@ -1130,6 +1147,7 @@ export const EnvelopeRecipientRejectOnBehalfOfFieldMetaRadio$inboundSchema:
     overflow: EnvelopeRecipientRejectOnBehalfOfOverflow8$inboundSchema
       .optional(),
     type: z.literal("radio"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => EnvelopeRecipientRejectOnBehalfOfValue1$inboundSchema),
     ).optional(),
@@ -1145,6 +1163,7 @@ export type EnvelopeRecipientRejectOnBehalfOfFieldMetaRadio$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeRecipientRejectOnBehalfOfValue1$Outbound> | undefined;
   direction: string;
 };
@@ -1164,6 +1183,7 @@ export const EnvelopeRecipientRejectOnBehalfOfFieldMetaRadio$outboundSchema:
     overflow: EnvelopeRecipientRejectOnBehalfOfOverflow8$outboundSchema
       .optional(),
     type: z.literal("radio"),
+    hideLabel: z.nullable(z.boolean()).optional(),
     values: z.array(
       z.lazy(() => EnvelopeRecipientRejectOnBehalfOfValue1$outboundSchema),
     ).optional(),
@@ -1747,6 +1767,15 @@ export const EnvelopeRecipientRejectOnBehalfOfTextAlign1$outboundSchema:
     EnvelopeRecipientRejectOnBehalfOfTextAlign1$inboundSchema;
 
 /** @internal */
+export const EnvelopeRecipientRejectOnBehalfOfFontFamily$inboundSchema:
+  z.ZodNativeEnum<typeof EnvelopeRecipientRejectOnBehalfOfFontFamily> = z
+    .nativeEnum(EnvelopeRecipientRejectOnBehalfOfFontFamily);
+/** @internal */
+export const EnvelopeRecipientRejectOnBehalfOfFontFamily$outboundSchema:
+  z.ZodNativeEnum<typeof EnvelopeRecipientRejectOnBehalfOfFontFamily> =
+    EnvelopeRecipientRejectOnBehalfOfFontFamily$inboundSchema;
+
+/** @internal */
 export const EnvelopeRecipientRejectOnBehalfOfFieldMetaInitials$inboundSchema:
   z.ZodType<
     EnvelopeRecipientRejectOnBehalfOfFieldMetaInitials,
@@ -1763,6 +1792,8 @@ export const EnvelopeRecipientRejectOnBehalfOfFieldMetaInitials$inboundSchema:
     type: z.literal("initials"),
     textAlign: EnvelopeRecipientRejectOnBehalfOfTextAlign1$inboundSchema
       .optional(),
+    fontFamily: EnvelopeRecipientRejectOnBehalfOfFontFamily$inboundSchema
+      .optional(),
   });
 /** @internal */
 export type EnvelopeRecipientRejectOnBehalfOfFieldMetaInitials$Outbound = {
@@ -1774,6 +1805,7 @@ export type EnvelopeRecipientRejectOnBehalfOfFieldMetaInitials$Outbound = {
   overflow?: string | undefined;
   type: "initials";
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -1792,6 +1824,8 @@ export const EnvelopeRecipientRejectOnBehalfOfFieldMetaInitials$outboundSchema:
       .optional(),
     type: z.literal("initials"),
     textAlign: EnvelopeRecipientRejectOnBehalfOfTextAlign1$outboundSchema
+      .optional(),
+    fontFamily: EnvelopeRecipientRejectOnBehalfOfFontFamily$outboundSchema
       .optional(),
   });
 
@@ -2055,6 +2089,8 @@ export const EnvelopeRecipientRejectOnBehalfOfField$inboundSchema: z.ZodType<
       ),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });
@@ -2085,6 +2121,8 @@ export type EnvelopeRecipientRejectOnBehalfOfField$Outbound = {
     | EnvelopeRecipientRejectOnBehalfOfFieldMetaCheckbox$Outbound
     | EnvelopeRecipientRejectOnBehalfOfFieldMetaDropdown$Outbound
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -2142,6 +2180,8 @@ export const EnvelopeRecipientRejectOnBehalfOfField$outboundSchema: z.ZodType<
       ),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });

@@ -46,6 +46,8 @@ let value: RecipientUpdateDocumentRecipientResponse = {
       customText: "<value>",
       inserted: true,
       fieldMeta: null,
+      groupId: "<id>",
+      externalId: "<id>",
     },
   ],
 };

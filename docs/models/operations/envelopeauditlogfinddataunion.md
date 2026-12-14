@@ -345,7 +345,7 @@ const value: operations.DataDocumentViewed = {
     recipientId: 1341.02,
     recipientRole: "<value>",
     accessAuth: [
-      "TWO_FACTOR_AUTH",
+      "EXTERNAL_TWO_FACTOR_AUTH",
     ],
   },
   id: "<id>",
@@ -479,6 +479,61 @@ const value: operations.DataDocumentExternalIDUpdated = {
 };
 ```
 
+### `operations.DataContentCreated`
+
+```typescript
+const value: operations.DataContentCreated = {
+  type: "CONTENT_CREATED",
+  data: {
+    contentId: "<id>",
+    contentType: "<value>",
+    envelopeItemId: "<id>",
+    contentMeta: {
+      "key": "<value>",
+      "key1": "<value>",
+      "key2": "<value>",
+    },
+    dataContentId: "<id>",
+  },
+  id: "<id>",
+  createdAt: "1732381742482",
+  envelopeId: "<id>",
+};
+```
+
+### `operations.DataContentDeleted`
+
+```typescript
+const value: operations.DataContentDeleted = {
+  type: "CONTENT_DELETED",
+  data: {
+    contentId: "<id>",
+    contentType: "<value>",
+    envelopeItemId: "<id>",
+  },
+  id: "<id>",
+  createdAt: "1710603902347",
+  envelopeId: "<id>",
+};
+```
+
+### `operations.DataContentUpdated`
+
+```typescript
+const value: operations.DataContentUpdated = {
+  type: "CONTENT_UPDATED",
+  data: {
+    contentId: "<id>",
+    contentType: "<value>",
+    envelopeItemId: "<id>",
+    changes: [],
+  },
+  id: "<id>",
+  createdAt: "1729599407490",
+  envelopeId: "<id>",
+};
+```
+
 ### `operations.DataFieldCreated`
 
 ```typescript
@@ -525,22 +580,14 @@ const value: operations.DataFieldUpdated = {
     fieldType: "<value>",
     changes: [
       {
-        type: "POSITION",
-        from: {
-          page: 6349.45,
-          positionX: 9065.35,
-          positionY: 5207.41,
-        },
-        to: {
-          page: 3540.14,
-          positionX: 9008.77,
-          positionY: 3467.71,
-        },
+        type: "EXTERNAL_ID",
+        from: "<value>",
+        to: "<value>",
       },
     ],
   },
   id: "<id>",
-  createdAt: "1730089775773",
+  createdAt: "1727568876766",
   envelopeId: "<id>",
 };
 ```

@@ -33,6 +33,7 @@ export type TemplateGetTemplateByIdVisibility = ClosedEnum<
 export const TemplateGetTemplateByIdGlobalAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type TemplateGetTemplateByIdGlobalAccessAuth = ClosedEnum<
   typeof TemplateGetTemplateByIdGlobalAccessAuth
@@ -173,6 +174,7 @@ export type TemplateGetTemplateByIdSendStatus = ClosedEnum<
 export const TemplateGetTemplateByIdAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type TemplateGetTemplateByIdAccessAuth = ClosedEnum<
   typeof TemplateGetTemplateByIdAccessAuth
@@ -291,6 +293,7 @@ export type TemplateGetTemplateByIdFieldMetaCheckbox = {
   fontSize?: number | undefined;
   overflow?: TemplateGetTemplateByIdOverflow9 | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateGetTemplateByIdValue2> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -329,6 +332,7 @@ export type TemplateGetTemplateByIdFieldMetaRadio = {
   fontSize?: number | undefined;
   overflow?: TemplateGetTemplateByIdOverflow8 | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateGetTemplateByIdValue1> | undefined;
   direction?: TemplateGetTemplateByIdDirection1 | undefined;
 };
@@ -532,6 +536,14 @@ export type TemplateGetTemplateByIdTextAlign1 = ClosedEnum<
   typeof TemplateGetTemplateByIdTextAlign1
 >;
 
+export const TemplateGetTemplateByIdFontFamily = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type TemplateGetTemplateByIdFontFamily = ClosedEnum<
+  typeof TemplateGetTemplateByIdFontFamily
+>;
+
 export type TemplateGetTemplateByIdFieldMetaInitials = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -541,6 +553,7 @@ export type TemplateGetTemplateByIdFieldMetaInitials = {
   overflow?: TemplateGetTemplateByIdOverflow2 | undefined;
   type: "initials";
   textAlign?: TemplateGetTemplateByIdTextAlign1 | undefined;
+  fontFamily?: TemplateGetTemplateByIdFontFamily | undefined;
 };
 
 export const TemplateGetTemplateByIdOverflow1 = {
@@ -601,6 +614,8 @@ export type TemplateGetTemplateByIdField = {
     | TemplateGetTemplateByIdFieldMetaCheckbox
     | TemplateGetTemplateByIdFieldMetaDropdown
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -1573,6 +1588,7 @@ export const TemplateGetTemplateByIdFieldMetaCheckbox$inboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: TemplateGetTemplateByIdOverflow9$inboundSchema.optional(),
   type: z.literal("checkbox"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => TemplateGetTemplateByIdValue2$inboundSchema))
     .optional(),
   validationRule: z.string().optional(),
@@ -1590,6 +1606,7 @@ export type TemplateGetTemplateByIdFieldMetaCheckbox$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateGetTemplateByIdValue2$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -1609,6 +1626,7 @@ export const TemplateGetTemplateByIdFieldMetaCheckbox$outboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: TemplateGetTemplateByIdOverflow9$outboundSchema.optional(),
   type: z.literal("checkbox"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => TemplateGetTemplateByIdValue2$outboundSchema))
     .optional(),
   validationRule: z.string().optional(),
@@ -1722,6 +1740,7 @@ export const TemplateGetTemplateByIdFieldMetaRadio$inboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: TemplateGetTemplateByIdOverflow8$inboundSchema.optional(),
   type: z.literal("radio"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => TemplateGetTemplateByIdValue1$inboundSchema))
     .optional(),
   direction: TemplateGetTemplateByIdDirection1$inboundSchema.default(
@@ -1737,6 +1756,7 @@ export type TemplateGetTemplateByIdFieldMetaRadio$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<TemplateGetTemplateByIdValue1$Outbound> | undefined;
   direction: string;
 };
@@ -1754,6 +1774,7 @@ export const TemplateGetTemplateByIdFieldMetaRadio$outboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: TemplateGetTemplateByIdOverflow8$outboundSchema.optional(),
   type: z.literal("radio"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => TemplateGetTemplateByIdValue1$outboundSchema))
     .optional(),
   direction: TemplateGetTemplateByIdDirection1$outboundSchema.default(
@@ -2268,6 +2289,15 @@ export const TemplateGetTemplateByIdTextAlign1$outboundSchema: z.ZodNativeEnum<
 > = TemplateGetTemplateByIdTextAlign1$inboundSchema;
 
 /** @internal */
+export const TemplateGetTemplateByIdFontFamily$inboundSchema: z.ZodNativeEnum<
+  typeof TemplateGetTemplateByIdFontFamily
+> = z.nativeEnum(TemplateGetTemplateByIdFontFamily);
+/** @internal */
+export const TemplateGetTemplateByIdFontFamily$outboundSchema: z.ZodNativeEnum<
+  typeof TemplateGetTemplateByIdFontFamily
+> = TemplateGetTemplateByIdFontFamily$inboundSchema;
+
+/** @internal */
 export const TemplateGetTemplateByIdFieldMetaInitials$inboundSchema: z.ZodType<
   TemplateGetTemplateByIdFieldMetaInitials,
   z.ZodTypeDef,
@@ -2281,6 +2311,7 @@ export const TemplateGetTemplateByIdFieldMetaInitials$inboundSchema: z.ZodType<
   overflow: TemplateGetTemplateByIdOverflow2$inboundSchema.optional(),
   type: z.literal("initials"),
   textAlign: TemplateGetTemplateByIdTextAlign1$inboundSchema.optional(),
+  fontFamily: TemplateGetTemplateByIdFontFamily$inboundSchema.optional(),
 });
 /** @internal */
 export type TemplateGetTemplateByIdFieldMetaInitials$Outbound = {
@@ -2292,6 +2323,7 @@ export type TemplateGetTemplateByIdFieldMetaInitials$Outbound = {
   overflow?: string | undefined;
   type: "initials";
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -2308,6 +2340,7 @@ export const TemplateGetTemplateByIdFieldMetaInitials$outboundSchema: z.ZodType<
   overflow: TemplateGetTemplateByIdOverflow2$outboundSchema.optional(),
   type: z.literal("initials"),
   textAlign: TemplateGetTemplateByIdTextAlign1$outboundSchema.optional(),
+  fontFamily: TemplateGetTemplateByIdFontFamily$outboundSchema.optional(),
 });
 
 export function templateGetTemplateByIdFieldMetaInitialsToJSON(
@@ -2513,6 +2546,8 @@ export const TemplateGetTemplateByIdField$inboundSchema: z.ZodType<
       z.lazy(() => TemplateGetTemplateByIdFieldMetaDropdown$inboundSchema),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });
@@ -2543,6 +2578,8 @@ export type TemplateGetTemplateByIdField$Outbound = {
     | TemplateGetTemplateByIdFieldMetaCheckbox$Outbound
     | TemplateGetTemplateByIdFieldMetaDropdown$Outbound
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -2580,6 +2617,8 @@ export const TemplateGetTemplateByIdField$outboundSchema: z.ZodType<
       z.lazy(() => TemplateGetTemplateByIdFieldMetaDropdown$outboundSchema),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });

@@ -11,5 +11,5 @@ let value: RecipientCreateTemplateRecipientsAuthOptionsAccessAuth = "ACCOUNT";
 ## Values
 
 ```typescript
-"ACCOUNT" | "TWO_FACTOR_AUTH"
+"ACCOUNT" | "TWO_FACTOR_AUTH" | "EXTERNAL_TWO_FACTOR_AUTH"
 ```

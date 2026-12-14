@@ -7,7 +7,7 @@ import { DocumentGetManyRecipientAuthOptions } from "@documenso/sdk-typescript/m
 
 let value: DocumentGetManyRecipientAuthOptions = {
   accessAuth: [
-    "ACCOUNT",
+    "TWO_FACTOR_AUTH",
   ],
   actionAuth: [
     "EXPLICIT_NONE",

@@ -87,6 +87,7 @@ export type EnvelopeFieldGetFieldMetaCheckbox = {
   fontSize?: number | undefined;
   overflow?: EnvelopeFieldGetOverflow9 | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeFieldGetValue2> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -125,6 +126,7 @@ export type EnvelopeFieldGetFieldMetaRadio = {
   fontSize?: number | undefined;
   overflow?: EnvelopeFieldGetOverflow8 | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeFieldGetValue1> | undefined;
   direction?: EnvelopeFieldGetDirection1 | undefined;
 };
@@ -328,6 +330,14 @@ export type EnvelopeFieldGetTextAlign1 = ClosedEnum<
   typeof EnvelopeFieldGetTextAlign1
 >;
 
+export const EnvelopeFieldGetFontFamily = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type EnvelopeFieldGetFontFamily = ClosedEnum<
+  typeof EnvelopeFieldGetFontFamily
+>;
+
 export type EnvelopeFieldGetFieldMetaInitials = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -337,6 +347,7 @@ export type EnvelopeFieldGetFieldMetaInitials = {
   overflow?: EnvelopeFieldGetOverflow2 | undefined;
   type: "initials";
   textAlign?: EnvelopeFieldGetTextAlign1 | undefined;
+  fontFamily?: EnvelopeFieldGetFontFamily | undefined;
 };
 
 export const EnvelopeFieldGetOverflow1 = {
@@ -400,6 +411,8 @@ export type EnvelopeFieldGetResponse = {
     | EnvelopeFieldGetFieldMetaCheckbox
     | EnvelopeFieldGetFieldMetaDropdown
     | null;
+  groupId: string | null;
+  externalId: string | null;
 };
 
 /** @internal */
@@ -641,6 +654,7 @@ export const EnvelopeFieldGetFieldMetaCheckbox$inboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: EnvelopeFieldGetOverflow9$inboundSchema.optional(),
   type: z.literal("checkbox"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => EnvelopeFieldGetValue2$inboundSchema))
     .optional(),
   validationRule: z.string().optional(),
@@ -656,6 +670,7 @@ export type EnvelopeFieldGetFieldMetaCheckbox$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeFieldGetValue2$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -675,6 +690,7 @@ export const EnvelopeFieldGetFieldMetaCheckbox$outboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: EnvelopeFieldGetOverflow9$outboundSchema.optional(),
   type: z.literal("checkbox"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => EnvelopeFieldGetValue2$outboundSchema))
     .optional(),
   validationRule: z.string().optional(),
@@ -777,6 +793,7 @@ export const EnvelopeFieldGetFieldMetaRadio$inboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: EnvelopeFieldGetOverflow8$inboundSchema.optional(),
   type: z.literal("radio"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => EnvelopeFieldGetValue1$inboundSchema))
     .optional(),
   direction: EnvelopeFieldGetDirection1$inboundSchema.default("vertical"),
@@ -790,6 +807,7 @@ export type EnvelopeFieldGetFieldMetaRadio$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<EnvelopeFieldGetValue1$Outbound> | undefined;
   direction: string;
 };
@@ -807,6 +825,7 @@ export const EnvelopeFieldGetFieldMetaRadio$outboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: EnvelopeFieldGetOverflow8$outboundSchema.optional(),
   type: z.literal("radio"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => EnvelopeFieldGetValue1$outboundSchema))
     .optional(),
   direction: EnvelopeFieldGetDirection1$outboundSchema.default("vertical"),
@@ -1308,6 +1327,15 @@ export const EnvelopeFieldGetTextAlign1$outboundSchema: z.ZodNativeEnum<
 > = EnvelopeFieldGetTextAlign1$inboundSchema;
 
 /** @internal */
+export const EnvelopeFieldGetFontFamily$inboundSchema: z.ZodNativeEnum<
+  typeof EnvelopeFieldGetFontFamily
+> = z.nativeEnum(EnvelopeFieldGetFontFamily);
+/** @internal */
+export const EnvelopeFieldGetFontFamily$outboundSchema: z.ZodNativeEnum<
+  typeof EnvelopeFieldGetFontFamily
+> = EnvelopeFieldGetFontFamily$inboundSchema;
+
+/** @internal */
 export const EnvelopeFieldGetFieldMetaInitials$inboundSchema: z.ZodType<
   EnvelopeFieldGetFieldMetaInitials,
   z.ZodTypeDef,
@@ -1321,6 +1349,7 @@ export const EnvelopeFieldGetFieldMetaInitials$inboundSchema: z.ZodType<
   overflow: EnvelopeFieldGetOverflow2$inboundSchema.optional(),
   type: z.literal("initials"),
   textAlign: EnvelopeFieldGetTextAlign1$inboundSchema.optional(),
+  fontFamily: EnvelopeFieldGetFontFamily$inboundSchema.optional(),
 });
 /** @internal */
 export type EnvelopeFieldGetFieldMetaInitials$Outbound = {
@@ -1332,6 +1361,7 @@ export type EnvelopeFieldGetFieldMetaInitials$Outbound = {
   overflow?: string | undefined;
   type: "initials";
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -1348,6 +1378,7 @@ export const EnvelopeFieldGetFieldMetaInitials$outboundSchema: z.ZodType<
   overflow: EnvelopeFieldGetOverflow2$outboundSchema.optional(),
   type: z.literal("initials"),
   textAlign: EnvelopeFieldGetTextAlign1$outboundSchema.optional(),
+  fontFamily: EnvelopeFieldGetFontFamily$outboundSchema.optional(),
 });
 
 export function envelopeFieldGetFieldMetaInitialsToJSON(
@@ -1538,6 +1569,8 @@ export const EnvelopeFieldGetResponse$inboundSchema: z.ZodType<
       z.lazy(() => EnvelopeFieldGetFieldMetaDropdown$inboundSchema),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
 });
 /** @internal */
 export type EnvelopeFieldGetResponse$Outbound = {
@@ -1566,6 +1599,8 @@ export type EnvelopeFieldGetResponse$Outbound = {
     | EnvelopeFieldGetFieldMetaCheckbox$Outbound
     | EnvelopeFieldGetFieldMetaDropdown$Outbound
     | null;
+  groupId: string | null;
+  externalId: string | null;
 };
 
 /** @internal */
@@ -1601,6 +1636,8 @@ export const EnvelopeFieldGetResponse$outboundSchema: z.ZodType<
       z.lazy(() => EnvelopeFieldGetFieldMetaDropdown$outboundSchema),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
 });
 
 export function envelopeFieldGetResponseToJSON(

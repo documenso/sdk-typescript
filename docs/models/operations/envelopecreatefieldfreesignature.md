@@ -26,3 +26,5 @@ let value: EnvelopeCreateFieldFreeSignature = {
 | `positionY`                            | *number*                               | :heavy_check_mark:                     | N/A                                    |
 | `width`                                | *number*                               | :heavy_check_mark:                     | N/A                                    |
 | `height`                               | *number*                               | :heavy_check_mark:                     | N/A                                    |
+| `groupId`                              | *string*                               | :heavy_minus_sign:                     | N/A                                    |
+| `externalId`                           | *string*                               | :heavy_minus_sign:                     | N/A                                    |

@@ -87,6 +87,7 @@ export type FieldGetTemplateFieldFieldMetaCheckbox = {
   fontSize?: number | undefined;
   overflow?: FieldGetTemplateFieldOverflow9 | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldGetTemplateFieldValue2> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -125,6 +126,7 @@ export type FieldGetTemplateFieldFieldMetaRadio = {
   fontSize?: number | undefined;
   overflow?: FieldGetTemplateFieldOverflow8 | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldGetTemplateFieldValue1> | undefined;
   direction?: FieldGetTemplateFieldDirection1 | undefined;
 };
@@ -328,6 +330,14 @@ export type FieldGetTemplateFieldTextAlign1 = ClosedEnum<
   typeof FieldGetTemplateFieldTextAlign1
 >;
 
+export const FieldGetTemplateFieldFontFamily = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type FieldGetTemplateFieldFontFamily = ClosedEnum<
+  typeof FieldGetTemplateFieldFontFamily
+>;
+
 export type FieldGetTemplateFieldFieldMetaInitials = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -337,6 +347,7 @@ export type FieldGetTemplateFieldFieldMetaInitials = {
   overflow?: FieldGetTemplateFieldOverflow2 | undefined;
   type: "initials";
   textAlign?: FieldGetTemplateFieldTextAlign1 | undefined;
+  fontFamily?: FieldGetTemplateFieldFontFamily | undefined;
 };
 
 export const FieldGetTemplateFieldOverflow1 = {
@@ -400,6 +411,8 @@ export type FieldGetTemplateFieldResponse = {
     | FieldGetTemplateFieldFieldMetaCheckbox
     | FieldGetTemplateFieldFieldMetaDropdown
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -651,6 +664,7 @@ export const FieldGetTemplateFieldFieldMetaCheckbox$inboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: FieldGetTemplateFieldOverflow9$inboundSchema.optional(),
   type: z.literal("checkbox"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => FieldGetTemplateFieldValue2$inboundSchema))
     .optional(),
   validationRule: z.string().optional(),
@@ -666,6 +680,7 @@ export type FieldGetTemplateFieldFieldMetaCheckbox$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldGetTemplateFieldValue2$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -685,6 +700,7 @@ export const FieldGetTemplateFieldFieldMetaCheckbox$outboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: FieldGetTemplateFieldOverflow9$outboundSchema.optional(),
   type: z.literal("checkbox"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => FieldGetTemplateFieldValue2$outboundSchema))
     .optional(),
   validationRule: z.string().optional(),
@@ -791,6 +807,7 @@ export const FieldGetTemplateFieldFieldMetaRadio$inboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: FieldGetTemplateFieldOverflow8$inboundSchema.optional(),
   type: z.literal("radio"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => FieldGetTemplateFieldValue1$inboundSchema))
     .optional(),
   direction: FieldGetTemplateFieldDirection1$inboundSchema.default("vertical"),
@@ -804,6 +821,7 @@ export type FieldGetTemplateFieldFieldMetaRadio$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldGetTemplateFieldValue1$Outbound> | undefined;
   direction: string;
 };
@@ -821,6 +839,7 @@ export const FieldGetTemplateFieldFieldMetaRadio$outboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: FieldGetTemplateFieldOverflow8$outboundSchema.optional(),
   type: z.literal("radio"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => FieldGetTemplateFieldValue1$outboundSchema))
     .optional(),
   direction: FieldGetTemplateFieldDirection1$outboundSchema.default("vertical"),
@@ -1328,6 +1347,15 @@ export const FieldGetTemplateFieldTextAlign1$outboundSchema: z.ZodNativeEnum<
 > = FieldGetTemplateFieldTextAlign1$inboundSchema;
 
 /** @internal */
+export const FieldGetTemplateFieldFontFamily$inboundSchema: z.ZodNativeEnum<
+  typeof FieldGetTemplateFieldFontFamily
+> = z.nativeEnum(FieldGetTemplateFieldFontFamily);
+/** @internal */
+export const FieldGetTemplateFieldFontFamily$outboundSchema: z.ZodNativeEnum<
+  typeof FieldGetTemplateFieldFontFamily
+> = FieldGetTemplateFieldFontFamily$inboundSchema;
+
+/** @internal */
 export const FieldGetTemplateFieldFieldMetaInitials$inboundSchema: z.ZodType<
   FieldGetTemplateFieldFieldMetaInitials,
   z.ZodTypeDef,
@@ -1341,6 +1369,7 @@ export const FieldGetTemplateFieldFieldMetaInitials$inboundSchema: z.ZodType<
   overflow: FieldGetTemplateFieldOverflow2$inboundSchema.optional(),
   type: z.literal("initials"),
   textAlign: FieldGetTemplateFieldTextAlign1$inboundSchema.optional(),
+  fontFamily: FieldGetTemplateFieldFontFamily$inboundSchema.optional(),
 });
 /** @internal */
 export type FieldGetTemplateFieldFieldMetaInitials$Outbound = {
@@ -1352,6 +1381,7 @@ export type FieldGetTemplateFieldFieldMetaInitials$Outbound = {
   overflow?: string | undefined;
   type: "initials";
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -1368,6 +1398,7 @@ export const FieldGetTemplateFieldFieldMetaInitials$outboundSchema: z.ZodType<
   overflow: FieldGetTemplateFieldOverflow2$outboundSchema.optional(),
   type: z.literal("initials"),
   textAlign: FieldGetTemplateFieldTextAlign1$outboundSchema.optional(),
+  fontFamily: FieldGetTemplateFieldFontFamily$outboundSchema.optional(),
 });
 
 export function fieldGetTemplateFieldFieldMetaInitialsToJSON(
@@ -1567,6 +1598,8 @@ export const FieldGetTemplateFieldResponse$inboundSchema: z.ZodType<
       z.lazy(() => FieldGetTemplateFieldFieldMetaDropdown$inboundSchema),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });
@@ -1597,6 +1630,8 @@ export type FieldGetTemplateFieldResponse$Outbound = {
     | FieldGetTemplateFieldFieldMetaCheckbox$Outbound
     | FieldGetTemplateFieldFieldMetaDropdown$Outbound
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -1634,6 +1669,8 @@ export const FieldGetTemplateFieldResponse$outboundSchema: z.ZodType<
       z.lazy(() => FieldGetTemplateFieldFieldMetaDropdown$outboundSchema),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });

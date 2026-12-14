@@ -26,7 +26,7 @@ let value: RecipientCreateTemplateRecipientsResponse = {
       signedAt: null,
       authOptions: {
         accessAuth: [
-          "TWO_FACTOR_AUTH",
+          "EXTERNAL_TWO_FACTOR_AUTH",
         ],
         actionAuth: [
           "PASSKEY",

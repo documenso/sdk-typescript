@@ -33,6 +33,7 @@ export type TemplateDuplicateTemplateVisibility = ClosedEnum<
 export const TemplateDuplicateTemplateGlobalAccessAuth = {
   Account: "ACCOUNT",
   TwoFactorAuth: "TWO_FACTOR_AUTH",
+  ExternalTwoFactorAuth: "EXTERNAL_TWO_FACTOR_AUTH",
 } as const;
 export type TemplateDuplicateTemplateGlobalAccessAuth = ClosedEnum<
   typeof TemplateDuplicateTemplateGlobalAccessAuth

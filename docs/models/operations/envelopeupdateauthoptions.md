@@ -7,7 +7,7 @@ import { EnvelopeUpdateAuthOptions } from "@documenso/sdk-typescript/models/oper
 
 let value: EnvelopeUpdateAuthOptions = {
   globalAccessAuth: [
-    "ACCOUNT",
+    "TWO_FACTOR_AUTH",
   ],
   globalActionAuth: [],
 };

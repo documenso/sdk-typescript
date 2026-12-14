@@ -87,6 +87,7 @@ export type FieldGetDocumentFieldFieldMetaCheckbox = {
   fontSize?: number | undefined;
   overflow?: FieldGetDocumentFieldOverflow9 | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldGetDocumentFieldValue2> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -125,6 +126,7 @@ export type FieldGetDocumentFieldFieldMetaRadio = {
   fontSize?: number | undefined;
   overflow?: FieldGetDocumentFieldOverflow8 | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldGetDocumentFieldValue1> | undefined;
   direction?: FieldGetDocumentFieldDirection1 | undefined;
 };
@@ -328,6 +330,14 @@ export type FieldGetDocumentFieldTextAlign1 = ClosedEnum<
   typeof FieldGetDocumentFieldTextAlign1
 >;
 
+export const FieldGetDocumentFieldFontFamily = {
+  SansSerif: "sans-serif",
+  Handwriting: "handwriting",
+} as const;
+export type FieldGetDocumentFieldFontFamily = ClosedEnum<
+  typeof FieldGetDocumentFieldFontFamily
+>;
+
 export type FieldGetDocumentFieldFieldMetaInitials = {
   label?: string | undefined;
   placeholder?: string | undefined;
@@ -337,6 +347,7 @@ export type FieldGetDocumentFieldFieldMetaInitials = {
   overflow?: FieldGetDocumentFieldOverflow2 | undefined;
   type: "initials";
   textAlign?: FieldGetDocumentFieldTextAlign1 | undefined;
+  fontFamily?: FieldGetDocumentFieldFontFamily | undefined;
 };
 
 export const FieldGetDocumentFieldOverflow1 = {
@@ -400,6 +411,8 @@ export type FieldGetDocumentFieldResponse = {
     | FieldGetDocumentFieldFieldMetaCheckbox
     | FieldGetDocumentFieldFieldMetaDropdown
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -651,6 +664,7 @@ export const FieldGetDocumentFieldFieldMetaCheckbox$inboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: FieldGetDocumentFieldOverflow9$inboundSchema.optional(),
   type: z.literal("checkbox"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => FieldGetDocumentFieldValue2$inboundSchema))
     .optional(),
   validationRule: z.string().optional(),
@@ -666,6 +680,7 @@ export type FieldGetDocumentFieldFieldMetaCheckbox$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "checkbox";
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldGetDocumentFieldValue2$Outbound> | undefined;
   validationRule?: string | undefined;
   validationLength?: number | undefined;
@@ -685,6 +700,7 @@ export const FieldGetDocumentFieldFieldMetaCheckbox$outboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: FieldGetDocumentFieldOverflow9$outboundSchema.optional(),
   type: z.literal("checkbox"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => FieldGetDocumentFieldValue2$outboundSchema))
     .optional(),
   validationRule: z.string().optional(),
@@ -791,6 +807,7 @@ export const FieldGetDocumentFieldFieldMetaRadio$inboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: FieldGetDocumentFieldOverflow8$inboundSchema.optional(),
   type: z.literal("radio"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => FieldGetDocumentFieldValue1$inboundSchema))
     .optional(),
   direction: FieldGetDocumentFieldDirection1$inboundSchema.default("vertical"),
@@ -804,6 +821,7 @@ export type FieldGetDocumentFieldFieldMetaRadio$Outbound = {
   fontSize: number;
   overflow?: string | undefined;
   type: "radio";
+  hideLabel?: boolean | null | undefined;
   values?: Array<FieldGetDocumentFieldValue1$Outbound> | undefined;
   direction: string;
 };
@@ -821,6 +839,7 @@ export const FieldGetDocumentFieldFieldMetaRadio$outboundSchema: z.ZodType<
   fontSize: z.number().default(12),
   overflow: FieldGetDocumentFieldOverflow8$outboundSchema.optional(),
   type: z.literal("radio"),
+  hideLabel: z.nullable(z.boolean()).optional(),
   values: z.array(z.lazy(() => FieldGetDocumentFieldValue1$outboundSchema))
     .optional(),
   direction: FieldGetDocumentFieldDirection1$outboundSchema.default("vertical"),
@@ -1328,6 +1347,15 @@ export const FieldGetDocumentFieldTextAlign1$outboundSchema: z.ZodNativeEnum<
 > = FieldGetDocumentFieldTextAlign1$inboundSchema;
 
 /** @internal */
+export const FieldGetDocumentFieldFontFamily$inboundSchema: z.ZodNativeEnum<
+  typeof FieldGetDocumentFieldFontFamily
+> = z.nativeEnum(FieldGetDocumentFieldFontFamily);
+/** @internal */
+export const FieldGetDocumentFieldFontFamily$outboundSchema: z.ZodNativeEnum<
+  typeof FieldGetDocumentFieldFontFamily
+> = FieldGetDocumentFieldFontFamily$inboundSchema;
+
+/** @internal */
 export const FieldGetDocumentFieldFieldMetaInitials$inboundSchema: z.ZodType<
   FieldGetDocumentFieldFieldMetaInitials,
   z.ZodTypeDef,
@@ -1341,6 +1369,7 @@ export const FieldGetDocumentFieldFieldMetaInitials$inboundSchema: z.ZodType<
   overflow: FieldGetDocumentFieldOverflow2$inboundSchema.optional(),
   type: z.literal("initials"),
   textAlign: FieldGetDocumentFieldTextAlign1$inboundSchema.optional(),
+  fontFamily: FieldGetDocumentFieldFontFamily$inboundSchema.optional(),
 });
 /** @internal */
 export type FieldGetDocumentFieldFieldMetaInitials$Outbound = {
@@ -1352,6 +1381,7 @@ export type FieldGetDocumentFieldFieldMetaInitials$Outbound = {
   overflow?: string | undefined;
   type: "initials";
   textAlign?: string | undefined;
+  fontFamily?: string | undefined;
 };
 
 /** @internal */
@@ -1368,6 +1398,7 @@ export const FieldGetDocumentFieldFieldMetaInitials$outboundSchema: z.ZodType<
   overflow: FieldGetDocumentFieldOverflow2$outboundSchema.optional(),
   type: z.literal("initials"),
   textAlign: FieldGetDocumentFieldTextAlign1$outboundSchema.optional(),
+  fontFamily: FieldGetDocumentFieldFontFamily$outboundSchema.optional(),
 });
 
 export function fieldGetDocumentFieldFieldMetaInitialsToJSON(
@@ -1567,6 +1598,8 @@ export const FieldGetDocumentFieldResponse$inboundSchema: z.ZodType<
       z.lazy(() => FieldGetDocumentFieldFieldMetaDropdown$inboundSchema),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });
@@ -1597,6 +1630,8 @@ export type FieldGetDocumentFieldResponse$Outbound = {
     | FieldGetDocumentFieldFieldMetaCheckbox$Outbound
     | FieldGetDocumentFieldFieldMetaDropdown$Outbound
     | null;
+  groupId: string | null;
+  externalId: string | null;
   documentId?: number | null | undefined;
   templateId?: number | null | undefined;
 };
@@ -1634,6 +1669,8 @@ export const FieldGetDocumentFieldResponse$outboundSchema: z.ZodType<
       z.lazy(() => FieldGetDocumentFieldFieldMetaDropdown$outboundSchema),
     ]),
   ),
+  groupId: z.nullable(z.string()),
+  externalId: z.nullable(z.string()),
   documentId: z.nullable(z.number()).optional(),
   templateId: z.nullable(z.number()).optional(),
 });
