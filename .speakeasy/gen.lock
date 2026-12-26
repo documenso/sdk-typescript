@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 2f28b0c4-e21c-47c4-aada-41da1a74c452
 management:
-  docChecksum: e31b0ba328102aeebf78b36dc82014d6
+  docChecksum: c0a1233fc148a7c094c1e184aa5ff8ce
   docVersion: 1.0.0
   speakeasyVersion: 1.796.2
   generationVersion: 2.933.0
-  releaseVersion: 0.9.2
-  configChecksum: 217617231b17392fc607bcf76509cd6e
+  releaseVersion: 0.9.3
+  configChecksum: 931724f1a0acec5fec6432b2ea3653ab
   repoURL: https://github.com/documenso/sdk-typescript.git
   installationURL: https://github.com/documenso/sdk-typescript
   published: true
 persistentEdits:
-  generation_id: b98fd5fe-2067-4c2e-982c-aadabb9a642d
-  pristine_commit_hash: 3d46ee3c7c4e03be6bba392df7d29847de0c9803
-  pristine_tree_hash: aafcb0c5afaaf2afcb1b7d462678e4d1a382e9cf
+  generation_id: 4e2de57f-7f9d-4f2f-bac3-21a69780f8df
+  pristine_commit_hash: ba5ae4e940f65ff3a8398984d9a18c145572dc52
+  pristine_tree_hash: 2dd45c1636f05f69e052c3ae9b677af9d0a7d959
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -3384,8 +3384,8 @@ trackedFiles:
     pristine_git_object: 97396d76350bc4559ce0fc535b51c6a94cf50b82
   docs/models/operations/document.md:
     id: 20633c7fa04e
-    last_write_checksum: sha1:e6f823f241ed555d795ec1b9661be9c518ab9ef6
-    pristine_git_object: 4019f0479ed0bfd178460cb9f141d81e9465adab
+    last_write_checksum: sha1:32f4b3f6c099f2a883dea1476d0aaee75f264678
+    pristine_git_object: 4013acd7f2dcc657203307558dd9f228bbbe13c4
   docs/models/operations/documentaccessauth.md:
     id: 2092e065f7fd
     last_write_checksum: sha1:fd59b2eb2a557d847a9a23e83bb9d6591665328e
@@ -3504,8 +3504,8 @@ trackedFiles:
     pristine_git_object: c2d516c08e342f6ebb69febcdde34caf70931b22
   docs/models/operations/documentcreatedocumenttemporarydocumentmeta.md:
     id: 3527a5caaed2
-    last_write_checksum: sha1:f754feac2acc3da1e484fdebe3984d3423f20f7d
-    pristine_git_object: c2e10877dc9359f362e2d1fac41ac4bacf67ea69
+    last_write_checksum: sha1:5769527ac4766817ac80d3d36f1b57efc1816b2c
+    pristine_git_object: f121131894731774df71466a4828bc6e6bfcecf9
   docs/models/operations/documentcreatedocumenttemporaryenvelopeexpirationperiodmeta1.md:
     id: 1efb9e052c8a
     last_write_checksum: sha1:fb30164accc07e385914fabba058ae0ea6cb856f
@@ -3592,8 +3592,8 @@ trackedFiles:
     pristine_git_object: 2834b0e5da6692c581bff605f1b21f2304ffb11f
   docs/models/operations/documentcreatedocumenttemporarymeta.md:
     id: 51a7139db849
-    last_write_checksum: sha1:43f1d241152fdcc4569c65f0dbaca551790a710c
-    pristine_git_object: 63f3d6349f25d98a39edab92cb61ab6acddb0f37
+    last_write_checksum: sha1:7bd4eaf6baa578467eb5ab220835c4364996fe3a
+    pristine_git_object: 57fdeb52b692c3fa94aa2a8e49446d16a84210f5
   docs/models/operations/documentcreatedocumenttemporarymetadistributionmethod.md:
     id: 4bba9ca8c83e
     last_write_checksum: sha1:890298ac1156c9db0ce4e6b41b7ed81bdb8382e6
@@ -3728,8 +3728,8 @@ trackedFiles:
     pristine_git_object: e1ae52f0d6c94b9bb9e241563e92043559a2285e
   docs/models/operations/documentcreatedocumenttemporaryresponse.md:
     id: ec8a68b0d0b9
-    last_write_checksum: sha1:f3735993d2bb4594b1b25d96d467c7a6e2ea44f8
-    pristine_git_object: b239213c747db27343875f0c2e8324f31f8a0709
+    last_write_checksum: sha1:ec945a2d96902525e9c50fff1ac166d8634c7abb
+    pristine_git_object: 11dede251dce4345b5a33e513cd1ca70f940df2b
   docs/models/operations/documentcreatedocumenttemporaryrolerequest.md:
     id: 5b3082e17d08
     last_write_checksum: sha1:c6edbc804504337edac853aee295ae006cf0dfd3
@@ -3996,8 +3996,8 @@ trackedFiles:
     pristine_git_object: 7375363ea4d3ae3cfe3cb342f80fea40cacb79cf
   docs/models/operations/documentcreatemeta.md:
     id: 06514c551a85
-    last_write_checksum: sha1:91aab3631bbfb9784428ec7df977ee5d4e7ecbac
-    pristine_git_object: 4762684f5fbeb2c9f58b38d80372c77f35aad8de
+    last_write_checksum: sha1:a5eac6a1bb649523ff96384fcd90dc22b8114860
+    pristine_git_object: c8d6521c029175633fb29e99bef2de57bd0fd66b
   docs/models/operations/documentcreateoverflowcheckbox.md:
     id: bf0e73c6553d
     last_write_checksum: sha1:97e96b23a1fc0b59df2948ae23bf181f17bd8f62
@@ -4472,8 +4472,8 @@ trackedFiles:
     pristine_git_object: 9f7aca0440ef01c125c50bd657a3a7523bfa1432
   docs/models/operations/documentgetdocumentmeta.md:
     id: 2dce8e81d257
-    last_write_checksum: sha1:efd6a51644d72dfafd04d393d6b12d93c49c7827
-    pristine_git_object: ba4f2333fd6248f079c15aa6180a6d85dab40c76
+    last_write_checksum: sha1:c62535f0fc878cc15360d3b022466595fa9860ff
+    pristine_git_object: 32eb1b7807751d737a5b3bdaa5fc95b06e73b7cf
   docs/models/operations/documentgetemailsettings.md:
     id: e7390d296ae0
     last_write_checksum: sha1:b64bc89199cb22bedabc882882b322e516557456
@@ -4736,8 +4736,8 @@ trackedFiles:
     pristine_git_object: a87f0b6073266dad75867ad1316b5feea10ab739
   docs/models/operations/documentgetresponse.md:
     id: 51648e4e546c
-    last_write_checksum: sha1:71d636cd709767c1ea8f74434259857ac2603a9a
-    pristine_git_object: 7b9dec748412f0def002282f28d6fc85a73a30b8
+    last_write_checksum: sha1:71a3cfea006ab1144c256221e3e0a2f4d715df45
+    pristine_git_object: e8afa069538fb23a22ab6da20cf3e1bcbfdf5d59
   docs/models/operations/documentgetrole.md:
     id: 57372ac1794c
     last_write_checksum: sha1:f6410e00334ef812fa4071b5b6fad44aea26914d
@@ -4992,8 +4992,8 @@ trackedFiles:
     pristine_git_object: afa3225e3af32045faa13ada1ed8bffd36b144e4
   docs/models/operations/documentupdatemeta.md:
     id: 0bb8e66b7f4b
-    last_write_checksum: sha1:2d1afd2f096e079ec31c5db7d7ffefda4671398b
-    pristine_git_object: 7fb54f04b07e22fd382cbc6084d34bc1db4e5069
+    last_write_checksum: sha1:b006c722c250314e82ee00d10ed1a1807519c162
+    pristine_git_object: 6cc73395e9f898987e8c0355de1c2b6c42e40ef1
   docs/models/operations/documentupdateremindersettings.md:
     id: bfa4ece90451
     last_write_checksum: sha1:7023254dda36f6393a71e0cb34e69563d80710f5
@@ -5792,8 +5792,8 @@ trackedFiles:
     pristine_git_object: c5d435964cbdac38858f6d40c3f259528c08122d
   docs/models/operations/envelopecreatemeta.md:
     id: "657896544457"
-    last_write_checksum: sha1:4bb9919e42aa39695331656b75bbcd06a2a35148
-    pristine_git_object: 6af7109c0168f8182ec1c662ebc93e65a1b5b236
+    last_write_checksum: sha1:acc1b7d9d3689caf736cbb0fe6f01b54b8168ca4
+    pristine_git_object: 9eff767d0a1a1c12df7ff1a487fd3e87cee46a96
   docs/models/operations/envelopecreateoverflowcheckbox.md:
     id: af3d59532fa2
     last_write_checksum: sha1:8d455d6ba17d8b7db690ffba55724fedae69ffde
@@ -7380,8 +7380,8 @@ trackedFiles:
     pristine_git_object: e290e374517b9a15696e89ef3638de5ca4910429
   docs/models/operations/envelopegetdocumentmeta.md:
     id: dea78fc9177b
-    last_write_checksum: sha1:32a589a5ffd93309d60606f94c93c7cfae5bbe54
-    pristine_git_object: caefbc9750ca1c20c798667426d274c27bbdc15e
+    last_write_checksum: sha1:b165da45e95c3f079b9829730eb92e0473f33523
+    pristine_git_object: 75ba4b08552cbec759e5c6cbc957130188ffdbee
   docs/models/operations/envelopegetemailsettings.md:
     id: 554dfc5553d3
     last_write_checksum: sha1:885c6f92edfd8727ce6dd32bc575a2658f1c5176
@@ -7520,8 +7520,8 @@ trackedFiles:
     pristine_git_object: 05c307e9cc52d833ae53e5145fb29a07ea32dbde
   docs/models/operations/envelopegetmanydata.md:
     id: dae348ed7140
-    last_write_checksum: sha1:2c16b32ade701726432114992185b6e43d3a699b
-    pristine_git_object: 4ac468c1c5635a6fd7b7f56607ec2ebdaa1bd1b8
+    last_write_checksum: sha1:59bc59bb48ba0e67f84b30729e6321b5a17f7f44
+    pristine_git_object: 6af522dec9d2453e401839f06c22b967cf84e0e0
   docs/models/operations/envelopegetmanydirection1.md:
     id: 37a6f5c64ff9
     last_write_checksum: sha1:e15c7497ed62704621e319d1b96f0caf7daee8ab
@@ -7540,8 +7540,8 @@ trackedFiles:
     pristine_git_object: 93d15d71798a4edd538f2d532a2b2a33e6640043
   docs/models/operations/envelopegetmanydocumentmeta.md:
     id: efc8d05ffa23
-    last_write_checksum: sha1:1c1a28a22246dbcda1c76abe4acd042842aaaa02
-    pristine_git_object: 69d3bddf1fa2981aa43ce0f79a1fb71e390f6c35
+    last_write_checksum: sha1:d5289036b014d86eeba6703ba850cff84dcc1f81
+    pristine_git_object: 22826e67ef2bcb253cfb0b347ef4d7f19707f23e
   docs/models/operations/envelopegetmanyemailsettings.md:
     id: aa7488562722
     last_write_checksum: sha1:ab75e566e64f4470d24248f2b679f883bc26d764
@@ -7852,8 +7852,8 @@ trackedFiles:
     pristine_git_object: ffeef20054e0edb7043691eaf60d0eb984f0ae3c
   docs/models/operations/envelopegetresponse.md:
     id: dade0928af9e
-    last_write_checksum: sha1:a197a7e1d8871c9ea3051c22adee71750181766e
-    pristine_git_object: 7b4af5f02500880144351dbe4ae6162d024387a0
+    last_write_checksum: sha1:d9a83475c82a4d3db4a656a24c7e2ea93f533365
+    pristine_git_object: 9132f81991afedf165af312611dc4988be032383
   docs/models/operations/envelopegetrole.md:
     id: 9e48e5474b93
     last_write_checksum: sha1:43c22fa7963b84ba3cc458cfec7ea524ef21129a
@@ -8600,8 +8600,8 @@ trackedFiles:
     pristine_git_object: 4301e1d72d3826d73800444e40be4ac6298e4d3e
   docs/models/operations/envelopeupdatemeta.md:
     id: 5502ea413b6e
-    last_write_checksum: sha1:583e3ae1361f32aa24589a259b1c12a246025be4
-    pristine_git_object: 86bf596e4b33d6d4d9bdbbd88bd6c2d53412a9bd
+    last_write_checksum: sha1:6125ea2e030d233dfa6f0b4bf746363bc86d4118
+    pristine_git_object: 0ca4bc3e1bb9fb3e61c8eab3e2bb7c650dce594f
   docs/models/operations/envelopeupdateremindersettings.md:
     id: df9a791fa827
     last_write_checksum: sha1:d6dd4302ccd165d7da199c1fc728b496ff8e33e0
@@ -8680,8 +8680,8 @@ trackedFiles:
     pristine_git_object: daba4d7f6b48d796129ff991a5e52e114c588609
   docs/models/operations/envelopeusecustomdocumentdatum.md:
     id: ac58f4a44259
-    last_write_checksum: sha1:3abd91ba8c5ac1607709424ca7185cb0556c1192
-    pristine_git_object: b285f76d11f3aed4f3301fb00656de9cc049be13
+    last_write_checksum: sha1:72658940d843e4d8a5b58f60e934788829b70a76
+    pristine_git_object: 166f3df84e45f6ec56b85eab7e44945ec4bbcd09
   docs/models/operations/envelopeusedateformat.md:
     id: 315ec85bb481
     last_write_checksum: sha1:d1d1c31f8b38cca735a222cd8be3b4ef0f9d1d3e
@@ -8732,8 +8732,8 @@ trackedFiles:
     pristine_git_object: 1f2382b38a48adc51e5468ef3ab6d370f81d5ecf
   docs/models/operations/envelopeuseoverride.md:
     id: be1cfff1337d
-    last_write_checksum: sha1:b33fe2ec44a79358dcdd45fc9f5542e346704e0f
-    pristine_git_object: a9fef39aaa6bbe46611852639a3b38eeee9a95f0
+    last_write_checksum: sha1:13138b0e8ee13373877da88dba739863dcff9909
+    pristine_git_object: 86a58e452f0ea11b045613e17478ca3433f56215
   docs/models/operations/envelopeusepayload.md:
     id: 1257a4c26461
     last_write_checksum: sha1:781111d2be47ae75147446f690d162a6230b92a0
@@ -13776,8 +13776,8 @@ trackedFiles:
     pristine_git_object: ca84ff13f2438d46eb29b1d9bb3b6fcaece4f1ec
   docs/models/operations/template.md:
     id: acafda6dbc96
-    last_write_checksum: sha1:cde1980ccea8f2b1e7c027f3f72f54ff1ee3808b
-    pristine_git_object: e7dd1d3dfb5048b9a88bfd1c644845cd9ae75880
+    last_write_checksum: sha1:912f3243096aa6361ba412ca868b4fc0706abe3d
+    pristine_git_object: 15c16acf4fd6b2e8f3137447d6944d6d74616410
   docs/models/operations/templatecreatedocumentfromtemplateaccessauth.md:
     id: e8acf0ed2932
     last_write_checksum: sha1:93966744b11164407b47843b6d7daff2aa473520
@@ -13796,8 +13796,8 @@ trackedFiles:
     pristine_git_object: be75ffdb2ded65f207a983d3627e205ea513825d
   docs/models/operations/templatecreatedocumentfromtemplatecustomdocumentdatum.md:
     id: ad9982be7cff
-    last_write_checksum: sha1:a595e9e9e0995989c9968936e0946700c98d6c35
-    pristine_git_object: dc4fb2d814d11c846d63b47844ee9c41f0ec8865
+    last_write_checksum: sha1:204277e5e8a7e980a0dee8f13ca9a941ef1bd388
+    pristine_git_object: cdab307b2aa7c3cb33a82fb125d902554f4ed67d
   docs/models/operations/templatecreatedocumentfromtemplatedateformat.md:
     id: 407dae8bc391
     last_write_checksum: sha1:31768fd0c55a868f23f6a5deb42f7e4ed8fd7d3f
@@ -13820,8 +13820,8 @@ trackedFiles:
     pristine_git_object: 7792ff97c143bcea4232cf9898e4a1b47198c700
   docs/models/operations/templatecreatedocumentfromtemplatedocumentmeta.md:
     id: c450d356813e
-    last_write_checksum: sha1:2eec93d273eed556a35d362b6246094d3d025d19
-    pristine_git_object: 573a83db89600e819f412448c86800ed3a90e046
+    last_write_checksum: sha1:16182a1e2e6e2f76de77b099db8d1544c6ca8839
+    pristine_git_object: 1ffc262685726e0be9ede6a87faec04d7e0f751d
   docs/models/operations/templatecreatedocumentfromtemplatedocumentmetadistributionmethod.md:
     id: 4e73342e9104
     last_write_checksum: sha1:ea68d48446b9d93bc90d93ddd623146159622986
@@ -14084,8 +14084,8 @@ trackedFiles:
     pristine_git_object: 49080497b476c33e863eefecde05bf49c2a189f0
   docs/models/operations/templatecreatedocumentfromtemplateresponse.md:
     id: aac4683690b3
-    last_write_checksum: sha1:e82983fc7098feaf6b18cb53ff3b001373740079
-    pristine_git_object: de033c6835df3620a87e12b08e75b7ecdc6953d8
+    last_write_checksum: sha1:35615d7cc402d99e1081bf2250ff43860bd4ea52
+    pristine_git_object: 85ba1c0d4b61f6a850f35dea84eae1067b588581
   docs/models/operations/templatecreatedocumentfromtemplaterole.md:
     id: 6831e75c3183
     last_write_checksum: sha1:758a6cb97ee15535e4b76e5a8e86aa8f8a86326d
@@ -14432,8 +14432,8 @@ trackedFiles:
     pristine_git_object: 93c644b25b6b0a2c2082b34d076d3570f16c792b
   docs/models/operations/templatecreatetemplatetemporaryresponse.md:
     id: 791e6dea1dc3
-    last_write_checksum: sha1:c11645b9e5ea8555255f8d1662ce3e607e484776
-    pristine_git_object: c50cd34df1147908983fe4d7f122cdcc7381061a
+    last_write_checksum: sha1:7491a993bd1207643d8a937dba9a7ce6e6fee24d
+    pristine_git_object: b0d71f952898d461cf57e6323c4052167319ffd2
   docs/models/operations/templatecreatetemplatetemporaryrole.md:
     id: 840f6ad59404
     last_write_checksum: sha1:91d4788ad909e35c566ce5d852ff441dd1cc1fba
@@ -14460,8 +14460,8 @@ trackedFiles:
     pristine_git_object: 3988c3cd2857553a33720f0eeeb005d972626dfd
   docs/models/operations/templatecreatetemplatetemporarytemplatemeta.md:
     id: 573e95eec880
-    last_write_checksum: sha1:55f9a05a6415f0ea6cba78c0eae1d6d5367005e8
-    pristine_git_object: 0f14a69f3477e70717f7f30a4f132fad8588b7de
+    last_write_checksum: sha1:b67b613cb76bb7f79951a95547554a51cda0412d
+    pristine_git_object: 34d0e3cf963bef27263155b9fceb8f34039ab8a5
   docs/models/operations/templatecreatetemplatetemporarytemplatemetadistributionmethod.md:
     id: cc982519c69b
     last_write_checksum: sha1:d333a2b5e54e43f0c4ced9904c328da82a139425
@@ -15236,8 +15236,8 @@ trackedFiles:
     pristine_git_object: 6089705f18907dcc51c13527826b5d4df467ab22
   docs/models/operations/templategettemplatebyidresponse.md:
     id: 33dd6a3172da
-    last_write_checksum: sha1:4c782d38d8896cdb5f73ea99f086b6b57a8965a2
-    pristine_git_object: 3c1fa5840c7dfc43221e8e3103f3809ed47c4de4
+    last_write_checksum: sha1:a431b2ece324db53ccf3caf82e6379d9210c4d9b
+    pristine_git_object: 6f788b1205e17483f4d06bfa8f448d6bf3c9015d
   docs/models/operations/templategettemplatebyidrole.md:
     id: 8821893a61ef
     last_write_checksum: sha1:8423272d2f2c37377333801c72fabcc48c48efce
@@ -15264,8 +15264,8 @@ trackedFiles:
     pristine_git_object: 11679896fd58b34c99fc9fba242cb3e60db3e0e5
   docs/models/operations/templategettemplatebyidtemplatemeta.md:
     id: e689bd33e986
-    last_write_checksum: sha1:74484bd682aba0efaadd3002bdf6ceec4e1a684a
-    pristine_git_object: 889f6a42a0b92756697bba0e11d68c65df64da86
+    last_write_checksum: sha1:0616d3f46d90ed71f6edc1e1e7732a1f959451e7
+    pristine_git_object: 4f27d5b2801e3b2c73b710bb0cb4a2b58fb106f7
   docs/models/operations/templategettemplatebyidtextalign1.md:
     id: 2346da1b1bea
     last_write_checksum: sha1:9a1ff2464c48657a2c4c96544c4bf70fb0ed5848
@@ -15560,12 +15560,12 @@ trackedFiles:
     pristine_git_object: 7d12890d2fd794d60397b964853752563c69beff
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:2d2ec1a701a9adbafaa8f3556e0b64b6877b30e4
-    pristine_git_object: 532645f0687240239477f57dd36da086db885f34
+    last_write_checksum: sha1:0543cbd13ebf7bec592b8c396d74daac1855b7cb
+    pristine_git_object: 649ab8e540b201d20fce7258255110238eeaea91
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:095530896b7da9b9e235ae368b874389ce1946ab
-    pristine_git_object: 33933ccf5c38be11c3931f366cdde9a7cafb723c
+    last_write_checksum: sha1:91f83c5af6a1930b5e954e95da16c5de66e1d1eb
+    pristine_git_object: 965eb523048d338c47e6e4f27010f37525365b9b
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:03d4dd5920e6f643a9019be194103a09591a938a
@@ -15948,8 +15948,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:f921ca0f39ba7b37efdde90290595da7b98db771
-    pristine_git_object: 93b4dfca762c60b844edc5dce92caaa5d5a6f882
+    last_write_checksum: sha1:e646e18722d665eaf79b63e7a63c8327bf4f89cb
+    pristine_git_object: dd256410bb852c8601d46e1931a770f576f7882b
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:a257d6f6108693db2197617c579400bc8f0da914
@@ -16024,8 +16024,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:7f305ad583befd44bb691cb2e399678edb6dd074
-    pristine_git_object: 107552bbe22e19da8505c31a3a354a7de5fcfa93
+    last_write_checksum: sha1:b7ed274d219b620120fef66cd383d45eb471436b
+    pristine_git_object: b12c561eb6a09ac8d0e6ae6a4ab676998a29c291
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:d16f7b1196bd0144834c9fb75c7452063710c564
@@ -16040,8 +16040,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:d31424841e046b63035bb144b3f101b007edc175
-    pristine_git_object: c3348736deaf541b505ae1d88a21a9e2e52ac892
+    last_write_checksum: sha1:8698465a7767a4b5ce8b417b0d7fcfead9ada895
+    pristine_git_object: 5eab92acb8e5768d1aaf27e5d5b2e2d60fc6b3ec
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:d89576cea2bef3856b7fc3e65b868875528be042
@@ -16812,12 +16812,12 @@ trackedFiles:
     pristine_git_object: 6e7b9cb8c7ab3bd5e1087c1a3c26f62394c4d1b5
   src/models/operations/documentcreate.ts:
     id: 9d18edaf1c82
-    last_write_checksum: sha1:dcaf377189569faa7dad649d13a18a232b62b19f
-    pristine_git_object: 7c8de2271203659af9b3eea51bd6ba7cb9c52049
+    last_write_checksum: sha1:6e946b6364d2f2f1c9a13f3d101b5df5fc647eab
+    pristine_git_object: d30602cc0dc6092359aeaf89ca23a78e17abb520
   src/models/operations/documentcreatedocumenttemporary.ts:
     id: b8422b021912
-    last_write_checksum: sha1:d649488561206a704fb7e3de05c74702d7ecf6f9
-    pristine_git_object: 03fc167ee54de1dacfa87d8254e2558c0fde8077
+    last_write_checksum: sha1:c2d611bf5432f1866200ec664cb9c39d47e132d6
+    pristine_git_object: 2a8dd4a8709bdc5671228887ed41e065b84769bd
   src/models/operations/documentdelete.ts:
     id: 1b08276bc476
     last_write_checksum: sha1:f0a4e0712b06bdd8f5d2c80037c52ee393372a9c
@@ -16844,8 +16844,8 @@ trackedFiles:
     pristine_git_object: 64ee4a57dc86abb2a2dc1950ab37efb9754e8407
   src/models/operations/documentget.ts:
     id: 23c294dd6380
-    last_write_checksum: sha1:43c1228062475e9f1ca6e30633820c64194df403
-    pristine_git_object: aadd4dc37de5b385654a5a17b76bf143aedf5e74
+    last_write_checksum: sha1:e5521efc210f7f9e01a50fe77ba2101538dc6e95
+    pristine_git_object: 5db450de1a4be71b253a362899a7e84f6edeffb7
   src/models/operations/documentgetmany.ts:
     id: 0caf1270c9fd
     last_write_checksum: sha1:6f214989524147454a0524142f3488d2f01f0a46
@@ -16856,8 +16856,8 @@ trackedFiles:
     pristine_git_object: 1c3b05be34ebb3f19613ff90b6772c8b184c3231
   src/models/operations/documentupdate.ts:
     id: afb1f7b2cc19
-    last_write_checksum: sha1:84a6e78411ec7c88ae1532f6395932e940387452
-    pristine_git_object: 989981325e7b57c3dfd43079bca7132e8ad8c44c
+    last_write_checksum: sha1:c73ddc36321b3a74e6614a5176902655071e75d9
+    pristine_git_object: cb3af19b84291473a3f4e4a855cda330d1aa171c
   src/models/operations/embeddingpresigncreateembeddingpresigntoken.ts:
     id: e8449c15b939
     last_write_checksum: sha1:b0d7695e1aaa4eed1be410aa8ac5d4dd1c03cd41
@@ -16904,8 +16904,8 @@ trackedFiles:
     pristine_git_object: c3e84cd2dbd1896430a4b4020c75afd8244a67fc
   src/models/operations/envelopecreate.ts:
     id: 53605fea2857
-    last_write_checksum: sha1:48935d285db7065bc77eace2ac97d6455f5c22b0
-    pristine_git_object: 48fd47b23bfc6e480e804df31ec03a2166169de4
+    last_write_checksum: sha1:9ff83b203c29bba86fde8df54d027fa575a581c9
+    pristine_git_object: 3105e226eda24f739c1e0728285771ffa53b7487
   src/models/operations/envelopedelete.ts:
     id: 9e4e23b09de8
     last_write_checksum: sha1:79c18c9e790fb69d652783cc9ea993c81496bc87
@@ -16940,12 +16940,12 @@ trackedFiles:
     pristine_git_object: 99cbcb82dea3c9cc746b5f5a004fc11fcc1290ad
   src/models/operations/envelopeget.ts:
     id: b78b38dd20f1
-    last_write_checksum: sha1:e3468283e9ea5ef704e14d5051f57331ffc052d8
-    pristine_git_object: 5065c58dee085c1570d28a9e3ec22676d54461e7
+    last_write_checksum: sha1:36feecad709f5081e9e990a24721cd89d0521cd1
+    pristine_git_object: c80e7d903b1db0e990587c4b960c15067d9adf4b
   src/models/operations/envelopegetmany.ts:
     id: 7812bd801ba0
-    last_write_checksum: sha1:b213181c7ed54befdb4195c3379c242aeae546bd
-    pristine_git_object: 4aa15bd7cf7687890e2e2bcb565d9e4edeabacfe
+    last_write_checksum: sha1:9ab77bfc3a973a6c2314b54782becf6079e3ac2b
+    pristine_git_object: 96956556dde2b3775d8dc09692ef4dd52acb3882
   src/models/operations/envelopeitemcreatemany.ts:
     id: 02c187ec7811
     last_write_checksum: sha1:993f0ae092d5d018d7becd3c51fb1fcdb1a29e6c
@@ -16988,12 +16988,12 @@ trackedFiles:
     pristine_git_object: f1c5221fe522d489f8cd19819a4cfa37e61f0193
   src/models/operations/envelopeupdate.ts:
     id: 34a2bdc37367
-    last_write_checksum: sha1:530c0f8323a921495407eae0cafcc776ab77cf97
-    pristine_git_object: b0fe73aa48cff0c1d713aa586b7f5b7514a4329a
+    last_write_checksum: sha1:30c188a3e24854fee014c2c25acd235851c790de
+    pristine_git_object: 977d397098d3dbb6250a757a9645a6a25e8da95c
   src/models/operations/envelopeuse.ts:
     id: 3ca58fb9deeb
-    last_write_checksum: sha1:36ecfb4d684e2cb9157810809c4cbc0dd9e9e1b4
-    pristine_git_object: 85c870914e33b05d46dc7df430b412ccae13ad41
+    last_write_checksum: sha1:bd7877ac9cb96ad8ceb8898bc5c830fd924c458b
+    pristine_git_object: ec49c7cb7e96638ae451b50d3f74b61402b53160
   src/models/operations/fieldcreatedocumentfield.ts:
     id: 578f928323ba
     last_write_checksum: sha1:49e32bb4d42d0a02a0e4f7594348df5291fc3f1f
@@ -17112,8 +17112,8 @@ trackedFiles:
     pristine_git_object: 514189eb65345d3bd22aec6f36c70172fdf91ccf
   src/models/operations/templatecreatedocumentfromtemplate.ts:
     id: ec83a67ae21c
-    last_write_checksum: sha1:07d2f64f7909440ace696988b16aa3500c7b9f48
-    pristine_git_object: 5b6984f0426dba12cdee2572b3b470ee3d6a6b22
+    last_write_checksum: sha1:9c80c6c33d90bedbe3bece30f3af38b687a0fa27
+    pristine_git_object: c0995a78b96f1626d9af737ebaeef8e9a0e51451
   src/models/operations/templatecreatetemplate.ts:
     id: 590e332e5b79
     last_write_checksum: sha1:3a1865bc7b97b82e4c9918d47505f24d9c056c2b
@@ -17124,8 +17124,8 @@ trackedFiles:
     pristine_git_object: d903da083510aa13cffffa576d6955ec5e1a8a96
   src/models/operations/templatecreatetemplatetemporary.ts:
     id: 0f429cb261a5
-    last_write_checksum: sha1:0c70810b4d6335645d8e8c51c9157ca9a7b069ea
-    pristine_git_object: 98d7358c2beaac8446e2c141c7a0942f4346a703
+    last_write_checksum: sha1:11ffe4176136716c5a19a527d3224a7d9176c8f2
+    pristine_git_object: 4251669b7cfd7f15ee5eac11b6751af8d053a856
   src/models/operations/templatedeletetemplate.ts:
     id: 97f88d40acf6
     last_write_checksum: sha1:2cff620ad7dd2760ceaee1695aeae4aafc4aa8f2
@@ -17148,8 +17148,8 @@ trackedFiles:
     pristine_git_object: b206b9d353bc86ca6a63f82284bfc54b9ad4ddac
   src/models/operations/templategettemplatebyid.ts:
     id: 4c6cfb9dda70
-    last_write_checksum: sha1:909b33d30090473eef574315d05b34ff7a267dfe
-    pristine_git_object: 31759ac39be92f6e9c1010697608d1b49eba9701
+    last_write_checksum: sha1:62cad3a86e2bc7c1f619b864ce722f18323428ec
+    pristine_git_object: 6be950a8ec6031f49ed3d136262b8bf257c03383
   src/models/operations/templatetoggletemplatedirectlink.ts:
     id: b46d86831923
     last_write_checksum: sha1:848d931dbf2f069cb8ca0a77c3d367100be41bf1
@@ -17321,7 +17321,7 @@ examples:
         application/json: {"title": "<value>"}
       responses:
         "200":
-          application/json: {"document": {"visibility": "MANAGER_AND_ABOVE", "status": "DRAFT", "source": "TEMPLATE_DIRECT_LINK", "id": 9025.78, "externalId": "<id>", "userId": 3553.42, "authOptions": null, "formValues": {}, "title": "<value>", "createdAt": "1727678986659", "updatedAt": "1735619356040", "completedAt": null, "deletedAt": "<value>", "teamId": 2366.18, "folderId": "<id>", "envelopeId": "<id>", "internalVersion": 3401.82, "documentDataId": "", "documentData": {"type": "BYTES", "id": "<id>", "data": "<value>", "initialData": "<value>", "envelopeItemId": "<id>"}, "documentMeta": {"signingOrder": "SEQUENTIAL", "distributionMethod": "NONE", "id": "<id>", "subject": "<value>", "message": "<value>", "timezone": "America/Inuvik", "dateFormat": "<value>", "redirectUrl": "https://live-valentine.net", "typedSignatureEnabled": false, "uploadSignatureEnabled": false, "drawSignatureEnabled": true, "allowDictateNextSigner": false, "language": "<value>", "emailSettings": {"recipientSigningRequest": true, "recipientRemoved": true, "recipientSigned": true, "documentPending": true, "documentCompleted": true, "documentDeleted": true, "ownerDocumentCompleted": true, "ownerRecipientExpired": true, "ownerDocumentCreated": true}, "emailId": "<id>", "emailReplyTo": null, "envelopeExpirationPeriod": {"unit": "month", "amount": 902578}, "reminderSettings": {"sendAfter": {"unit": "month", "amount": 902578}, "repeatEvery": {"disabled": true}}, "password": null, "documentId": -1}, "envelopeItems": [], "folder": {"id": "<id>", "name": "<value>", "type": "DOCUMENT", "visibility": "MANAGER_AND_ABOVE", "userId": 9321.89, "teamId": 5395.26, "pinned": false, "parentId": "<id>", "createdAt": "1707737138130", "updatedAt": "1735664848668"}, "recipients": [], "fields": [{"envelopeId": "<id>", "envelopeItemId": "<id>", "type": "DATE", "id": 6320.09, "secondaryId": "<id>", "recipientId": 4439.65, "page": 5921.96, "positionX": "<value>", "positionY": "<value>", "width": "<value>", "height": "<value>", "customText": "<value>", "inserted": false, "fieldMeta": {"fontSize": 12, "type": "radio", "direction": "vertical"}, "groupId": "<id>", "externalId": null, "documentId": 6541.15, "templateId": 7534.32}]}, "uploadUrl": "https://kaleidoscopic-maestro.info/"}
+          application/json: {"document": {"visibility": "MANAGER_AND_ABOVE", "status": "DRAFT", "source": "TEMPLATE_DIRECT_LINK", "id": 9025.78, "externalId": "<id>", "userId": 3553.42, "authOptions": null, "formValues": {}, "title": "<value>", "createdAt": "1727678986659", "updatedAt": "1735619356040", "completedAt": null, "deletedAt": "<value>", "teamId": 2366.18, "folderId": "<id>", "envelopeId": "<id>", "internalVersion": 3401.82, "documentDataId": "", "documentData": {"type": "BYTES", "id": "<id>", "data": "<value>", "initialData": "<value>", "envelopeItemId": "<id>"}, "documentMeta": {"signingOrder": "SEQUENTIAL", "distributionMethod": "NONE", "id": "<id>", "subject": "<value>", "message": "<value>", "timezone": "America/Inuvik", "dateFormat": "<value>", "redirectUrl": "https://live-valentine.net", "typedSignatureEnabled": false, "uploadSignatureEnabled": false, "drawSignatureEnabled": true, "allowDictateNextSigner": false, "allowDocumentRejection": true, "language": "<value>", "emailSettings": {"recipientSigningRequest": true, "recipientRemoved": true, "recipientSigned": true, "documentPending": true, "documentCompleted": true, "documentDeleted": true, "ownerDocumentCompleted": true, "ownerRecipientExpired": true, "ownerDocumentCreated": true}, "emailId": "<id>", "emailReplyTo": null, "envelopeExpirationPeriod": {"unit": "month", "amount": 902578}, "reminderSettings": {"sendAfter": {"unit": "month", "amount": 902578}, "repeatEvery": {"disabled": true}}, "password": null, "documentId": -1}, "envelopeItems": [], "folder": {"id": "<id>", "name": "<value>", "type": "DOCUMENT", "visibility": "MANAGER_AND_ABOVE", "userId": 9321.89, "teamId": 5395.26, "pinned": false, "parentId": "<id>", "createdAt": "1707737138130", "updatedAt": "1735664848668"}, "recipients": [], "fields": [{"envelopeId": "<id>", "envelopeItemId": "<id>", "type": "DATE", "id": 6320.09, "secondaryId": "<id>", "recipientId": 4439.65, "page": 5921.96, "positionX": "<value>", "positionY": "<value>", "width": "<value>", "height": "<value>", "customText": "<value>", "inserted": false, "fieldMeta": {"fontSize": 12, "type": "radio", "direction": "vertical"}, "groupId": "<id>", "externalId": null, "documentId": 6541.15, "templateId": 7534.32}]}, "uploadUrl": "https://kaleidoscopic-maestro.info/"}
         "400":
           application/json: {"message": "<value>", "code": "<value>"}
         "500":
@@ -17604,7 +17604,7 @@ examples:
           templateId: 2128.54
       responses:
         "200":
-          application/json: {"type": "PUBLIC", "visibility": "MANAGER_AND_ABOVE", "id": 2786.55, "externalId": "<id>", "title": "<value>", "userId": 6940.89, "teamId": 3976.59, "authOptions": {"globalAccessAuth": ["ACCOUNT"], "globalActionAuth": []}, "createdAt": "1723768641783", "updatedAt": "1735674990008", "publicTitle": "<value>", "publicDescription": "<value>", "folderId": "<id>", "envelopeId": "<id>", "templateDocumentDataId": "", "templateDocumentData": {"type": "S3_PATH", "id": "<id>", "data": "<value>", "initialData": "<value>", "envelopeItemId": "<id>"}, "templateMeta": {"id": "<id>", "subject": "<value>", "message": "<value>", "timezone": "America/Indiana/Indianapolis", "dateFormat": "<value>", "signingOrder": "SEQUENTIAL", "typedSignatureEnabled": true, "uploadSignatureEnabled": true, "drawSignatureEnabled": false, "allowDictateNextSigner": false, "distributionMethod": "EMAIL", "redirectUrl": "https://prudent-embossing.com", "language": "<value>", "emailSettings": {"recipientSigningRequest": true, "recipientRemoved": true, "recipientSigned": true, "documentPending": true, "documentCompleted": true, "documentDeleted": true, "ownerDocumentCompleted": true, "ownerRecipientExpired": true, "ownerDocumentCreated": true}, "emailId": "<id>", "emailReplyTo": "<value>", "templateId": 834.56}, "directLink": {"id": "<id>", "envelopeId": "<id>", "token": "<value>", "createdAt": "1717601799828", "enabled": false, "directTemplateRecipientId": 834.56, "templateId": 7277.86}, "user": {"id": 9738.42, "name": null, "email": "Mack_Medhurst1@yahoo.com"}, "recipients": [{"envelopeId": "<id>", "role": "SIGNER", "readStatus": "OPENED", "signingStatus": "REJECTED", "sendStatus": "SENT", "id": 4032.33, "email": "Jerod84@gmail.com", "name": "<value>", "token": "<value>", "documentDeletedAt": "<value>", "expired": "<value>", "expiresAt": "1747681825028", "expirationNotifiedAt": "<value>", "signedAt": "<value>", "authOptions": null, "signingOrder": 2256.36, "rejectionReason": "<value>", "documentId": 1928.67, "templateId": 8554.25}], "fields": [{"envelopeId": "<id>", "envelopeItemId": "<id>", "type": "DROPDOWN", "id": 5010.54, "secondaryId": "<id>", "recipientId": 1178.91, "page": 6095.28, "positionX": "<value>", "positionY": "<value>", "width": "<value>", "height": "<value>", "customText": "<value>", "inserted": false, "fieldMeta": {"fontSize": 12, "type": "number"}, "groupId": "<id>", "externalId": "<id>", "documentId": 7051.15, "templateId": 2232.05}], "folder": {"id": "<id>", "name": "<value>", "type": "TEMPLATE", "visibility": "ADMIN", "userId": 3373.59, "teamId": 8767.64, "pinned": true, "parentId": "<id>", "createdAt": "1730669445716", "updatedAt": "1735609508778"}, "envelopeItems": []}
+          application/json: {"type": "PUBLIC", "visibility": "MANAGER_AND_ABOVE", "id": 2786.55, "externalId": "<id>", "title": "<value>", "userId": 6940.89, "teamId": 3976.59, "authOptions": {"globalAccessAuth": ["ACCOUNT"], "globalActionAuth": []}, "createdAt": "1723768641783", "updatedAt": "1735674990008", "publicTitle": "<value>", "publicDescription": "<value>", "folderId": "<id>", "envelopeId": "<id>", "templateDocumentDataId": "", "templateDocumentData": {"type": "S3_PATH", "id": "<id>", "data": "<value>", "initialData": "<value>", "envelopeItemId": "<id>"}, "templateMeta": {"id": "<id>", "subject": "<value>", "message": "<value>", "timezone": "America/Indiana/Indianapolis", "dateFormat": "<value>", "signingOrder": "SEQUENTIAL", "typedSignatureEnabled": true, "uploadSignatureEnabled": true, "drawSignatureEnabled": false, "allowDictateNextSigner": false, "allowDocumentRejection": true, "distributionMethod": "EMAIL", "redirectUrl": "https://prudent-embossing.com", "language": "<value>", "emailSettings": {"recipientSigningRequest": true, "recipientRemoved": true, "recipientSigned": true, "documentPending": true, "documentCompleted": true, "documentDeleted": true, "ownerDocumentCompleted": true, "ownerRecipientExpired": true, "ownerDocumentCreated": true}, "emailId": "<id>", "emailReplyTo": "<value>", "templateId": 834.56}, "directLink": {"id": "<id>", "envelopeId": "<id>", "token": "<value>", "createdAt": "1717601799828", "enabled": false, "directTemplateRecipientId": 834.56, "templateId": 7277.86}, "user": {"id": 9738.42, "name": null, "email": "Mack_Medhurst1@yahoo.com"}, "recipients": [{"envelopeId": "<id>", "role": "SIGNER", "readStatus": "OPENED", "signingStatus": "REJECTED", "sendStatus": "SENT", "id": 4032.33, "email": "Jerod84@gmail.com", "name": "<value>", "token": "<value>", "documentDeletedAt": "<value>", "expired": "<value>", "expiresAt": "1747681825028", "expirationNotifiedAt": "<value>", "signedAt": "<value>", "authOptions": null, "signingOrder": 2256.36, "rejectionReason": "<value>", "documentId": 1928.67, "templateId": 8554.25}], "fields": [{"envelopeId": "<id>", "envelopeItemId": "<id>", "type": "DROPDOWN", "id": 5010.54, "secondaryId": "<id>", "recipientId": 1178.91, "page": 6095.28, "positionX": "<value>", "positionY": "<value>", "width": "<value>", "height": "<value>", "customText": "<value>", "inserted": false, "fieldMeta": {"fontSize": 12, "type": "number"}, "groupId": "<id>", "externalId": "<id>", "documentId": 7051.15, "templateId": 2232.05}], "folder": {"id": "<id>", "name": "<value>", "type": "TEMPLATE", "visibility": "ADMIN", "userId": 3373.59, "teamId": 8767.64, "pinned": true, "parentId": "<id>", "createdAt": "1730669445716", "updatedAt": "1735609508778"}, "envelopeItems": []}
         "400":
           application/json: {"message": "<value>", "code": "<value>"}
         "404":
@@ -17666,7 +17666,7 @@ examples:
         application/json: {"templateId": 7392.96, "recipients": []}
       responses:
         "200":
-          application/json: {"visibility": "EVERYONE", "status": "DRAFT", "source": "DOCUMENT", "id": 5310.67, "externalId": "<id>", "userId": 4199.74, "authOptions": {"globalAccessAuth": [], "globalActionAuth": ["PASSWORD"]}, "formValues": {"key": "<value>"}, "title": "<value>", "createdAt": "1713071497395", "updatedAt": "1735653497198", "completedAt": "<value>", "deletedAt": "<value>", "teamId": 7804.64, "folderId": "<id>", "envelopeId": "<id>", "internalVersion": 7392.96, "documentDataId": "", "documentData": {"type": "BYTES_64", "id": "<id>", "data": "<value>", "initialData": "<value>", "envelopeItemId": "<id>"}, "documentMeta": {"signingOrder": "PARALLEL", "distributionMethod": "EMAIL", "id": "<id>", "subject": "<value>", "message": "<value>", "timezone": "Asia/Baghdad", "dateFormat": "<value>", "redirectUrl": "https://crazy-passport.info", "typedSignatureEnabled": true, "uploadSignatureEnabled": true, "drawSignatureEnabled": true, "allowDictateNextSigner": true, "language": "<value>", "emailSettings": {"recipientSigningRequest": true, "recipientRemoved": true, "recipientSigned": true, "documentPending": true, "documentCompleted": true, "documentDeleted": true, "ownerDocumentCompleted": true, "ownerRecipientExpired": true, "ownerDocumentCreated": true}, "emailId": "<id>", "emailReplyTo": "<value>", "envelopeExpirationPeriod": {"unit": "week", "amount": 122600}, "reminderSettings": {"sendAfter": {"unit": "day", "amount": 122600}, "repeatEvery": {"unit": "week", "amount": 288279}}, "password": null, "documentId": -1}, "envelopeItems": [], "folder": {"id": "<id>", "name": "<value>", "type": "TEMPLATE", "visibility": "EVERYONE", "userId": 1798.88, "teamId": 8271.19, "pinned": true, "parentId": "<id>", "createdAt": "1708992067457", "updatedAt": "1735631101461"}, "recipients": [{"envelopeId": "<id>", "role": "CC", "readStatus": "OPENED", "signingStatus": "NOT_SIGNED", "sendStatus": "SENT", "id": 5426.03, "email": "Jada_Schowalter@hotmail.com", "name": "<value>", "token": "<value>", "documentDeletedAt": null, "expired": "<value>", "expiresAt": "1752437322769", "expirationNotifiedAt": "<value>", "signedAt": "<value>", "authOptions": {"accessAuth": ["ACCOUNT"], "actionAuth": ["PASSWORD"]}, "signingOrder": 6463.78, "rejectionReason": null, "documentId": 4293.73, "templateId": 1031.22}], "fields": []}
+          application/json: {"visibility": "EVERYONE", "status": "DRAFT", "source": "DOCUMENT", "id": 5310.67, "externalId": "<id>", "userId": 4199.74, "authOptions": {"globalAccessAuth": [], "globalActionAuth": ["PASSWORD"]}, "formValues": {"key": "<value>"}, "title": "<value>", "createdAt": "1713071497395", "updatedAt": "1735653497198", "completedAt": "<value>", "deletedAt": "<value>", "teamId": 7804.64, "folderId": "<id>", "envelopeId": "<id>", "internalVersion": 7392.96, "documentDataId": "", "documentData": {"type": "BYTES_64", "id": "<id>", "data": "<value>", "initialData": "<value>", "envelopeItemId": "<id>"}, "documentMeta": {"signingOrder": "PARALLEL", "distributionMethod": "EMAIL", "id": "<id>", "subject": "<value>", "message": "<value>", "timezone": "Asia/Baghdad", "dateFormat": "<value>", "redirectUrl": "https://crazy-passport.info", "typedSignatureEnabled": true, "uploadSignatureEnabled": true, "drawSignatureEnabled": true, "allowDictateNextSigner": true, "allowDocumentRejection": false, "language": "<value>", "emailSettings": {"recipientSigningRequest": true, "recipientRemoved": true, "recipientSigned": true, "documentPending": true, "documentCompleted": true, "documentDeleted": true, "ownerDocumentCompleted": true, "ownerRecipientExpired": true, "ownerDocumentCreated": true}, "emailId": "<id>", "emailReplyTo": "<value>", "envelopeExpirationPeriod": {"unit": "week", "amount": 122600}, "reminderSettings": {"sendAfter": {"unit": "day", "amount": 122600}, "repeatEvery": {"unit": "week", "amount": 288279}}, "password": null, "documentId": -1}, "envelopeItems": [], "folder": {"id": "<id>", "name": "<value>", "type": "TEMPLATE", "visibility": "EVERYONE", "userId": 1798.88, "teamId": 8271.19, "pinned": true, "parentId": "<id>", "createdAt": "1708992067457", "updatedAt": "1735631101461"}, "recipients": [{"envelopeId": "<id>", "role": "CC", "readStatus": "OPENED", "signingStatus": "NOT_SIGNED", "sendStatus": "SENT", "id": 5426.03, "email": "Jada_Schowalter@hotmail.com", "name": "<value>", "token": "<value>", "documentDeletedAt": null, "expired": "<value>", "expiresAt": "1752437322769", "expirationNotifiedAt": "<value>", "signedAt": "<value>", "authOptions": {"accessAuth": ["ACCOUNT"], "actionAuth": ["PASSWORD"]}, "signingOrder": 6463.78, "rejectionReason": null, "documentId": 4293.73, "templateId": 1031.22}], "fields": []}
         "400":
           application/json: {"message": "<value>", "code": "<value>"}
         "500":
@@ -17954,7 +17954,7 @@ examples:
           documentId: 6150.61
       responses:
         "200":
-          application/json: {"visibility": "MANAGER_AND_ABOVE", "status": "COMPLETED", "source": "TEMPLATE_DIRECT_LINK", "id": 790.23, "externalId": "<id>", "userId": 6931.1, "authOptions": {"globalAccessAuth": [], "globalActionAuth": ["PASSWORD"]}, "formValues": {"key": true}, "title": "<value>", "createdAt": "1711154896799", "updatedAt": "1735666806591", "completedAt": "<value>", "deletedAt": "<value>", "teamId": 3827.21, "folderId": null, "envelopeId": "<id>", "internalVersion": 6150.61, "documentDataId": "", "documentData": {"type": "BYTES_64", "id": "<id>", "data": "<value>", "initialData": "<value>", "envelopeItemId": "<id>"}, "documentMeta": {"signingOrder": "PARALLEL", "distributionMethod": "EMAIL", "id": "<id>", "subject": "<value>", "message": "<value>", "timezone": "Asia/Irkutsk", "dateFormat": "<value>", "redirectUrl": "https://male-solution.biz", "typedSignatureEnabled": true, "uploadSignatureEnabled": false, "drawSignatureEnabled": false, "allowDictateNextSigner": true, "language": "<value>", "emailSettings": {"recipientSigningRequest": true, "recipientRemoved": true, "recipientSigned": true, "documentPending": true, "documentCompleted": true, "documentDeleted": true, "ownerDocumentCompleted": true, "ownerRecipientExpired": true, "ownerDocumentCreated": true}, "emailId": "<id>", "emailReplyTo": "<value>", "envelopeExpirationPeriod": {"disabled": true}, "reminderSettings": {"sendAfter": {"disabled": true}, "repeatEvery": {"disabled": true}}, "password": null, "documentId": -1}, "envelopeItems": [{"id": "<id>", "envelopeId": "<id>"}], "folder": {"id": "<id>", "name": "<value>", "type": "TEMPLATE", "visibility": "EVERYONE", "userId": 3251.85, "teamId": 8449.35, "pinned": false, "parentId": "<id>", "createdAt": "1708562085192", "updatedAt": "1735658632171"}, "recipients": [], "fields": []}
+          application/json: {"visibility": "MANAGER_AND_ABOVE", "status": "COMPLETED", "source": "TEMPLATE_DIRECT_LINK", "id": 790.23, "externalId": "<id>", "userId": 6931.1, "authOptions": {"globalAccessAuth": [], "globalActionAuth": ["PASSWORD"]}, "formValues": {"key": true}, "title": "<value>", "createdAt": "1711154896799", "updatedAt": "1735666806591", "completedAt": "<value>", "deletedAt": "<value>", "teamId": 3827.21, "folderId": null, "envelopeId": "<id>", "internalVersion": 6150.61, "documentDataId": "", "documentData": {"type": "BYTES_64", "id": "<id>", "data": "<value>", "initialData": "<value>", "envelopeItemId": "<id>"}, "documentMeta": {"signingOrder": "PARALLEL", "distributionMethod": "EMAIL", "id": "<id>", "subject": "<value>", "message": "<value>", "timezone": "Asia/Irkutsk", "dateFormat": "<value>", "redirectUrl": "https://male-solution.biz", "typedSignatureEnabled": true, "uploadSignatureEnabled": false, "drawSignatureEnabled": false, "allowDictateNextSigner": true, "allowDocumentRejection": false, "language": "<value>", "emailSettings": {"recipientSigningRequest": true, "recipientRemoved": true, "recipientSigned": true, "documentPending": true, "documentCompleted": true, "documentDeleted": true, "ownerDocumentCompleted": true, "ownerRecipientExpired": true, "ownerDocumentCreated": true}, "emailId": "<id>", "emailReplyTo": "<value>", "envelopeExpirationPeriod": {"disabled": true}, "reminderSettings": {"sendAfter": {"disabled": true}, "repeatEvery": {"disabled": true}}, "password": null, "documentId": -1}, "envelopeItems": [{"id": "<id>", "envelopeId": "<id>"}], "folder": {"id": "<id>", "name": "<value>", "type": "TEMPLATE", "visibility": "EVERYONE", "userId": 3251.85, "teamId": 8449.35, "pinned": false, "parentId": "<id>", "createdAt": "1708562085192", "updatedAt": "1735658632171"}, "recipients": [], "fields": []}
         "400":
           application/json: {"message": "<value>", "code": "<value>"}
         "404":
@@ -18084,7 +18084,7 @@ examples:
         application/json: {"title": "<value>"}
       responses:
         "200":
-          application/json: {"template": {"type": "PUBLIC", "visibility": "ADMIN", "id": 8391.69, "externalId": "<id>", "title": "<value>", "userId": 6247.95, "teamId": 5122.65, "authOptions": {"globalAccessAuth": ["ACCOUNT"], "globalActionAuth": ["TWO_FACTOR_AUTH"]}, "createdAt": "1712192211407", "updatedAt": "1735675735056", "publicTitle": "<value>", "publicDescription": "<value>", "folderId": "<id>", "envelopeId": "<id>", "templateDocumentDataId": "", "templateDocumentData": {"type": "BYTES_64", "id": "<id>", "data": "<value>", "initialData": "<value>", "envelopeItemId": "<id>"}, "templateMeta": {"id": "<id>", "subject": "<value>", "message": "<value>", "timezone": "Asia/Sakhalin", "dateFormat": "<value>", "signingOrder": "PARALLEL", "typedSignatureEnabled": true, "uploadSignatureEnabled": true, "drawSignatureEnabled": false, "allowDictateNextSigner": true, "distributionMethod": "NONE", "redirectUrl": "https://vivid-kiss.biz/", "language": "<value>", "emailSettings": {"recipientSigningRequest": true, "recipientRemoved": true, "recipientSigned": true, "documentPending": true, "documentCompleted": true, "documentDeleted": true, "ownerDocumentCompleted": true, "ownerRecipientExpired": true, "ownerDocumentCreated": true}, "emailId": "<id>", "emailReplyTo": "<value>", "templateId": 7720.82}, "directLink": {"id": "<id>", "envelopeId": "<id>", "token": "<value>", "createdAt": "1721483827272", "enabled": false, "directTemplateRecipientId": 697.57, "templateId": 8606.18}, "user": {"id": 1951.08, "name": "<value>", "email": "Irving.Wilderman49@yahoo.com"}, "recipients": [], "fields": [{"envelopeId": "<id>", "envelopeItemId": "<id>", "type": "FREE_SIGNATURE", "id": 7540.28, "secondaryId": "<id>", "recipientId": 19.81, "page": 1036.07, "positionX": "<value>", "positionY": "<value>", "width": "<value>", "height": "<value>", "customText": "<value>", "inserted": true, "fieldMeta": {"fontSize": 12, "overflow": "auto", "type": "email"}, "groupId": "<id>", "externalId": "<id>", "documentId": 4328.3, "templateId": 18.79}], "folder": {"id": "<id>", "name": "<value>", "type": "TEMPLATE", "visibility": "ADMIN", "userId": 668.9, "teamId": 9535.83, "pinned": true, "parentId": null, "createdAt": "1721370013638", "updatedAt": "1735673140541"}, "envelopeItems": []}, "uploadUrl": "https://blank-stranger.name"}
+          application/json: {"template": {"type": "PUBLIC", "visibility": "ADMIN", "id": 8391.69, "externalId": "<id>", "title": "<value>", "userId": 6247.95, "teamId": 5122.65, "authOptions": {"globalAccessAuth": ["ACCOUNT"], "globalActionAuth": ["TWO_FACTOR_AUTH"]}, "createdAt": "1712192211407", "updatedAt": "1735675735056", "publicTitle": "<value>", "publicDescription": "<value>", "folderId": "<id>", "envelopeId": "<id>", "templateDocumentDataId": "", "templateDocumentData": {"type": "BYTES_64", "id": "<id>", "data": "<value>", "initialData": "<value>", "envelopeItemId": "<id>"}, "templateMeta": {"id": "<id>", "subject": "<value>", "message": "<value>", "timezone": "Asia/Sakhalin", "dateFormat": "<value>", "signingOrder": "PARALLEL", "typedSignatureEnabled": true, "uploadSignatureEnabled": true, "drawSignatureEnabled": false, "allowDictateNextSigner": true, "allowDocumentRejection": true, "distributionMethod": "NONE", "redirectUrl": "https://vivid-kiss.biz/", "language": "<value>", "emailSettings": {"recipientSigningRequest": true, "recipientRemoved": true, "recipientSigned": true, "documentPending": true, "documentCompleted": true, "documentDeleted": true, "ownerDocumentCompleted": true, "ownerRecipientExpired": true, "ownerDocumentCreated": true}, "emailId": "<id>", "emailReplyTo": "<value>", "templateId": 7720.82}, "directLink": {"id": "<id>", "envelopeId": "<id>", "token": "<value>", "createdAt": "1721483827272", "enabled": false, "directTemplateRecipientId": 697.57, "templateId": 8606.18}, "user": {"id": 1951.08, "name": "<value>", "email": "Irving.Wilderman49@yahoo.com"}, "recipients": [], "fields": [{"envelopeId": "<id>", "envelopeItemId": "<id>", "type": "FREE_SIGNATURE", "id": 7540.28, "secondaryId": "<id>", "recipientId": 19.81, "page": 1036.07, "positionX": "<value>", "positionY": "<value>", "width": "<value>", "height": "<value>", "customText": "<value>", "inserted": true, "fieldMeta": {"fontSize": 12, "overflow": "auto", "type": "email"}, "groupId": "<id>", "externalId": "<id>", "documentId": 4328.3, "templateId": 18.79}], "folder": {"id": "<id>", "name": "<value>", "type": "TEMPLATE", "visibility": "ADMIN", "userId": 668.9, "teamId": 9535.83, "pinned": true, "parentId": null, "createdAt": "1721370013638", "updatedAt": "1735673140541"}, "envelopeItems": []}, "uploadUrl": "https://blank-stranger.name"}
         "400":
           application/json: {"message": "<value>", "code": "<value>"}
         "500":
@@ -18100,7 +18100,7 @@ examples:
           envelopeId: "<id>"
       responses:
         "200":
-          application/json: {"internalVersion": 4280.57, "type": "TEMPLATE", "status": "DRAFT", "source": "TEMPLATE", "visibility": "EVERYONE", "templateType": "PRIVATE", "id": "<id>", "secondaryId": "<id>", "externalId": "<id>", "createdAt": "1706851905687", "updatedAt": "1735647137363", "completedAt": null, "deletedAt": "<value>", "title": "<value>", "authOptions": {"globalAccessAuth": ["TWO_FACTOR_AUTH"], "globalActionAuth": ["PASSKEY"]}, "formValues": {}, "publicTitle": "<value>", "publicDescription": "<value>", "userId": 8798.23, "teamId": 3874.83, "folderId": "<id>", "templateId": 5656.37, "documentMeta": {"signingOrder": "SEQUENTIAL", "distributionMethod": "EMAIL", "id": "<id>", "subject": "<value>", "message": null, "timezone": "Africa/Ouagadougou", "dateFormat": "<value>", "redirectUrl": "https://stunning-fibre.net", "typedSignatureEnabled": true, "uploadSignatureEnabled": true, "drawSignatureEnabled": true, "allowDictateNextSigner": true, "language": "<value>", "emailSettings": {"recipientSigningRequest": true, "recipientRemoved": true, "recipientSigned": true, "documentPending": true, "documentCompleted": true, "documentDeleted": true, "ownerDocumentCompleted": true, "ownerRecipientExpired": true, "ownerDocumentCreated": true}, "emailId": "<id>", "emailReplyTo": "<value>", "envelopeExpirationPeriod": {"disabled": true}}, "recipients": [{"envelopeId": "<id>", "role": "VIEWER", "readStatus": "OPENED", "signingStatus": "NOT_SIGNED", "sendStatus": "SENT", "id": 3145.18, "email": "Mattie38@gmail.com", "name": "<value>", "token": "<value>", "documentDeletedAt": "<value>", "expired": "<value>", "expiresAt": "1744860325097", "expirationNotifiedAt": "<value>", "signedAt": "<value>", "authOptions": {"accessAuth": ["ACCOUNT"], "actionAuth": ["PASSKEY"]}, "signingOrder": 6651.45, "rejectionReason": "<value>"}], "fields": [{"envelopeId": "<id>", "envelopeItemId": "<id>", "type": "INITIALS", "id": 7874.96, "secondaryId": "<id>", "recipientId": 8559.75, "page": 5218.36, "positionX": "<value>", "positionY": "<value>", "width": "<value>", "height": "<value>", "customText": "<value>", "inserted": true, "fieldMeta": {"fontSize": 12, "overflow": "auto", "type": "date"}, "groupId": "<id>", "externalId": "<id>"}], "contents": [], "envelopeItems": [], "directLink": {"directTemplateRecipientId": 3794.07, "enabled": false, "id": "<id>", "token": "<value>"}, "team": {"id": 6419.41, "url": "https://worthless-diagram.biz"}, "user": {"id": 4064.32, "name": "<value>", "email": "Magnus.Mayer@gmail.com"}}
+          application/json: {"internalVersion": 4280.57, "type": "TEMPLATE", "status": "DRAFT", "source": "TEMPLATE", "visibility": "EVERYONE", "templateType": "PRIVATE", "id": "<id>", "secondaryId": "<id>", "externalId": "<id>", "createdAt": "1706851905687", "updatedAt": "1735647137363", "completedAt": null, "deletedAt": "<value>", "title": "<value>", "authOptions": {"globalAccessAuth": ["TWO_FACTOR_AUTH"], "globalActionAuth": ["PASSKEY"]}, "formValues": {}, "publicTitle": "<value>", "publicDescription": "<value>", "userId": 8798.23, "teamId": 3874.83, "folderId": "<id>", "templateId": 5656.37, "documentMeta": {"signingOrder": "SEQUENTIAL", "distributionMethod": "EMAIL", "id": "<id>", "subject": "<value>", "message": null, "timezone": "Africa/Ouagadougou", "dateFormat": "<value>", "redirectUrl": "https://stunning-fibre.net", "typedSignatureEnabled": true, "uploadSignatureEnabled": true, "drawSignatureEnabled": true, "allowDictateNextSigner": true, "allowDocumentRejection": true, "language": "<value>", "emailSettings": {"recipientSigningRequest": true, "recipientRemoved": true, "recipientSigned": true, "documentPending": true, "documentCompleted": true, "documentDeleted": true, "ownerDocumentCompleted": true, "ownerRecipientExpired": true, "ownerDocumentCreated": true}, "emailId": "<id>", "emailReplyTo": "<value>", "envelopeExpirationPeriod": {"disabled": true}}, "recipients": [{"envelopeId": "<id>", "role": "VIEWER", "readStatus": "OPENED", "signingStatus": "NOT_SIGNED", "sendStatus": "SENT", "id": 3145.18, "email": "Mattie38@gmail.com", "name": "<value>", "token": "<value>", "documentDeletedAt": "<value>", "expired": "<value>", "expiresAt": "1744860325097", "expirationNotifiedAt": "<value>", "signedAt": "<value>", "authOptions": {"accessAuth": ["ACCOUNT"], "actionAuth": ["PASSKEY"]}, "signingOrder": 6651.45, "rejectionReason": "<value>"}], "fields": [{"envelopeId": "<id>", "envelopeItemId": "<id>", "type": "INITIALS", "id": 7874.96, "secondaryId": "<id>", "recipientId": 8559.75, "page": 5218.36, "positionX": "<value>", "positionY": "<value>", "width": "<value>", "height": "<value>", "customText": "<value>", "inserted": true, "fieldMeta": {"fontSize": 12, "overflow": "auto", "type": "date"}, "groupId": "<id>", "externalId": "<id>"}], "contents": [], "envelopeItems": [], "directLink": {"directTemplateRecipientId": 3794.07, "enabled": false, "id": "<id>", "token": "<value>"}, "team": {"id": 6419.41, "url": "https://worthless-diagram.biz"}, "user": {"id": 4064.32, "name": "<value>", "email": "Magnus.Mayer@gmail.com"}}
         "400":
           application/json: {"message": "<value>", "code": "<value>"}
         "401":
@@ -18795,7 +18795,7 @@ examples:
           application/json: {"message": "<value>", "code": "<value>"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Typescript SDK Changes:\n* `documenso.templates.duplicate()`:  `response.authOptions.globalAccessAuth[].enum(externalTwoFactorAuth)` **Added** (Breaking ⚠️)\n* `documenso.templates.use()`: \n  *  `request.includeContents` **Added**\n  *  `response` **Changed** (Breaking ⚠️)\n* `documenso.envelopes.use()`: \n  *  `request.payload` **Changed** (Breaking ⚠️)\n* `documenso.envelopes.update()`: \n  *  `request.data.globalAccessAuth[].enum(externalTwoFactorAuth)` **Added**\n  *  `response.authOptions.globalAccessAuth[].enum(externalTwoFactorAuth)` **Added** (Breaking ⚠️)\n* `documenso.template.templateCreateTemplateTemporary()`: \n  *  `request.globalAccessAuth[].enum(externalTwoFactorAuth)` **Added**\n  *  `response.template` **Changed** (Breaking ⚠️)\n* `documenso.envelopes.recipients.get()`:  `response` **Changed** (Breaking ⚠️)\n* `documenso.envelopes.recipients.createMany()`: \n  *  `request.data[]` **Changed** (Breaking ⚠️)\n  *  `response.data[].authOptions.accessAuth[].enum(externalTwoFactorAuth)` **Added** (Breaking ⚠️)\n* `documenso.envelopes.recipients.updateMany()`: \n  *  `request.data[]` **Changed** (Breaking ⚠️)\n  *  `response.data[].authOptions.accessAuth[].enum(externalTwoFactorAuth)` **Added** (Breaking ⚠️)\n* `documenso.template.templateGetMany()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `documenso.templates.recipients.updateMany()`: \n  *  `request.recipients[]` **Changed** (Breaking ⚠️)\n  *  `response.recipients[]` **Changed** (Breaking ⚠️)\n* `documenso.templates.recipients.update()`: \n  *  `request.recipient` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `documenso.envelopeRecipients.envelopeRecipientRejectOnBehalfOf()`:  `response` **Changed** (Breaking ⚠️)\n* `documenso.envelope.envelopeFind()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `documenso.envelope.envelopeAuditLogFind()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `documenso.envelope.envelopeGetMany()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `documenso.documents.get()`:  `response` **Changed** (Breaking ⚠️)\n* `documenso.documents.find()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `documenso.documents.create()`: \n  *  `request.payload` **Changed** (Breaking ⚠️)\n* `documenso.documents.update()`: \n  *  `request.data.globalAccessAuth[].enum(externalTwoFactorAuth)` **Added**\n  *  `response.authOptions.globalAccessAuth[].enum(externalTwoFactorAuth)` **Added** (Breaking ⚠️)\n* `documenso.documents.distribute()`:  `response.authOptions.globalAccessAuth[].enum(externalTwoFactorAuth)` **Added** (Breaking ⚠️)\n* `documenso.documents.createV0()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response.document` **Changed** (Breaking ⚠️)\n* `documenso.templates.recipients.createMany()`: \n  *  `request.recipients[]` **Changed** (Breaking ⚠️)\n  *  `response.recipients[].authOptions.accessAuth[].enum(externalTwoFactorAuth)` **Added** (Breaking ⚠️)\n* `documenso.templates.recipients.create()`: \n  *  `request.recipient` **Changed** (Breaking ⚠️)\n  *  `response.authOptions.accessAuth[].enum(externalTwoFactorAuth)` **Added** (Breaking ⚠️)\n* `documenso.templates.recipients.get()`:  `response` **Changed** (Breaking ⚠️)\n* `documenso.envelopes.create()`: \n  *  `request.payload` **Changed** (Breaking ⚠️)\n* `documenso.envelopes.get()`:  `response` **Changed** (Breaking ⚠️)\n* `documenso.documents.recipients.get()`:  `response` **Changed** (Breaking ⚠️)\n* `documenso.documents.recipients.create()`: \n  *  `request.recipient` **Changed** (Breaking ⚠️)\n  *  `response.authOptions.accessAuth[].enum(externalTwoFactorAuth)` **Added** (Breaking ⚠️)\n* `documenso.documents.recipients.createMany()`: \n  *  `request.recipients[]` **Changed** (Breaking ⚠️)\n  *  `response.recipients[].authOptions.accessAuth[].enum(externalTwoFactorAuth)` **Added** (Breaking ⚠️)\n* `documenso.documents.recipients.update()`: \n  *  `request.recipient` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `documenso.documents.recipients.updateMany()`: \n  *  `request.recipients[]` **Changed** (Breaking ⚠️)\n  *  `response.recipients[]` **Changed** (Breaking ⚠️)\n* `documenso.document.documentGetMany()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `documenso.templates.find()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `documenso.templates.get()`:  `response` **Changed** (Breaking ⚠️)\n* `documenso.templates.update()`: \n  *  `request.data.globalAccessAuth[].enum(externalTwoFactorAuth)` **Added**\n  *  `response.authOptions.globalAccessAuth[].enum(externalTwoFactorAuth)` **Added** (Breaking ⚠️)\n* `documenso.documents.fields.createMany()`: \n  *  `request.fields[]` **Changed**\n  *  `response.fields[]` **Changed**\n* `documenso.documents.fields.get()`:  `response` **Changed**\n* `documenso.documents.fields.update()`: \n  *  `request.field` **Changed**\n  *  `response` **Changed**\n* `documenso.templates.fields.create()`: \n  *  `request.field` **Changed**\n  *  `response` **Changed**\n* `documenso.templates.fields.get()`:  `response` **Changed**\n* `documenso.templates.create()`: \n  *  `request.payload` **Changed**\n* `documenso.templates.fields.updateMany()`: \n  *  `request.fields[]` **Changed**\n  *  `response.fields[]` **Changed**\n* `documenso.templates.fields.update()`: \n  *  `request.field` **Changed**\n  *  `response` **Changed**\n* `documenso.templates.fields.createMany()`: \n  *  `request.fields[]` **Changed**\n  *  `response.fields[]` **Changed**\n* `documenso.documents.fields.create()`: \n  *  `request.field` **Changed**\n  *  `response` **Changed**\n* `documenso.documents.fields.updateMany()`: \n  *  `request.fields[]` **Changed**\n  *  `response.fields[]` **Changed**\n* `documenso.envelopes.fields.updateMany()`: \n  *  `request.data[]` **Changed**\n  *  `response.data[]` **Changed**\n* `documenso.envelopes.fields.createMany()`: \n  *  `request.data[]` **Changed**\n  *  `response.data[]` **Changed**\n* `documenso.envelopes.fields.get()`:  `response` **Changed**\n* `documenso.envelopes.duplicate()`: \n  *  `request.includeContents` **Added**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `documenso.envelopes.get()`:  `response.documentMeta.allowDocumentRejection` **Added**\n* `documenso.envelopes.create()`: \n  *  `request.payload` **Changed**\n* `documenso.envelopes.use()`: \n  *  `request.payload` **Changed**\n* `documenso.envelopes.update()`: \n  *  `request.meta.allowDocumentRejection` **Added**\n* `documenso.envelope.envelopeGetMany()`:  `response.data[].documentMeta.allowDocumentRejection` **Added**\n* `documenso.documents.get()`:  `response.documentMeta.allowDocumentRejection` **Added**\n* `documenso.documents.create()`: \n  *  `request.payload` **Changed**\n* `documenso.documents.update()`: \n  *  `request.meta.allowDocumentRejection` **Added**\n* `documenso.documents.createV0()`: \n  *  `request.meta.allowDocumentRejection` **Added**\n  *  `response.document.documentMeta.allowDocumentRejection` **Added**\n* `documenso.templates.get()`:  `response.templateMeta.allowDocumentRejection` **Added**\n* `documenso.templates.use()`: \n  *  `request.customDocumentData[]` **Changed**\n  *  `response.documentMeta.allowDocumentRejection` **Added**\n* `documenso.template.templateCreateTemplateTemporary()`:  `response.template.templateMeta.allowDocumentRejection` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

@@ -212,6 +212,7 @@ export type EnvelopeUpdateMeta = {
   typedSignatureEnabled?: boolean | undefined;
   uploadSignatureEnabled?: boolean | undefined;
   drawSignatureEnabled?: boolean | undefined;
+  allowDocumentRejection?: boolean | undefined;
   emailId?: string | null | undefined;
   emailReplyTo?: string | null | undefined;
   emailSettings?: EnvelopeUpdateEmailSettings | null | undefined;
@@ -1028,6 +1029,7 @@ export const EnvelopeUpdateMeta$inboundSchema: z.ZodType<
   typedSignatureEnabled: z.boolean().optional(),
   uploadSignatureEnabled: z.boolean().optional(),
   drawSignatureEnabled: z.boolean().optional(),
+  allowDocumentRejection: z.boolean().optional(),
   emailId: z.nullable(z.string()).optional(),
   emailReplyTo: z.nullable(z.string()).optional(),
   emailSettings: z.nullable(
@@ -1057,6 +1059,7 @@ export type EnvelopeUpdateMeta$Outbound = {
   typedSignatureEnabled?: boolean | undefined;
   uploadSignatureEnabled?: boolean | undefined;
   drawSignatureEnabled?: boolean | undefined;
+  allowDocumentRejection?: boolean | undefined;
   emailId?: string | null | undefined;
   emailReplyTo?: string | null | undefined;
   emailSettings?: EnvelopeUpdateEmailSettings$Outbound | null | undefined;
@@ -1087,6 +1090,7 @@ export const EnvelopeUpdateMeta$outboundSchema: z.ZodType<
   typedSignatureEnabled: z.boolean().optional(),
   uploadSignatureEnabled: z.boolean().optional(),
   drawSignatureEnabled: z.boolean().optional(),
+  allowDocumentRejection: z.boolean().optional(),
   emailId: z.nullable(z.string()).optional(),
   emailReplyTo: z.nullable(z.string()).optional(),
   emailSettings: z.nullable(
