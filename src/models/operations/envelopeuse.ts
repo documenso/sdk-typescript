@@ -25,8 +25,9 @@ export type EnvelopeUsePayloadRecipient = {
 export type EnvelopeUseIdentifier = string | number;
 
 export type EnvelopeUseCustomDocumentDatum = {
-  identifier: string | number;
+  identifier?: string | number | undefined;
   envelopeItemId: string;
+  title?: string | undefined;
 };
 
 export type EnvelopeUsePrefillFieldDate = {
@@ -184,6 +185,7 @@ export type EnvelopeUseOverride = {
     | EnvelopeUseEnvelopeExpirationPeriod2
     | null
     | undefined;
+  allowDocumentRejection?: boolean | undefined;
 };
 
 export const EnvelopeUseTypeLink = {
@@ -390,13 +392,15 @@ export const EnvelopeUseCustomDocumentDatum$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = z.object({
-  identifier: z.union([z.string(), z.number()]),
+  identifier: z.union([z.string(), z.number()]).optional(),
   envelopeItemId: z.string(),
+  title: z.string().optional(),
 });
 /** @internal */
 export type EnvelopeUseCustomDocumentDatum$Outbound = {
-  identifier: string | number;
+  identifier?: string | number | undefined;
   envelopeItemId: string;
+  title?: string | undefined;
 };
 
 /** @internal */
@@ -405,8 +409,9 @@ export const EnvelopeUseCustomDocumentDatum$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   EnvelopeUseCustomDocumentDatum
 > = z.object({
-  identifier: z.union([z.string(), z.number()]),
+  identifier: z.union([z.string(), z.number()]).optional(),
   envelopeItemId: z.string(),
+  title: z.string().optional(),
 });
 
 export function envelopeUseCustomDocumentDatumToJSON(
@@ -1048,6 +1053,7 @@ export const EnvelopeUseOverride$inboundSchema: z.ZodType<
       z.lazy(() => EnvelopeUseEnvelopeExpirationPeriod2$inboundSchema),
     ]),
   ).optional(),
+  allowDocumentRejection: z.boolean().optional(),
 });
 /** @internal */
 export type EnvelopeUseOverride$Outbound = {
@@ -1069,6 +1075,7 @@ export type EnvelopeUseOverride$Outbound = {
     | EnvelopeUseEnvelopeExpirationPeriod2$Outbound
     | null
     | undefined;
+  allowDocumentRejection?: boolean | undefined;
 };
 
 /** @internal */
@@ -1097,6 +1104,7 @@ export const EnvelopeUseOverride$outboundSchema: z.ZodType<
       z.lazy(() => EnvelopeUseEnvelopeExpirationPeriod2$outboundSchema),
     ]),
   ).optional(),
+  allowDocumentRejection: z.boolean().optional(),
 });
 
 export function envelopeUseOverrideToJSON(

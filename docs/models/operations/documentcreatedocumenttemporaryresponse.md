@@ -51,21 +51,21 @@ let value: DocumentCreateDocumentTemporaryResponse = {
       uploadSignatureEnabled: false,
       drawSignatureEnabled: true,
       allowDictateNextSigner: false,
+      allowDocumentRejection: false,
       language: "<value>",
       emailSettings: {},
       emailId: "<id>",
       emailReplyTo: "<value>",
       envelopeExpirationPeriod: {
-        unit: "day",
-        amount: 658704,
+        disabled: true,
       },
       reminderSettings: {
         sendAfter: {
-          unit: "day",
-          amount: 852106,
+          disabled: true,
         },
         repeatEvery: {
-          disabled: true,
+          unit: "week",
+          amount: 971557,
         },
       },
     },
@@ -75,12 +75,12 @@ let value: DocumentCreateDocumentTemporaryResponse = {
       name: "<value>",
       type: "TEMPLATE",
       visibility: "ADMIN",
-      userId: 8500.19,
-      teamId: 2164.05,
+      userId: 2164.05,
+      teamId: 9991.71,
       pinned: false,
       parentId: "<id>",
-      createdAt: "1709269048177",
-      updatedAt: "1735686057640",
+      createdAt: "1734396987648",
+      updatedAt: "1735629454232",
     },
     recipients: [
       {
@@ -110,11 +110,11 @@ let value: DocumentCreateDocumentTemporaryResponse = {
       {
         envelopeId: "<id>",
         envelopeItemId: "<id>",
-        type: "FREE_SIGNATURE",
-        id: 2106.89,
+        type: "EMAIL",
+        id: 6986.77,
         secondaryId: "<id>",
-        recipientId: 9924.58,
-        page: 1848.73,
+        recipientId: 7059.59,
+        page: 135.53,
         positionX: "<value>",
         positionY: "<value>",
         width: "<value>",
@@ -123,14 +123,14 @@ let value: DocumentCreateDocumentTemporaryResponse = {
         inserted: false,
         fieldMeta: {
           fontSize: 12,
-          type: "initials",
+          type: "number",
         },
         groupId: "<id>",
         externalId: "<id>",
       },
     ],
   },
-  uploadUrl: "https://lucky-wombat.info",
+  uploadUrl: "https://dutiful-wriggler.biz/",
 };
 ```
 

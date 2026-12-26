@@ -205,6 +205,7 @@ export type DocumentUpdateMeta = {
   typedSignatureEnabled?: boolean | undefined;
   uploadSignatureEnabled?: boolean | undefined;
   drawSignatureEnabled?: boolean | undefined;
+  allowDocumentRejection?: boolean | undefined;
   emailId?: string | null | undefined;
   emailReplyTo?: string | null | undefined;
   emailSettings?: DocumentUpdateEmailSettings | null | undefined;
@@ -996,6 +997,7 @@ export const DocumentUpdateMeta$inboundSchema: z.ZodType<
   typedSignatureEnabled: z.boolean().optional(),
   uploadSignatureEnabled: z.boolean().optional(),
   drawSignatureEnabled: z.boolean().optional(),
+  allowDocumentRejection: z.boolean().optional(),
   emailId: z.nullable(z.string()).optional(),
   emailReplyTo: z.nullable(z.string()).optional(),
   emailSettings: z.nullable(
@@ -1025,6 +1027,7 @@ export type DocumentUpdateMeta$Outbound = {
   typedSignatureEnabled?: boolean | undefined;
   uploadSignatureEnabled?: boolean | undefined;
   drawSignatureEnabled?: boolean | undefined;
+  allowDocumentRejection?: boolean | undefined;
   emailId?: string | null | undefined;
   emailReplyTo?: string | null | undefined;
   emailSettings?: DocumentUpdateEmailSettings$Outbound | null | undefined;
@@ -1055,6 +1058,7 @@ export const DocumentUpdateMeta$outboundSchema: z.ZodType<
   typedSignatureEnabled: z.boolean().optional(),
   uploadSignatureEnabled: z.boolean().optional(),
   drawSignatureEnabled: z.boolean().optional(),
+  allowDocumentRejection: z.boolean().optional(),
   emailId: z.nullable(z.string()).optional(),
   emailReplyTo: z.nullable(z.string()).optional(),
   emailSettings: z.nullable(
