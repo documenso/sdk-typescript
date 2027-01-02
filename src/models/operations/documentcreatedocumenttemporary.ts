@@ -834,6 +834,7 @@ export type DocumentCreateDocumentTemporaryMeta = {
   typedSignatureEnabled?: boolean | undefined;
   uploadSignatureEnabled?: boolean | undefined;
   drawSignatureEnabled?: boolean | undefined;
+  allowDocumentRejection?: boolean | undefined;
   emailId?: string | null | undefined;
   emailReplyTo?: string | null | undefined;
   emailSettings?:
@@ -1047,6 +1048,7 @@ export type DocumentCreateDocumentTemporaryDocumentMeta = {
   uploadSignatureEnabled: boolean;
   drawSignatureEnabled: boolean;
   allowDictateNextSigner: boolean;
+  allowDocumentRejection: boolean;
   language: string;
   emailSettings: DocumentEmailSettings | null;
   emailId: string | null;
@@ -4748,6 +4750,7 @@ export const DocumentCreateDocumentTemporaryMeta$inboundSchema: z.ZodType<
   typedSignatureEnabled: z.boolean().optional(),
   uploadSignatureEnabled: z.boolean().optional(),
   drawSignatureEnabled: z.boolean().optional(),
+  allowDocumentRejection: z.boolean().optional(),
   emailId: z.nullable(z.string()).optional(),
   emailReplyTo: z.nullable(z.string()).optional(),
   emailSettings: z.nullable(
@@ -4785,6 +4788,7 @@ export type DocumentCreateDocumentTemporaryMeta$Outbound = {
   typedSignatureEnabled?: boolean | undefined;
   uploadSignatureEnabled?: boolean | undefined;
   drawSignatureEnabled?: boolean | undefined;
+  allowDocumentRejection?: boolean | undefined;
   emailId?: string | null | undefined;
   emailReplyTo?: string | null | undefined;
   emailSettings?:
@@ -4825,6 +4829,7 @@ export const DocumentCreateDocumentTemporaryMeta$outboundSchema: z.ZodType<
   typedSignatureEnabled: z.boolean().optional(),
   uploadSignatureEnabled: z.boolean().optional(),
   drawSignatureEnabled: z.boolean().optional(),
+  allowDocumentRejection: z.boolean().optional(),
   emailId: z.nullable(z.string()).optional(),
   emailReplyTo: z.nullable(z.string()).optional(),
   emailSettings: z.nullable(
@@ -5723,6 +5728,7 @@ export const DocumentCreateDocumentTemporaryDocumentMeta$inboundSchema:
     uploadSignatureEnabled: z.boolean(),
     drawSignatureEnabled: z.boolean(),
     allowDictateNextSigner: z.boolean(),
+    allowDocumentRejection: z.boolean(),
     language: z.string(),
     emailSettings: z.nullable(
       z.lazy(() => DocumentEmailSettings$inboundSchema),
@@ -5755,6 +5761,7 @@ export type DocumentCreateDocumentTemporaryDocumentMeta$Outbound = {
   uploadSignatureEnabled: boolean;
   drawSignatureEnabled: boolean;
   allowDictateNextSigner: boolean;
+  allowDocumentRejection: boolean;
   language: string;
   emailSettings: DocumentEmailSettings$Outbound | null;
   emailId: string | null;
@@ -5787,6 +5794,7 @@ export const DocumentCreateDocumentTemporaryDocumentMeta$outboundSchema:
     uploadSignatureEnabled: z.boolean(),
     drawSignatureEnabled: z.boolean(),
     allowDictateNextSigner: z.boolean(),
+    allowDocumentRejection: z.boolean(),
     language: z.string(),
     emailSettings: z.nullable(
       z.lazy(() => DocumentEmailSettings$outboundSchema),

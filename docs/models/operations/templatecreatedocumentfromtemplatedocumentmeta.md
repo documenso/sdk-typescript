@@ -18,21 +18,23 @@ let value: TemplateCreateDocumentFromTemplateDocumentMeta = {
   uploadSignatureEnabled: false,
   drawSignatureEnabled: true,
   allowDictateNextSigner: true,
+  allowDocumentRejection: true,
   language: "<value>",
   emailSettings: {},
   emailId: "<id>",
   emailReplyTo: "<value>",
   envelopeExpirationPeriod: {
-    unit: "week",
-    amount: 520015,
+    unit: "month",
+    amount: 531791,
   },
   reminderSettings: {
     sendAfter: {
-      disabled: true,
-    },
-    repeatEvery: {
       unit: "month",
       amount: 553044,
+    },
+    repeatEvery: {
+      unit: "day",
+      amount: 208677,
     },
   },
 };
@@ -54,6 +56,7 @@ let value: TemplateCreateDocumentFromTemplateDocumentMeta = {
 | `uploadSignatureEnabled`                                                                                                                                                   | *boolean*                                                                                                                                                                  | :heavy_check_mark:                                                                                                                                                         | N/A                                                                                                                                                                        |
 | `drawSignatureEnabled`                                                                                                                                                     | *boolean*                                                                                                                                                                  | :heavy_check_mark:                                                                                                                                                         | N/A                                                                                                                                                                        |
 | `allowDictateNextSigner`                                                                                                                                                   | *boolean*                                                                                                                                                                  | :heavy_check_mark:                                                                                                                                                         | N/A                                                                                                                                                                        |
+| `allowDocumentRejection`                                                                                                                                                   | *boolean*                                                                                                                                                                  | :heavy_check_mark:                                                                                                                                                         | N/A                                                                                                                                                                        |
 | `language`                                                                                                                                                                 | *string*                                                                                                                                                                   | :heavy_check_mark:                                                                                                                                                         | N/A                                                                                                                                                                        |
 | `emailSettings`                                                                                                                                                            | [operations.TemplateCreateDocumentFromTemplateDocumentMetaEmailSettings](../../models/operations/templatecreatedocumentfromtemplatedocumentmetaemailsettings.md)           | :heavy_check_mark:                                                                                                                                                         | N/A                                                                                                                                                                        |
 | `emailId`                                                                                                                                                                  | *string*                                                                                                                                                                   | :heavy_check_mark:                                                                                                                                                         | N/A                                                                                                                                                                        |

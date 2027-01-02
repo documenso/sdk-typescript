@@ -18,14 +18,12 @@ let value: EnvelopeGetManyDocumentMeta = {
   uploadSignatureEnabled: true,
   drawSignatureEnabled: true,
   allowDictateNextSigner: false,
+  allowDocumentRejection: false,
   language: "<value>",
   emailSettings: {},
   emailId: "<id>",
   emailReplyTo: "<value>",
-  envelopeExpirationPeriod: {
-    unit: "year",
-    amount: 810643,
-  },
+  envelopeExpirationPeriod: null,
 };
 ```
 
@@ -45,6 +43,7 @@ let value: EnvelopeGetManyDocumentMeta = {
 | `uploadSignatureEnabled`                                                                                     | *boolean*                                                                                                    | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
 | `drawSignatureEnabled`                                                                                       | *boolean*                                                                                                    | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
 | `allowDictateNextSigner`                                                                                     | *boolean*                                                                                                    | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
+| `allowDocumentRejection`                                                                                     | *boolean*                                                                                                    | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
 | `language`                                                                                                   | *string*                                                                                                     | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
 | `emailSettings`                                                                                              | [operations.EnvelopeGetManyEmailSettings](../../models/operations/envelopegetmanyemailsettings.md)           | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
 | `emailId`                                                                                                    | *string*                                                                                                     | :heavy_check_mark:                                                                                           | N/A                                                                                                          |

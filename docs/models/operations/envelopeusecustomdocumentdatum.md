@@ -6,7 +6,6 @@
 import { EnvelopeUseCustomDocumentDatum } from "@documenso/sdk-typescript/models/operations";
 
 let value: EnvelopeUseCustomDocumentDatum = {
-  identifier: "<value>",
   envelopeItemId: "<id>",
 };
 ```
@@ -15,5 +14,6 @@ let value: EnvelopeUseCustomDocumentDatum = {
 
 | Field                              | Type                               | Required                           | Description                        |
 | ---------------------------------- | ---------------------------------- | ---------------------------------- | ---------------------------------- |
-| `identifier`                       | *operations.EnvelopeUseIdentifier* | :heavy_check_mark:                 | N/A                                |
+| `identifier`                       | *operations.EnvelopeUseIdentifier* | :heavy_minus_sign:                 | N/A                                |
 | `envelopeItemId`                   | *string*                           | :heavy_check_mark:                 | N/A                                |
+| `title`                            | *string*                           | :heavy_minus_sign:                 | N/A                                |

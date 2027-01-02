@@ -271,6 +271,7 @@ export type TemplateCreateTemplateTemporaryTemplateMeta = {
   uploadSignatureEnabled: boolean;
   drawSignatureEnabled: boolean;
   allowDictateNextSigner: boolean;
+  allowDocumentRejection: boolean;
   distributionMethod:
     TemplateCreateTemplateTemporaryTemplateMetaDistributionMethod;
   redirectUrl: string | null;
@@ -1555,6 +1556,7 @@ export const TemplateCreateTemplateTemporaryTemplateMeta$inboundSchema:
     uploadSignatureEnabled: z.boolean(),
     drawSignatureEnabled: z.boolean(),
     allowDictateNextSigner: z.boolean(),
+    allowDocumentRejection: z.boolean(),
     distributionMethod:
       TemplateCreateTemplateTemporaryTemplateMetaDistributionMethod$inboundSchema,
     redirectUrl: z.nullable(z.string()),
@@ -1580,6 +1582,7 @@ export type TemplateCreateTemplateTemporaryTemplateMeta$Outbound = {
   uploadSignatureEnabled: boolean;
   drawSignatureEnabled: boolean;
   allowDictateNextSigner: boolean;
+  allowDocumentRejection: boolean;
   distributionMethod: string;
   redirectUrl: string | null;
   language: string;
@@ -1609,6 +1612,7 @@ export const TemplateCreateTemplateTemporaryTemplateMeta$outboundSchema:
     uploadSignatureEnabled: z.boolean(),
     drawSignatureEnabled: z.boolean(),
     allowDictateNextSigner: z.boolean(),
+    allowDocumentRejection: z.boolean(),
     distributionMethod:
       TemplateCreateTemplateTemporaryTemplateMetaDistributionMethod$outboundSchema,
     redirectUrl: z.nullable(z.string()),

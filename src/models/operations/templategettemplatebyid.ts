@@ -110,6 +110,7 @@ export type TemplateGetTemplateByIdTemplateMeta = {
   uploadSignatureEnabled: boolean;
   drawSignatureEnabled: boolean;
   allowDictateNextSigner: boolean;
+  allowDocumentRejection: boolean;
   distributionMethod: TemplateGetTemplateByIdDistributionMethod;
   redirectUrl: string | null;
   language: string;
@@ -985,6 +986,7 @@ export const TemplateGetTemplateByIdTemplateMeta$inboundSchema: z.ZodType<
   uploadSignatureEnabled: z.boolean(),
   drawSignatureEnabled: z.boolean(),
   allowDictateNextSigner: z.boolean(),
+  allowDocumentRejection: z.boolean(),
   distributionMethod: TemplateGetTemplateByIdDistributionMethod$inboundSchema,
   redirectUrl: z.nullable(z.string()),
   language: z.string(),
@@ -1007,6 +1009,7 @@ export type TemplateGetTemplateByIdTemplateMeta$Outbound = {
   uploadSignatureEnabled: boolean;
   drawSignatureEnabled: boolean;
   allowDictateNextSigner: boolean;
+  allowDocumentRejection: boolean;
   distributionMethod: string;
   redirectUrl: string | null;
   language: string;
@@ -1032,6 +1035,7 @@ export const TemplateGetTemplateByIdTemplateMeta$outboundSchema: z.ZodType<
   uploadSignatureEnabled: z.boolean(),
   drawSignatureEnabled: z.boolean(),
   allowDictateNextSigner: z.boolean(),
+  allowDocumentRejection: z.boolean(),
   distributionMethod: TemplateGetTemplateByIdDistributionMethod$outboundSchema,
   redirectUrl: z.nullable(z.string()),
   language: z.string(),
