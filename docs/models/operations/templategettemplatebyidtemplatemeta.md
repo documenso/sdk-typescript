@@ -16,13 +16,14 @@ let value: TemplateGetTemplateByIdTemplateMeta = {
   uploadSignatureEnabled: true,
   drawSignatureEnabled: false,
   allowDictateNextSigner: true,
+  allowDocumentRejection: false,
   distributionMethod: "NONE",
-  redirectUrl: "https://outlying-wombat.com",
+  redirectUrl: "https://wrong-bidet.net",
   language: "<value>",
   emailSettings: {},
-  emailId: "<id>",
-  emailReplyTo: null,
-  templateId: 998.6,
+  emailId: null,
+  emailReplyTo: "<value>",
+  templateId: null,
 };
 ```
 
@@ -40,6 +41,7 @@ let value: TemplateGetTemplateByIdTemplateMeta = {
 | `uploadSignatureEnabled`                                                                                                     | *boolean*                                                                                                                    | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |
 | `drawSignatureEnabled`                                                                                                       | *boolean*                                                                                                                    | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |
 | `allowDictateNextSigner`                                                                                                     | *boolean*                                                                                                                    | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |
+| `allowDocumentRejection`                                                                                                     | *boolean*                                                                                                                    | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |
 | `distributionMethod`                                                                                                         | [operations.TemplateGetTemplateByIdDistributionMethod](../../models/operations/templategettemplatebyiddistributionmethod.md) | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |
 | `redirectUrl`                                                                                                                | *string*                                                                                                                     | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |
 | `language`                                                                                                                   | *string*                                                                                                                     | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |

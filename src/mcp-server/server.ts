@@ -113,7 +113,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "Documenso",
-    version: "0.9.2",
+    version: "0.9.3",
   });
 
   const client = new DocumensoCore({

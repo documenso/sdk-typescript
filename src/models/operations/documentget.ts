@@ -191,6 +191,7 @@ export type DocumentGetDocumentMeta = {
   uploadSignatureEnabled: boolean;
   drawSignatureEnabled: boolean;
   allowDictateNextSigner: boolean;
+  allowDocumentRejection: boolean;
   language: string;
   emailSettings: DocumentGetEmailSettings | null;
   emailId: string | null;
@@ -1491,6 +1492,7 @@ export const DocumentGetDocumentMeta$inboundSchema: z.ZodType<
   uploadSignatureEnabled: z.boolean(),
   drawSignatureEnabled: z.boolean(),
   allowDictateNextSigner: z.boolean(),
+  allowDocumentRejection: z.boolean(),
   language: z.string(),
   emailSettings: z.nullable(
     z.lazy(() => DocumentGetEmailSettings$inboundSchema),
@@ -1523,6 +1525,7 @@ export type DocumentGetDocumentMeta$Outbound = {
   uploadSignatureEnabled: boolean;
   drawSignatureEnabled: boolean;
   allowDictateNextSigner: boolean;
+  allowDocumentRejection: boolean;
   language: string;
   emailSettings: DocumentGetEmailSettings$Outbound | null;
   emailId: string | null;
@@ -1554,6 +1557,7 @@ export const DocumentGetDocumentMeta$outboundSchema: z.ZodType<
   uploadSignatureEnabled: z.boolean(),
   drawSignatureEnabled: z.boolean(),
   allowDictateNextSigner: z.boolean(),
+  allowDocumentRejection: z.boolean(),
   language: z.string(),
   emailSettings: z.nullable(
     z.lazy(() => DocumentGetEmailSettings$outboundSchema),

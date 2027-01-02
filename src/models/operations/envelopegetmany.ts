@@ -159,6 +159,7 @@ export type EnvelopeGetManyDocumentMeta = {
   uploadSignatureEnabled: boolean;
   drawSignatureEnabled: boolean;
   allowDictateNextSigner: boolean;
+  allowDocumentRejection: boolean;
   language: string;
   emailSettings: EnvelopeGetManyEmailSettings | null;
   emailId: string | null;
@@ -1440,6 +1441,7 @@ export const EnvelopeGetManyDocumentMeta$inboundSchema: z.ZodType<
   uploadSignatureEnabled: z.boolean(),
   drawSignatureEnabled: z.boolean(),
   allowDictateNextSigner: z.boolean(),
+  allowDocumentRejection: z.boolean(),
   language: z.string(),
   emailSettings: z.nullable(
     z.lazy(() => EnvelopeGetManyEmailSettings$inboundSchema),
@@ -1467,6 +1469,7 @@ export type EnvelopeGetManyDocumentMeta$Outbound = {
   uploadSignatureEnabled: boolean;
   drawSignatureEnabled: boolean;
   allowDictateNextSigner: boolean;
+  allowDocumentRejection: boolean;
   language: string;
   emailSettings: EnvelopeGetManyEmailSettings$Outbound | null;
   emailId: string | null;
@@ -1495,6 +1498,7 @@ export const EnvelopeGetManyDocumentMeta$outboundSchema: z.ZodType<
   uploadSignatureEnabled: z.boolean(),
   drawSignatureEnabled: z.boolean(),
   allowDictateNextSigner: z.boolean(),
+  allowDocumentRejection: z.boolean(),
   language: z.string(),
   emailSettings: z.nullable(
     z.lazy(() => EnvelopeGetManyEmailSettings$outboundSchema),

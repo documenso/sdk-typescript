@@ -18,21 +18,19 @@ let value: DocumentCreateDocumentTemporaryDocumentMeta = {
   uploadSignatureEnabled: false,
   drawSignatureEnabled: false,
   allowDictateNextSigner: true,
+  allowDocumentRejection: false,
   language: "<value>",
   emailSettings: {},
   emailId: "<id>",
   emailReplyTo: "<value>",
-  envelopeExpirationPeriod: {
-    unit: "day",
-    amount: 658704,
-  },
+  envelopeExpirationPeriod: null,
   reminderSettings: {
     sendAfter: {
-      unit: "day",
-      amount: 852106,
+      disabled: true,
     },
     repeatEvery: {
-      disabled: true,
+      unit: "week",
+      amount: 971557,
     },
   },
 };
@@ -54,6 +52,7 @@ let value: DocumentCreateDocumentTemporaryDocumentMeta = {
 | `uploadSignatureEnabled`                                                                       | *boolean*                                                                                      | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `drawSignatureEnabled`                                                                         | *boolean*                                                                                      | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `allowDictateNextSigner`                                                                       | *boolean*                                                                                      | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `allowDocumentRejection`                                                                       | *boolean*                                                                                      | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `language`                                                                                     | *string*                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `emailSettings`                                                                                | [operations.DocumentEmailSettings](../../models/operations/documentemailsettings.md)           | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `emailId`                                                                                      | *string*                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |

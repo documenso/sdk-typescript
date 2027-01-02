@@ -26,8 +26,9 @@ export type TemplateCreateDocumentFromTemplateRecipientRequest = {
 };
 
 export type TemplateCreateDocumentFromTemplateCustomDocumentDatum = {
-  documentDataId: string;
+  documentDataId?: string | undefined;
   envelopeItemId: string;
+  title?: string | undefined;
 };
 
 export type TemplateCreateDocumentFromTemplatePrefillFieldDate = {
@@ -444,6 +445,7 @@ export type TemplateCreateDocumentFromTemplateDocumentMeta = {
   uploadSignatureEnabled: boolean;
   drawSignatureEnabled: boolean;
   allowDictateNextSigner: boolean;
+  allowDocumentRejection: boolean;
   language: string;
   emailSettings:
     | TemplateCreateDocumentFromTemplateDocumentMetaEmailSettings
@@ -1146,13 +1148,15 @@ export const TemplateCreateDocumentFromTemplateCustomDocumentDatum$inboundSchema
     z.ZodTypeDef,
     unknown
   > = z.object({
-    documentDataId: z.string(),
+    documentDataId: z.string().optional(),
     envelopeItemId: z.string(),
+    title: z.string().optional(),
   });
 /** @internal */
 export type TemplateCreateDocumentFromTemplateCustomDocumentDatum$Outbound = {
-  documentDataId: string;
+  documentDataId?: string | undefined;
   envelopeItemId: string;
+  title?: string | undefined;
 };
 
 /** @internal */
@@ -1162,8 +1166,9 @@ export const TemplateCreateDocumentFromTemplateCustomDocumentDatum$outboundSchem
     z.ZodTypeDef,
     TemplateCreateDocumentFromTemplateCustomDocumentDatum
   > = z.object({
-    documentDataId: z.string(),
+    documentDataId: z.string().optional(),
     envelopeItemId: z.string(),
+    title: z.string().optional(),
   });
 
 export function templateCreateDocumentFromTemplateCustomDocumentDatumToJSON(
@@ -3242,6 +3247,7 @@ export const TemplateCreateDocumentFromTemplateDocumentMeta$inboundSchema:
     uploadSignatureEnabled: z.boolean(),
     drawSignatureEnabled: z.boolean(),
     allowDictateNextSigner: z.boolean(),
+    allowDocumentRejection: z.boolean(),
     language: z.string(),
     emailSettings: z.nullable(
       z.lazy(() =>
@@ -3282,6 +3288,7 @@ export type TemplateCreateDocumentFromTemplateDocumentMeta$Outbound = {
   uploadSignatureEnabled: boolean;
   drawSignatureEnabled: boolean;
   allowDictateNextSigner: boolean;
+  allowDocumentRejection: boolean;
   language: string;
   emailSettings:
     | TemplateCreateDocumentFromTemplateDocumentMetaEmailSettings$Outbound
@@ -3319,6 +3326,7 @@ export const TemplateCreateDocumentFromTemplateDocumentMeta$outboundSchema:
     uploadSignatureEnabled: z.boolean(),
     drawSignatureEnabled: z.boolean(),
     allowDictateNextSigner: z.boolean(),
+    allowDocumentRejection: z.boolean(),
     language: z.string(),
     emailSettings: z.nullable(
       z.lazy(() =>
